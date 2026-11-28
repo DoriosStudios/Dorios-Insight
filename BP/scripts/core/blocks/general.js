@@ -1,4 +1,4 @@
-import { formatTypeIdToText, resolveNamespaceLabel, safeTranslateOrText, shouldShowNamespaceLine } from "../format.js";
+import { formatTypeIdToText, safeTranslateOrText } from "../format.js";
 import { getEnergyLine } from "./energyContainers.js";
 import { getFluidLines } from "./fluidContainers.js";
 import { getGasLines } from "./gasContainers.js";
@@ -65,13 +65,15 @@ function getDividerLine() {
 /**
  * @param {RawTextPart[]} rawtext
  * @param {RawTextPart[]} lines
+ * @param {boolean} showSeparators
  */
-function pushSection(rawtext, lines) {
+function pushSection(rawtext, lines, showSeparators) {
   if (!lines.length) {
     return;
   }
 
-  rawtext.push(getDividerLine(), ...lines);
+  if (showSeparators) rawtext.push(getDividerLine());
+  rawtext.push(...lines);
 }
 
 /**
@@ -82,13 +84,7 @@ function getBlockName(block) {
   const typeId = String(block?.typeId || "").trim();
   const fallbackName = formatTypeIdToText(typeId || "minecraft:unknown");
   const localizationKey = typeof block?.localizationKey === "string" ? block.localizationKey.trim() : "";
-  const rawtext = [safeTranslateOrText(localizationKey, fallbackName)];
-
-  if (shouldShowNamespaceLine(typeId)) {
-    rawtext.push({ text: `\n§o§9@${resolveNamespaceLabel(typeId)}§r` });
-  }
-
-  return rawtext;
+  return [safeTranslateOrText(localizationKey, fallbackName)];
 }
 
 /**
@@ -248,7 +244,7 @@ export function buildBlockLabel(block, settings = {}) {
     }
   }
 
-  pushSection(rawtext, containerDetails);
+  pushSection(rawtext, containerDetails, settings.separators !== false);
 
   const details = [];
 
@@ -267,7 +263,7 @@ export function buildBlockLabel(block, settings = {}) {
     }
   }
 
-  pushSection(rawtext, details);
+  pushSection(rawtext, details, settings.separators !== false);
 
   const tagDetails = [];
 
@@ -285,12 +281,12 @@ export function buildBlockLabel(block, settings = {}) {
     }
   }
 
-  pushSection(rawtext, tagDetails);
+  pushSection(rawtext, tagDetails, settings.separators !== false);
 
   if (settings.states) {
     const statesLine = getBlockStatesLine(block);
     if (statesLine) {
-      pushSection(rawtext, [statesLine]);
+      pushSection(rawtext, [statesLine], settings.separators !== false);
     }
   }
 

@@ -3,8 +3,17 @@ export const CHANNEL_ENTITY_WAILA = CHANNEL_WAILA;
 export const CHANNEL_BLOCK_WAILA = CHANNEL_WAILA;
 export const CHANNEL_DEFAULT_WAILA = CHANNEL_WAILA;
 export const CHANNEL_HUD = "insight_hud:";
+export const CHANNEL_STATSCORE_ACTIVITY = "ds:insight:statscore:";
+export const CHANNEL_EFFECTS = "ds:insight:effects:v1:";
+export const CHANNEL_ACTIONBAR_SECONDARY = "ds:insight:actionbar_secondary:";
 
 export const CORE_SETTINGS_DYNAMIC_PROPERTY = "insight:core_settings";
+
+export const STAT_DISPLAY_STYLES = [
+  { id: "glyphs", label: "Only Icons" },
+  { id: "text", label: "Only Text" },
+  { id: "both", label: "Both" },
+];
 
 /**
  * @typedef {object} MainSettings
@@ -17,6 +26,7 @@ export const CORE_SETTINGS_DYNAMIC_PROPERTY = "insight:core_settings";
  * @property {boolean} offhandDurability
  * @property {boolean} armorDurability
  * @property {boolean} wailaMobileLayout
+ * @property {boolean} secondaryActionbar
  * @property {boolean} durabilityMobileLayout
  */
 
@@ -33,18 +43,37 @@ export const CORE_SETTINGS_DYNAMIC_PROPERTY = "insight:core_settings";
  * @property {boolean} identifier
  * @property {boolean} blockTags
  * @property {boolean} states
+ * @property {boolean} separators
  */
 
 /**
  * @typedef {object} EntitySettings
  * @property {boolean} entityRender
  * @property {boolean} health
+ * @property {number} maxHeartDisplayHealth
+ * @property {boolean} effectHearts
+ * @property {boolean} tamedHearts
+ * @property {boolean} absorption
+ * @property {boolean} hunger
+ * @property {boolean} saturation
+ * @property {boolean} armor
+ * @property {boolean} air
+ * @property {boolean} attackDamage
+ * @property {boolean} movementSpeed
+ * @property {boolean} effects
+ * @property {number} maxVisibleEffects
  * @property {boolean} hostile
  * @property {boolean} specialInfo
  * @property {boolean} identifier
  * @property {boolean} typeFamilies
  * @property {boolean} tags
  * @property {boolean} properties
+ * @property {boolean} separators
+ * @property {"glyphs"|"text"|"both"} healthDisplayStyle
+ * @property {"glyphs"|"text"|"both"} hungerDisplayStyle
+ * @property {"glyphs"|"text"|"both"} armorAirDisplayStyle
+ * @property {"glyphs"|"text"|"both"} effectsDisplayStyle
+ * @property {"glyphs"|"text"|"both"} attributesDisplayStyle
  */
 
 /**
@@ -67,6 +96,7 @@ export const DEFAULT_CORE_SETTINGS = {
     armorDurability: true,
     wailaMobileLayout: false,
     durabilityMobileLayout: false,
+    secondaryActionbar: true,
   },
   block: {
     energyContainers: false,
@@ -80,16 +110,35 @@ export const DEFAULT_CORE_SETTINGS = {
     identifier: false,
     blockTags: false,
     states: false,
+    separators: true,
   },
   entity: {
     entityRender: true,
     health: true,
+    maxHeartDisplayHealth: 40,
+    effectHearts: true,
+    tamedHearts: true,
+    absorption: true,
+    hunger: true,
+    saturation: true,
+    armor: true,
+    air: true,
+    attackDamage: true,
+    movementSpeed: false,
+    effects: true,
+    maxVisibleEffects: 4,
     hostile: false,
     specialInfo: false,
     identifier: false,
     typeFamilies: false,
     tags: false,
     properties: false,
+    separators: true,
+    healthDisplayStyle: "glyphs",
+    hungerDisplayStyle: "glyphs",
+    armorAirDisplayStyle: "glyphs",
+    effectsDisplayStyle: "glyphs",
+    attributesDisplayStyle: "glyphs",
   },
 };
 
@@ -102,12 +151,17 @@ export const CORE_LIMITS = {
   maxPanelStyleId: 6,
   minFontScale: 0.5,
   maxFontScale: 1.5,
+  minHeartDisplayHealth: 20,
+  maxHeartDisplayHealth: 200,
+  minVisibleEffects: 1,
+  maxVisibleEffects: 10,
 };
 
 export const WAILA_STYLE_TEXTURE_FIELD_LENGTH = 40;
 export const WAILA_FONT_SCALE_FIELD_LENGTH = 12;
 export const WAILA_LAYOUT_FIELD_LENGTH = 1;
 export const WAILA_META_FIELD_LENGTH = 64;
+export const WAILA_SOURCE_FIELD_LENGTH = 64;
 
 export const WAILA_FONT_SCALE_OPTIONS = [
   {
@@ -172,8 +226,11 @@ export const PANEL_STYLES = [
 
 export const NAMESPACE_LABELS = {
   minecraft: "Minecraft",
+  utilitycraft: "UtilityCraft",
+  ascendant: "UC: Ascendant Technology",
+  at: "UC: Ascendant Technology",
+  dorios_atelier: "Dorios' Atelier",
+  dorios_insight: "Dorios' Insight",
 };
-
-export const HIDDEN_NAMESPACE_LINE_NAMESPACES = ["dorios", "utilitycraft", "better_smelters", "modular_energistics"];
 
 export const EMPTY_WAILA_TEXT = CHANNEL_WAILA;

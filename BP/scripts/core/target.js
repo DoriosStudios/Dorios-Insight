@@ -6,7 +6,8 @@ export const TargetKinds = {
 
 /** @typedef {import("./const.js").MainSettings} MainSettings */
 
-const IGNORED_ENTITY_TARGET_FAMILIES = ["inanimate"];
+const CONTAINER_FAMILY = "utilitycraft:block_container";
+const OUTLINE = "utilitycraft:block_container_outline";
 const TARGET_DISTANCE_EPSILON = 0.1;
 
 function getDistanceBetween(left, right) {
@@ -32,10 +33,11 @@ function getBlockHitDistance(player, blockHit) {
 
     const origin = player.getHeadLocation?.() ?? player.location;
     const blockLocation = blockHit.block.location;
+    const face = blockHit.faceLocation ?? { x: 0.5, y: 0.5, z: 0.5 };
     return getDistanceBetween(origin, {
-        x: blockLocation.x + 0.5,
-        y: blockLocation.y + 0.5,
-        z: blockLocation.z + 0.5
+        x: blockLocation.x + face.x,
+        y: blockLocation.y + face.y,
+        z: blockLocation.z + face.z
     });
 }
 
@@ -47,18 +49,20 @@ function getEntityHitDistance(player, entityHit) {
     return getDistanceBetween(player.getHeadLocation?.() ?? player.location, entityHit?.entity?.location);
 }
 
-function hasTypeFamily(entity, family) {
-    try {
-        return entity
-            ?.getComponent("minecraft:type_family")
-            ?.hasTypeFamily(family) === true;
-    } catch {
-        return false;
+// UtilityCraft temporarily disables the block selection box while its container
+// handles interaction. Both the container and its outline live in the owner's cell.
+function resolveEntityHit(entity) {
+    if (!entity || entity.isValid === false) return;
+    const family = entity.getComponent("minecraft:type_family");
+    if (entity.typeId === OUTLINE || family?.hasTypeFamily(CONTAINER_FAMILY)) {
+        const { x, y, z } = entity.location;
+        const block = entity.dimension.getBlock({ x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) });
+        if (block && !block.isAir && typeof block.permutation.getState("utilitycraft:has_selection") === "boolean") {
+            return { kind: TargetKinds.Block, block };
+        }
+        return;
     }
-}
-
-function shouldIgnoreEntityTarget(entity) {
-    return IGNORED_ENTITY_TARGET_FAMILIES.some((family) => hasTypeFamily(entity, family));
+    if (!family?.hasTypeFamily("inanimate")) return { kind: TargetKinds.Entity, entity };
 }
 
 /**
@@ -66,68 +70,36 @@ function shouldIgnoreEntityTarget(entity) {
  * @param {MainSettings} settings
  */
 export function resolvePlayerTarget(player, settings) {
-    const maxDistance = Math.max(1, Number(settings?.maxDistance) || 8);
-    let entityHit;
-    let blockHit;
-
-    try {
-        const entityHits = player.getEntitiesFromViewDirection({
-            maxDistance,
-            includeLiquidBlocks: true,
-            includePassableBlocks: true
-        });
-
-        if (Array.isArray(entityHits) && entityHits.length > 0) {
-            entityHit = entityHits.find((candidate) => (
-                candidate?.entity && !shouldIgnoreEntityTarget(candidate.entity)
-            ));
-        }
-    } catch {
-        // Entity raycast is optional; fall back to block raycast.
-    }
-
-    try {
-        blockHit = player.getBlockFromViewDirection({
-            maxDistance,
-            includeLiquidBlocks: true,
-            includePassableBlocks: true
-        });
-    } catch {
-        // No target.
-    }
-
-    if (entityHit?.entity && blockHit?.block) {
-        const entityDistance = getEntityHitDistance(player, entityHit);
-        const blockDistance = getBlockHitDistance(player, blockHit);
-
-        if (blockDistance <= entityDistance + TARGET_DISTANCE_EPSILON) {
-            return {
-                kind: TargetKinds.Block,
-                block: blockHit.block
-            };
-        }
-
-        return {
-            kind: TargetKinds.Entity,
-            entity: entityHit.entity
-        };
-    }
-
-    if (entityHit?.entity) {
-        return {
-            kind: TargetKinds.Entity,
-            entity: entityHit.entity
-        };
-    }
-
-    if (blockHit?.block) {
-        return {
-            kind: TargetKinds.Block,
-            block: blockHit.block
-        };
-    }
-
-    return {
-        kind: TargetKinds.None
+    const options = {
+        maxDistance: Math.max(1, Number(settings?.maxDistance) || 8),
+        includeLiquidBlocks: true,
+        includePassableBlocks: true
     };
+    let target = { kind: TargetKinds.None };
+    let distance = Infinity;
+    try {
+        const hit = player.getBlockFromViewDirection(options);
+        if (hit?.block) {
+            target = { kind: TargetKinds.Block, block: hit.block };
+            distance = getBlockHitDistance(player, hit);
+        }
+    } catch { /* The block may have unloaded. */ }
+
+    let hits;
+    try {
+        hits = player.getEntitiesFromViewDirection(options);
+    } catch { return target; }
+    for (const hit of hits ?? []) {
+        try {
+            const hitDistance = getEntityHitDistance(player, hit);
+            const tolerance = target.kind === TargetKinds.Block ? TARGET_DISTANCE_EPSILON : 0;
+            if (hitDistance + tolerance >= distance) continue;
+            const candidate = resolveEntityHit(hit.entity);
+            if (candidate) {
+                target = candidate;
+                distance = hitDistance;
+            }
+        } catch { /* A short-lived outline can expire between the raycast and lookup. */ }
+    }
+    return target;
 }

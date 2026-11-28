@@ -1,0 +1,173 @@
+{
+  "namespace": "insight_actionbar_queue",
+  "root_panel": {
+    "$update_string": "ds:insight:actionbar_secondary:",
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 20,
+    "controls": [
+      {
+        "secondary_data": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "property_bag": {
+            "#stored_secondary_text": ""
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#stored_secondary_text",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hud_title_text_string = #stored_secondary_text) and ((%.31s * #hud_title_text_string) = $update_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "secondary_layout": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "size": [
+            "100%cm",
+            "100%c"
+          ],
+          "controls": [
+            {
+              "secondary_actionbar": {
+                "type": "image",
+                "size": [
+                  "100%cm + 12px",
+                  "100%cm + 5px"
+                ],
+                "texture": "textures/ui/hud_tip_text_background",
+                "alpha": 0.05,
+                "layer": 21,
+                "property_bag": {
+                  "#secondary_text": ""
+                },
+                "controls": [
+                  {
+                    "secondary_message": {
+                      "type": "label",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "color": "$tool_tip_text",
+                      "enable_profanity_filter": true,
+                      "layer": 31,
+                      "text": "#text",
+                      "shadow": true,
+                      "localize": false,
+                      "font_size": "normal",
+                      "font_scale_factor": 0.85,
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_control_name": "secondary_actionbar",
+                          "source_property_name": "#secondary_text",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "max_size": [
+                        240,
+                        "default"
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "secondary_data",
+                    "source_property_name": "(#stored_secondary_text - (%.31s * #stored_secondary_text))",
+                    "target_property_name": "#secondary_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#secondary_text = ''))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always"
+                  }
+                ]
+              }
+            },
+            {
+              "item_tooltip_space": {
+                "type": "label",
+                "alpha": 0,
+                "size": [
+                  "default",
+                  "default"
+                ],
+                "max_size": [
+                  200,
+                  "default"
+                ],
+                "text": "#text",
+                "bindings": [
+                  {
+                    "binding_name": "#item_text",
+                    "binding_name_override": "#text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "interaction_space": {
+                "type": "panel",
+                "size": [
+                  1,
+                  18
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#interact_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "native_actionbar_space": {
+                "type": "panel",
+                "size": [
+                  1,
+                  76
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_visible",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

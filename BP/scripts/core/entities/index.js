@@ -29,12 +29,14 @@ function getEntityRenderHeightClass(entity) {
 
 export function composeEntityTarget(entity, settings) {
     const general = collectEntityGeneral(entity);
+    const canRender = settings?.entityRender !== false && shouldRenderEntity(entity);
 
     return {
-        typeId: String(entity?.typeId || ""),
+        typeId: general.typeId,
         entityId: String(entity?.id || ""),
-        canRender: shouldRenderEntity(entity),
-        renderHeightClass: getEntityRenderHeightClass(entity),
+        canRender,
+        renderHeightClass: canRender ? getEntityRenderHeightClass(entity) : undefined,
+        namespaceLabel: general.namespaceLabel,
         headerText: general.headerText,
         rawtext: renderEntityGeneral(general, settings),
         currentHealth: general.health?.current ?? 0,

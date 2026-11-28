@@ -12,15 +12,6 @@ const pendingByPlayer = new Map();
 const lastByPlayer = new Map();
 let initialized = false;
 
-function ensurePlayer(playerId) {
-    if (!pendingByPlayer.has(playerId)) {
-        pendingByPlayer.set(playerId, []);
-    }
-    if (!lastByPlayer.has(playerId)) {
-        lastByPlayer.set(playerId, new Map());
-    }
-}
-
 function normalizeTitle(namespace, payload) {
     if (payload && typeof payload === "object") {
         return payload;
@@ -42,13 +33,15 @@ function subtitleKey(subtitle) {
     return typeof subtitle === "string" ? subtitle : JSON.stringify(subtitle);
 }
 
-function enqueue(player, namespace, title, subtitle) {
+function enqueue(player, namespace, title, subtitle, prepareTitle) {
     const playerId = player.id;
-    ensurePlayer(playerId);
-
-    const queue = pendingByPlayer.get(playerId);
+    let queue = pendingByPlayer.get(playerId);
+    if (!queue) {
+        queue = [];
+        pendingByPlayer.set(playerId, queue);
+    }
     const existingIndex = queue.findIndex((entry) => entry.namespace === namespace);
-    const entry = { player, namespace, title, subtitle };
+    const entry = { player, namespace, title, subtitle, prepareTitle };
 
     if (existingIndex >= 0) {
         queue[existingIndex] = entry;
@@ -67,10 +60,8 @@ export function sendLatchedPair(player, namespace, title, subtitle, options = {}
         return;
     }
 
-    ensurePlayer(player.id);
-
     const now = system.currentTick;
-    const lastForPlayer = lastByPlayer.get(player.id);
+    const lastForPlayer = lastByPlayer.get(player.id) ?? new Map();
     const nextTitleKey = titleKey(title);
     const nextSubtitleKey = subtitleKey(subtitle);
     const last = lastForPlayer.get(namespace);
@@ -90,7 +81,8 @@ export function sendLatchedPair(player, namespace, title, subtitle, options = {}
         subtitleKey: nextSubtitleKey,
         tick: now
     });
-    enqueue(player, namespace, title, subtitle);
+    lastByPlayer.set(player.id, lastForPlayer);
+    enqueue(player, namespace, title, subtitle, options.prepareTitle);
 }
 
 export function clearLatched(player, namespace) {
@@ -110,20 +102,19 @@ export function initializeTitleBus() {
     initialized = true;
 
     system.runInterval(() => {
-        for (const player of world.getAllPlayers()) {
-            const queue = pendingByPlayer.get(player.id);
-            if (!queue?.length) {
-                continue;
-            }
-
+        for (const [playerId, queue] of pendingByPlayer) {
             const entry = queue.shift();
+            if (!queue.length) {
+                pendingByPlayer.delete(playerId);
+            }
             const options = { ...TITLE_OPTIONS };
             if (entry.subtitle !== undefined) {
                 options.subtitle = entry.subtitle ?? "";
             }
 
             try {
-                entry.player.onScreenDisplay.setTitle(entry.title, options);
+                const title = entry.prepareTitle ? entry.prepareTitle() : entry.title;
+                entry.player.onScreenDisplay.setTitle(title, options);
             } catch {
                 // UI may not be available on this tick.
             }

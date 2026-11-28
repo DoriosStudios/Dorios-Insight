@@ -1,23 +1,21 @@
-# Dorios' Insight v1.2.0
+# Dorios' Insight v1.2.3
 
-Dorios' Insight has been completely reworked with a faster, more customizable WAILA system.
+This update improves block inspection and spreads HUD updates across players.
 
-## Changes
+## Highlights
 
-- Rebuilt the addon with a lightweight and modular core.
-- Added separate information panels for blocks and entities.
-- Added optional block and entity renders beside the WAILA panel.
-- Added UtilityCraft energy, liquid, gas, and overclock information.
-- Added configurable block details, entity health, identifiers, tags, states, and properties.
-- Added durability HUDs for held items, offhand items, and armor.
-- Revamped the settings menu with independent per-player options.
-- Added seven panel styles, five font sizes, and desktop/mobile layouts.
-- Improved target detection and prioritization between blocks and entities.
-- Reduced script and HUD usage through caching, configurable intervals, and skipped duplicate updates.
-- Fixed missing renders, panel spacing, targeting, and durability display issues.
+- The universal block renderer uses the game's item icons for vanilla and addon blocks without a precomputed AUX table.
+- Fixed Power Beacon targeting through the machine's interaction entity or selection outline.
+- Restored addon names for supported packs that moved attribution to item tooltips.
+- The inspection panel fits its longest line. The settings menu has a dedicated HUD Features page.
 
-## Compatibility
+## Other changes
 
-- Compatible with UtilityCraft and addons using Dorios resource tags.
-- Also works as a standalone block and entity inspection addon.
-- Updated to Minecraft Bedrock 1.21.120 and `@minecraft/server` 2.6.0.
+- Kept the Settings Book and separate block and entity **Separators** toggles from v1.2.1.
+- Staggered target checks across players and reduced the frequency of durability checks.
+- Updated entity preview ID handling and internal subtitle visibility.
+- Kept entity stat styles, detailed dropped-item inspection, and StatsCore integration from v1.2.1.
+- Improved secondary actionbar placement and message priority, with a per-player toggle.
+- Added an Ascendant Technology effects panel that can show timers and charges together.
+- Fixed expired effects and secondary actionbar messages lingering after menus.
+- Fixed stray characters in the gas-storage display.

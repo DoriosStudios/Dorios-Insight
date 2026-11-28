@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "generate:block-render-aux": "node scripts/tools/generateBlockRenderAux.js"
+    "generate:addon-sources": "node scripts/tools/generateAddonSources.mjs"
   },
   "dependencies": {
     "@minecraft/server": "^2.7.0"

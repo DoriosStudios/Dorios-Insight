@@ -6,22 +6,32 @@ import {
     DEFAULT_CORE_SETTINGS,
     EMPTY_WAILA_TEXT,
     PANEL_STYLES,
+    STAT_DISPLAY_STYLES,
     WAILA_FONT_SCALE_FIELD_LENGTH,
     WAILA_FONT_SCALE_OPTIONS,
     WAILA_LAYOUT_FIELD_LENGTH,
     WAILA_META_FIELD_LENGTH,
+    WAILA_SOURCE_FIELD_LENGTH,
     WAILA_STYLE_TEXTURE_FIELD_LENGTH
 } from "./const.js";
 import { resolvePlayerTarget, TargetKinds } from "./target.js";
+import { resolveNamespaceLabel } from "./format.js";
 import { buildBlockLabel } from "./blocks/general.js";
 import { composeEntityTarget } from "./entities/index.js";
-import { getBlockRenderAux } from "./render/blockRender.js";
+import { captureBlockSlot, onPreviewOwnerDeath, pickBlockItem, restoreBlockSlot } from "./render/blockRender.js";
+import { initializeActionbarQueue, setSecondaryActionbarEnabled } from "./actionbarQueue.js";
+import { initializeActionbarQueueBridge } from "./actionbarQueueBridge.js";
+import { initializeCustomEffectsHud } from "./effects/titleHandler.js";
+import { initializeStatsCoreActivityHud } from "./hud/statsCoreActivity.js";
 import { updateDurabilityIndicator } from "./hud/durabilityIndicator.js";
 import { clearLatched, initializeTitleBus, sendLatchedPair } from "./titleBus.js";
 
+const MIN_DURABILITY_INTERVAL_TICKS = 8;
+
 let initialized = false;
-let systemTick = 0;
+let nextPlayerPhase = 0;
 const playerSettingsCache = new Map();
+const playerUpdates = new Map();
 
 /** @typedef {import("./const.js").CoreSettings} CoreSettings */
 /** @typedef {import("./const.js").MainSettings} MainSettings */
@@ -86,6 +96,7 @@ function normalizeMainSettings(settings = {}, player) {
         : undefined;
 
     return {
+        secondaryActionbar: main.secondaryActionbar !== false,
         enabled: main.enabled !== false,
         updateIntervalTicks: clampNumber(
             main.updateIntervalTicks,
@@ -132,23 +143,74 @@ function normalizeBlockSettings(settings = {}) {
         location: block.location === true,
         identifier: block.identifier === true,
         blockTags: block.blockTags === true,
-        states: block.states === true
+        states: block.states === true,
+        separators: block.separators !== false
     };
 }
 
 function normalizeEntitySettings(settings = {}) {
-    const entity = getSettingsSection(settings, "entity");
+  const entity = getSettingsSection(settings, "entity");
+  const displayStyleIds = new Set(STAT_DISPLAY_STYLES.map((style) => style.id));
+  const normalizeDisplayStyle = (value, fallback) =>
+    displayStyleIds.has(value) ? value : fallback;
 
-    return {
-        entityRender: entity?.entityRender !== false,
-        health: entity?.health !== false,
-        hostile: entity?.hostile === true,
-        specialInfo: entity?.specialInfo === true,
-        identifier: entity?.identifier === true,
-        typeFamilies: entity?.typeFamilies === true,
-        tags: entity?.tags === true,
-        properties: entity?.properties === true
-    };
+  return {
+    entityRender: entity?.entityRender !== false,
+    health: entity?.health !== false,
+    maxHeartDisplayHealth: clampNumber(
+      entity?.maxHeartDisplayHealth,
+      CORE_LIMITS.minHeartDisplayHealth,
+      CORE_LIMITS.maxHeartDisplayHealth,
+      DEFAULT_CORE_SETTINGS.entity.maxHeartDisplayHealth,
+    ),
+    effectHearts: entity?.effectHearts !== false,
+    tamedHearts: typeof entity?.tamedHearts === "boolean"
+      ? entity.tamedHearts
+      : entity?.animalHearts !== false,
+    absorption: entity?.absorption !== false,
+    hunger: entity?.hunger !== false,
+    saturation: entity?.saturation !== false,
+    armor: entity?.armor !== false,
+    air: entity?.air !== false,
+    attackDamage: typeof entity?.attackDamage === "boolean"
+      ? entity.attackDamage
+      : entity?.attributes !== false,
+    movementSpeed: entity?.movementSpeed === true,
+    effects: entity?.effects !== false,
+    maxVisibleEffects: clampNumber(
+      entity?.maxVisibleEffects,
+      CORE_LIMITS.minVisibleEffects,
+      CORE_LIMITS.maxVisibleEffects,
+      DEFAULT_CORE_SETTINGS.entity.maxVisibleEffects,
+    ),
+    hostile: entity?.hostile === true,
+    specialInfo: entity?.specialInfo === true,
+    identifier: entity?.identifier === true,
+    typeFamilies: entity?.typeFamilies === true,
+    tags: entity?.tags === true,
+    properties: entity?.properties === true,
+    separators: entity?.separators !== false,
+    healthDisplayStyle: normalizeDisplayStyle(
+      entity?.healthDisplayStyle,
+      DEFAULT_CORE_SETTINGS.entity.healthDisplayStyle,
+    ),
+    hungerDisplayStyle: normalizeDisplayStyle(
+      entity?.hungerDisplayStyle,
+      DEFAULT_CORE_SETTINGS.entity.hungerDisplayStyle,
+    ),
+    armorAirDisplayStyle: normalizeDisplayStyle(
+      entity?.armorAirDisplayStyle,
+      DEFAULT_CORE_SETTINGS.entity.armorAirDisplayStyle,
+    ),
+    effectsDisplayStyle: normalizeDisplayStyle(
+      entity?.effectsDisplayStyle,
+      DEFAULT_CORE_SETTINGS.entity.effectsDisplayStyle,
+    ),
+    attributesDisplayStyle: normalizeDisplayStyle(
+      entity?.attributesDisplayStyle,
+      DEFAULT_CORE_SETTINGS.entity.attributesDisplayStyle,
+    ),
+  };
 }
 
 /**
@@ -212,6 +274,8 @@ function saveSettings(player, settings) {
     const cacheKey = getPlayerSettingsCacheKey(player);
     if (cacheKey) {
         playerSettingsCache.set(cacheKey, normalized);
+        setSecondaryActionbarEnabled(player, normalized.main.secondaryActionbar);
+        startPlayerUpdates(player, true);
     }
 
     return normalized;
@@ -320,7 +384,7 @@ function normalizeRawtextParts(parts) {
  * @param {Array<object>} parts
  * @param {MainSettings} mainSettings
  */
-function buildWailaRawMessage(parts, mainSettings, meta = "default:") {
+function buildWailaRawMessage(parts, mainSettings, meta, source) {
     const rawtext = normalizeRawtextParts(parts);
 
     if (!rawtext.length) {
@@ -329,105 +393,139 @@ function buildWailaRawMessage(parts, mainSettings, meta = "default:") {
         };
     }
 
+    const sourceField = source.slice(0, WAILA_SOURCE_FIELD_LENGTH).padEnd(WAILA_SOURCE_FIELD_LENGTH, "~");
     const metaField = String(meta || "default:")
         .slice(0, WAILA_META_FIELD_LENGTH)
         .padEnd(WAILA_META_FIELD_LENGTH, "~");
 
     return {
         rawtext: [
-            { text: `${CHANNEL_WAILA}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${buildLayoutField(mainSettings)}${metaField}` },
+            { text: `${CHANNEL_WAILA}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${buildLayoutField(mainSettings)}${metaField}${sourceField}` },
             ...rawtext
         ]
     };
 }
 
-function buildWailaPayload(title, subtitleText = "") {
-    return {
-        title,
-        subtitleText: String(subtitleText || "")
-    };
-}
-
-function getSafeBlockRenderAux(block, blockSettings) {
-    if (!blockSettings.blockRender) {
-        return 0;
-    }
-
-    try {
-        return getBlockRenderAux(block) || 0;
-    } catch {
-        return 0;
-    }
-}
-
 /** @param {CoreSettings} settings */
-function composeTargetMessage(player, settings) {
+function sendTargetMessage(player, settings, state) {
     const target = resolvePlayerTarget(player, settings.main);
-
     if (target.kind === TargetKinds.Entity) {
         const entityTarget = composeEntityTarget(target.entity, settings.entity);
-        const shouldRenderEntity = settings.entity.entityRender && entityTarget.canRender;
+        const shouldRenderEntity = settings.entity.entityRender && entityTarget.canRender && entityTarget.entityId;
         const renderMeta = shouldRenderEntity
             ? `entity:${entityTarget.renderHeightClass}:${entityTarget.entityId}`
             : "default:";
-        return buildWailaPayload(
-            buildWailaRawMessage(
-                entityTarget.rawtext,
-                settings.main,
-                renderMeta
-            ),
-            shouldRenderEntity ? entityTarget.entityId : ""
-        );
+        const title = buildWailaRawMessage(entityTarget.rawtext, settings.main, renderMeta, entityTarget.namespaceLabel);
+        const subtitle = shouldRenderEntity ? { rawtext: [{ text: entityTarget.entityId }] } : "";
+        sendLatchedPair(player, CHANNEL_WAILA, title, subtitle);
+        return;
     }
 
     if (target.kind === TargetKinds.Block) {
-        const renderAux = getSafeBlockRenderAux(target.block, settings.block);
-        return buildWailaPayload(
-            buildWailaRawMessage(
-                buildBlockLabel(target.block, settings.block),
-                settings.main,
-                renderAux ? `block:${renderAux}` : "default:"
-            )
-        );
+        const parts = buildBlockLabel(target.block, settings.block);
+        const source = resolveNamespaceLabel(target.block.typeId);
+        const message = meta => buildWailaRawMessage(parts, settings.main, meta, source);
+        let pick;
+        if (settings.block.blockRender) {
+            try { pick = pickBlockItem(target.block, state); } catch { /* The block label is still available. */ }
+        }
+        if (!pick?.item) return sendLatchedPair(player, CHANNEL_WAILA, message("default:"), "");
+
+        // The bus may queue durability first. Pulse the slot only when this
+        // WAILA title actually goes to the client, including keepalive sends.
+        return sendLatchedPair(player, CHANNEL_WAILA, message(`block:${pick.revision}`), "", {
+            prepareTitle() {
+                try {
+                    if (captureBlockSlot(player, pick.item)) {
+                        state.iconPhase = state.iconPhase === "a" ? "b" : "a";
+                        return message(`slot:${state.iconPhase}`);
+                    }
+                } catch { /* The inventory may have become unavailable. */ }
+                return message("default:");
+            }
+        });
     }
 
-    return buildWailaPayload({ rawtext: [{ text: EMPTY_WAILA_TEXT }] });
+    return clearLatched(player, CHANNEL_WAILA);
 }
 
-function sendWailaMessage(player, payload, mainSettings = DEFAULT_CORE_SETTINGS.main) {
-    const title = payload?.title ?? payload;
-    const subtitleText = payload?.subtitleText ?? "";
+function stopPlayerUpdates(playerId) {
+    const state = playerUpdates.get(playerId);
+    if (!state) {
+        return;
+    }
 
-    try {
-        const rawtext = normalizeRawtextParts(title?.rawtext);
-        if (rawtext.length === 1 && rawtext[0]?.text === EMPTY_WAILA_TEXT) {
-            clearLatched(player, CHANNEL_WAILA);
+    system.clearRun(state.job);
+    playerUpdates.delete(playerId);
+}
+
+function startPlayerUpdates(player, settingsChanged = false) {
+    if (playerUpdates.has(player.id)) {
+        if (!settingsChanged) {
             return;
         }
-
-        sendLatchedPair(player, CHANNEL_WAILA, title, subtitleText);
-    } catch {
-        // Skip players that are not ready yet.
+        stopPlayerUpdates(player.id);
     }
+
+    const settings = getCoreSettings(player);
+    if (!settings.main.enabled) {
+        if (settingsChanged) {
+            clearLatched(player, CHANNEL_WAILA);
+            updateDurabilityIndicator(player, {
+                ...settings.main,
+                mainhandDurability: false,
+                offhandDurability: false,
+                armorDurability: false
+            });
+        }
+        return;
+    }
+
+    // Players with the same refresh interval should not all do raycasts on the same tick.
+    let delay = 1;
+    if (!settingsChanged) {
+        const interval = settings.main.updateIntervalTicks;
+        const phase = nextPlayerPhase++ % interval;
+        const firstTickPhase = (system.currentTick + 1) % interval;
+        delay += (phase + interval - firstTickPhase) % interval;
+    }
+    const state = {
+        nextWaila: system.currentTick + delay,
+        nextDurability: system.currentTick + delay,
+        job: system.runTimeout(() => updatePlayer(player, state), delay)
+    };
+    playerUpdates.set(player.id, state);
 }
 
-function tickPlayers() {
-    systemTick += 1;
+function updatePlayer(player, state) {
+    if (playerUpdates.get(player.id) !== state) {
+        return;
+    }
 
-    for (const player of world.getAllPlayers()) {
+    const settings = getCoreSettings(player);
+    const now = system.currentTick;
+    const wailaInterval = settings.main.updateIntervalTicks;
+
+    if (now >= state.nextWaila) {
+        state.nextWaila = now + wailaInterval;
         try {
-            const settings = getCoreSettings(player);
-            if (!settings.main.enabled || systemTick % settings.main.updateIntervalTicks !== 0) {
-                continue;
-            }
-
-            const targetPayload = composeTargetMessage(player, settings);
-            sendWailaMessage(player, targetPayload, settings.main);
-            updateDurabilityIndicator(player, settings.main);
+            sendTargetMessage(player, settings, state);
         } catch {
-            sendWailaMessage(player, { rawtext: [{ text: EMPTY_WAILA_TEXT }] });
+            clearLatched(player, CHANNEL_WAILA);
         }
     }
+
+    if (now >= state.nextDurability) {
+        state.nextDurability = now + Math.max(MIN_DURABILITY_INTERVAL_TICKS, wailaInterval);
+        try {
+            updateDurabilityIndicator(player, settings.main);
+        } catch {
+            // Try again on the next durability update if the player's UI is unavailable.
+        }
+    }
+
+    const nextUpdate = Math.min(state.nextWaila, state.nextDurability);
+    state.job = system.runTimeout(() => updatePlayer(player, state), nextUpdate - now);
 }
 
 export function initializeGlobalPlayerInterval() {
@@ -438,18 +536,29 @@ export function initializeGlobalPlayerInterval() {
     initialized = true;
 
     initializeTitleBus();
-    world.afterEvents.playerSpawn.subscribe((event) => {
-        if (!event.initialSpawn) {
-            return;
-        }
-
-        system.runTimeout(() => {
-            try {
-                updateDurabilityIndicator(event.player, getCoreSettings(event.player).main);
-            } catch {
-                // Player UI may not be ready on the first spawn tick.
-            }
-        }, 20);
+    initializeActionbarQueue();
+    initializeActionbarQueueBridge();
+    initializeStatsCoreActivityHud();
+    initializeCustomEffectsHud();
+    world.afterEvents.playerSpawn.subscribe(({ player }) => {
+        restoreBlockSlot(player);
+        setSecondaryActionbarEnabled(player, getCoreSettings(player).main.secondaryActionbar);
+        startPlayerUpdates(player);
     });
-    system.runInterval(tickPlayers, 1);
+    world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+        if (deadEntity?.isValid && deadEntity.typeId === "minecraft:player") {
+            onPreviewOwnerDeath(deadEntity);
+        }
+    });
+    world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+        stopPlayerUpdates(playerId);
+        playerSettingsCache.delete(playerId);
+    });
+    world.afterEvents.worldLoad.subscribe(() => {
+        for (const player of world.getAllPlayers()) {
+            restoreBlockSlot(player);
+            setSecondaryActionbarEnabled(player, getCoreSettings(player).main.secondaryActionbar);
+            startPlayerUpdates(player);
+        }
+    });
 }

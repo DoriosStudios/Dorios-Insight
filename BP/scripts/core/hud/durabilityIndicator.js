@@ -263,10 +263,12 @@ function shouldShowEquipmentSlot(config, settings = {}) {
 
 function encodeEquipmentData(player, settings = {}) {
     let equippable;
-    try {
-        equippable = player.getComponent?.("minecraft:equippable");
-    } catch {
-        equippable = undefined;
+    if (settings.armorDurability !== false || settings.offhandDurability !== false) {
+        try {
+            equippable = player.getComponent?.("minecraft:equippable");
+        } catch {
+            equippable = undefined;
+        }
     }
 
     return EQUIPMENT_SLOT_CONFIGS.map((config) => {
