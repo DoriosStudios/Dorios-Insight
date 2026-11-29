@@ -290,3 +290,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=Gezähmt
+ui.dorios.insight.taming.untamed=Ungezähmt
+ui.dorios.insight.taming.owner=Besitzer:
+ui.dorios.insight.taming.owner_unavailable=Nicht verfügbar
+ui.dorios.insight.taming.your_pet=Dein Haustier
+ui.dorios.insight.taming.items=Zähmen mit:
+ui.dorios.insight.taming.ride=Zum Zähmen aufsteigen
+
+ui.dorios.insight.mount.speed=Bewegungsgeschwindigkeit:
+ui.dorios.insight.mount.power_jump=Kann Sprünge aufladen
+ui.dorios.insight.mount.equipment=Ausrüstung:
+
+ui.dorios.insight.machine.status=Status:
+ui.dorios.insight.machine.last_warning=Letzte Warnung:
+ui.dorios.insight.machine.running=In Betrieb
+ui.dorios.insight.machine.no_energy=Keine Energie
+ui.dorios.insight.machine.output_full=Ausgabe voll
+ui.dorios.insight.machine.invalid_recipe=Ungültiges Rezept
+ui.dorios.insight.machine.no_input=Kein Eingabegegenstand
+ui.dorios.insight.machine.no_recipe=Kein Rezept
+ui.dorios.insight.machine.recipe_conflict=Rezeptkonflikt
+
+ui.dorios.insight.container.contents=Inhalt
+ui.dorios.insight.container.more=(+%1 Stapel)
+ui.dorios.insight.container.empty=Leer

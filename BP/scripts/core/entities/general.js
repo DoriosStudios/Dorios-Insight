@@ -1,3 +1,5 @@
+import { collectEntityTaming, renderEntityTaming } from "./taming.js";
+import { renderMountDetails } from "./mount.js";
 import {
   formatTypeIdToText,
   normalizeHeaderText,
@@ -160,7 +162,7 @@ function getEntityProperties(entity) {
   }
 }
 
-export function collectEntityGeneral(entity) {
+export function collectEntityGeneral(entity, settings = {}, viewer) {
   const entityTypeId = String(entity?.typeId || "").trim();
   const itemStack = entityTypeId === "minecraft:item"
     ? getItemStackFromEntity(entity)
@@ -181,9 +183,12 @@ export function collectEntityGeneral(entity) {
       : "";
   const headerText = nameTag || fallbackName;
   const families = isDroppedItem ? [] : getEntityTypeFamilies(entity);
+  const taming = !isDroppedItem && (settings.tamingInfo !== false || settings.tamedHearts !== false)
+    ? collectEntityTaming(entity, settings.tamingInfo !== false, viewer?.id)
+    : undefined;
   const glyphStats = isDroppedItem
     ? undefined
-    : collectEntityGlyphStats(entity);
+    : collectEntityGlyphStats(entity, taming?.tamed === true);
 
   return {
     typeId,
@@ -195,6 +200,7 @@ export function collectEntityGeneral(entity) {
     namespaceLabel: resolveNamespaceLabel(typeId),
     health: glyphStats?.health,
     glyphStats,
+    taming,
     families,
     entity,
     itemStack,
@@ -205,7 +211,7 @@ export function collectEntityGeneral(entity) {
   };
 }
 
-export function renderEntityGeneral(data, settings = {}) {
+export function renderEntityGeneral(data, settings = {}, sneaking = false) {
   if (!data) {
     return [];
   }
@@ -222,12 +228,21 @@ export function renderEntityGeneral(data, settings = {}) {
     details.push(...collectItemStackInfo(data.itemStack));
   }
 
+  if (settings.tamingInfo !== false && data.taming) {
+    details.push(...renderEntityTaming(data.taming, sneaking));
+  }
+
   if (settings.hostile && !data.isDroppedItem) {
     details.push({ text: `\n§fHostile: ${data.isHostile ? "Yes" : "No"}§r` });
   }
 
   const showSeparators = settings.separators !== false;
   pushSection(rawtext, details, showSeparators);
+
+  if (sneaking && settings.mountDetails !== false && !data.isDroppedItem) {
+    const movement = settings.movementSpeed ? undefined : data.glyphStats?.attributes?.movement;
+    pushSection(rawtext, renderMountDetails(data.entity, movement), showSeparators);
+  }
 
   if (settings.specialInfo && !data.isDroppedItem) {
     pushSection(

@@ -27,6 +27,7 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} armorDurability
  * @property {boolean} wailaMobileLayout
  * @property {boolean} secondaryActionbar
+ * @property {"bottom"|"waila"} secondaryActionbarAnchor
  * @property {boolean} durabilityMobileLayout
  */
 
@@ -36,8 +37,11 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} fluidContainers
  * @property {boolean} gasContainers
  * @property {boolean} overclockLevel
+ * @property {boolean} machineStatus
+ * @property {boolean} containerPreview
  * @property {boolean} blockRender
  * @property {boolean} preferredTool
+ * @property {"text"|"icon"} preferredToolDisplayStyle
  * @property {boolean} toolTier
  * @property {boolean} location
  * @property {boolean} identifier
@@ -52,6 +56,8 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} health
  * @property {number} maxHeartDisplayHealth
  * @property {boolean} effectHearts
+ * @property {boolean} tamingInfo
+ * @property {boolean} mountDetails
  * @property {boolean} tamedHearts
  * @property {boolean} absorption
  * @property {boolean} hunger
@@ -87,7 +93,7 @@ export const STAT_DISPLAY_STYLES = [
 export const DEFAULT_CORE_SETTINGS = {
   main: {
     enabled: true,
-    updateIntervalTicks: 4,
+    updateIntervalTicks: 6,
     maxDistance: 8,
     panelStyleId: 0,
     fontScale: 1,
@@ -97,14 +103,18 @@ export const DEFAULT_CORE_SETTINGS = {
     wailaMobileLayout: false,
     durabilityMobileLayout: false,
     secondaryActionbar: true,
+    secondaryActionbarAnchor: "bottom",
   },
   block: {
     energyContainers: false,
     fluidContainers: false,
     gasContainers: false,
     overclockLevel: false,
+    machineStatus: true,
+    containerPreview: false,
     blockRender: true,
     preferredTool: false,
+    preferredToolDisplayStyle: "text",
     toolTier: false,
     location: false,
     identifier: false,
@@ -117,6 +127,8 @@ export const DEFAULT_CORE_SETTINGS = {
     health: true,
     maxHeartDisplayHealth: 40,
     effectHearts: true,
+    tamingInfo: true,
+    mountDetails: true,
     tamedHearts: true,
     absorption: true,
     hunger: true,
@@ -162,6 +174,7 @@ export const WAILA_FONT_SCALE_FIELD_LENGTH = 12;
 export const WAILA_LAYOUT_FIELD_LENGTH = 1;
 export const WAILA_META_FIELD_LENGTH = 64;
 export const WAILA_SOURCE_FIELD_LENGTH = 64;
+export const WAILA_TOOL_TEXTURE_FIELD_LENGTH = 40;
 
 export const WAILA_FONT_SCALE_OPTIONS = [
   {

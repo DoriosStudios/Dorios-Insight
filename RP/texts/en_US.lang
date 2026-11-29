@@ -311,3 +311,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=Tamed
+ui.dorios.insight.taming.untamed=Untamed
+ui.dorios.insight.taming.owner=Owner:
+ui.dorios.insight.taming.owner_unavailable=Unavailable
+ui.dorios.insight.taming.your_pet=Your Pet
+ui.dorios.insight.taming.items=Tame with:
+ui.dorios.insight.taming.ride=Ride it to tame it
+
+ui.dorios.insight.mount.speed=Movement Speed:
+ui.dorios.insight.mount.power_jump=Can Power Jump
+ui.dorios.insight.mount.equipment=Equipment:
+
+ui.dorios.insight.machine.status=Status:
+ui.dorios.insight.machine.last_warning=Last Warning:
+ui.dorios.insight.machine.running=Running
+ui.dorios.insight.machine.no_energy=No Energy
+ui.dorios.insight.machine.output_full=Output Full
+ui.dorios.insight.machine.invalid_recipe=Invalid Recipe
+ui.dorios.insight.machine.no_input=No Input Item
+ui.dorios.insight.machine.no_recipe=No Recipe
+ui.dorios.insight.machine.recipe_conflict=Recipe Conflict
+
+ui.dorios.insight.container.contents=Contents
+ui.dorios.insight.container.more=(+%1 stacks)
+ui.dorios.insight.container.empty=Empty

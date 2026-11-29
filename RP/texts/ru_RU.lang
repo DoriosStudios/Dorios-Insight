@@ -290,3 +290,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=Приручён
+ui.dorios.insight.taming.untamed=Не приручён
+ui.dorios.insight.taming.owner=Владелец:
+ui.dorios.insight.taming.owner_unavailable=Недоступен
+ui.dorios.insight.taming.your_pet=Ваш питомец
+ui.dorios.insight.taming.items=Приручается с помощью:
+ui.dorios.insight.taming.ride=Оседлайте, чтобы приручить
+
+ui.dorios.insight.mount.speed=Скорость передвижения:
+ui.dorios.insight.mount.power_jump=Может заряжать прыжок
+ui.dorios.insight.mount.equipment=Снаряжение:
+
+ui.dorios.insight.machine.status=Состояние:
+ui.dorios.insight.machine.last_warning=Последнее предупреждение:
+ui.dorios.insight.machine.running=Работает
+ui.dorios.insight.machine.no_energy=Нет энергии
+ui.dorios.insight.machine.output_full=Выход заполнен
+ui.dorios.insight.machine.invalid_recipe=Недопустимый рецепт
+ui.dorios.insight.machine.no_input=Нет предмета на входе
+ui.dorios.insight.machine.no_recipe=Нет рецепта
+ui.dorios.insight.machine.recipe_conflict=Конфликт рецептов
+
+ui.dorios.insight.container.contents=Содержимое
+ui.dorios.insight.container.more=(ещё %1 стоп.)
+ui.dorios.insight.container.empty=Пусто

@@ -290,3 +290,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=Apprivoisé
+ui.dorios.insight.taming.untamed=Sauvage
+ui.dorios.insight.taming.owner=Propriétaire :
+ui.dorios.insight.taming.owner_unavailable=Indisponible
+ui.dorios.insight.taming.your_pet=Votre animal
+ui.dorios.insight.taming.items=Apprivoiser avec :
+ui.dorios.insight.taming.ride=Montez dessus pour l’apprivoiser
+
+ui.dorios.insight.mount.speed=Vitesse de déplacement :
+ui.dorios.insight.mount.power_jump=Peut charger son saut
+ui.dorios.insight.mount.equipment=Équipement :
+
+ui.dorios.insight.machine.status=État :
+ui.dorios.insight.machine.last_warning=Dernier avertissement :
+ui.dorios.insight.machine.running=En marche
+ui.dorios.insight.machine.no_energy=Sans énergie
+ui.dorios.insight.machine.output_full=Sortie pleine
+ui.dorios.insight.machine.invalid_recipe=Recette invalide
+ui.dorios.insight.machine.no_input=Aucun objet en entrée
+ui.dorios.insight.machine.no_recipe=Aucune recette
+ui.dorios.insight.machine.recipe_conflict=Conflit de recette
+
+ui.dorios.insight.container.contents=Contenu
+ui.dorios.insight.container.more=(+%1 piles)
+ui.dorios.insight.container.empty=Vide

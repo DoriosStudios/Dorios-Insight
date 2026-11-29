@@ -290,3 +290,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=手なずけ済み
+ui.dorios.insight.taming.untamed=野生
+ui.dorios.insight.taming.owner=飼い主：
+ui.dorios.insight.taming.owner_unavailable=不明
+ui.dorios.insight.taming.your_pet=あなたのペット
+ui.dorios.insight.taming.items=手なずけるアイテム：
+ui.dorios.insight.taming.ride=乗って手なずける
+
+ui.dorios.insight.mount.speed=移動速度：
+ui.dorios.insight.mount.power_jump=ジャンプを溜められる
+ui.dorios.insight.mount.equipment=装備：
+
+ui.dorios.insight.machine.status=状態：
+ui.dorios.insight.machine.last_warning=最後の警告：
+ui.dorios.insight.machine.running=稼働中
+ui.dorios.insight.machine.no_energy=エネルギー不足
+ui.dorios.insight.machine.output_full=出力スロットが満杯
+ui.dorios.insight.machine.invalid_recipe=無効なレシピ
+ui.dorios.insight.machine.no_input=入力アイテムなし
+ui.dorios.insight.machine.no_recipe=レシピなし
+ui.dorios.insight.machine.recipe_conflict=レシピが競合
+
+ui.dorios.insight.container.contents=中身
+ui.dorios.insight.container.more=（ほか%1スタック）
+ui.dorios.insight.container.empty=空

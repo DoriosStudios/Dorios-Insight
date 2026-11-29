@@ -27,8 +27,8 @@ function getEntityRenderHeightClass(entity) {
     }
 }
 
-export function composeEntityTarget(entity, settings) {
-    const general = collectEntityGeneral(entity);
+export function composeEntityTarget(entity, settings, viewer) {
+    const general = collectEntityGeneral(entity, settings, viewer);
     const canRender = settings?.entityRender !== false && shouldRenderEntity(entity);
 
     return {
@@ -38,7 +38,7 @@ export function composeEntityTarget(entity, settings) {
         renderHeightClass: canRender ? getEntityRenderHeightClass(entity) : undefined,
         namespaceLabel: general.namespaceLabel,
         headerText: general.headerText,
-        rawtext: renderEntityGeneral(general, settings),
+        rawtext: renderEntityGeneral(general, settings, viewer?.isSneaking === true),
         currentHealth: general.health?.current ?? 0,
         maxHealth: general.health?.max ?? 0
     };

@@ -1,3 +1,4 @@
+import { rememberTamedOwnerName } from "./entities/taming.js";
 import { system, world } from "@minecraft/server";
 import {
     CHANNEL_WAILA,
@@ -12,14 +13,15 @@ import {
     WAILA_LAYOUT_FIELD_LENGTH,
     WAILA_META_FIELD_LENGTH,
     WAILA_SOURCE_FIELD_LENGTH,
-    WAILA_STYLE_TEXTURE_FIELD_LENGTH
+    WAILA_STYLE_TEXTURE_FIELD_LENGTH,
+    WAILA_TOOL_TEXTURE_FIELD_LENGTH
 } from "./const.js";
 import { resolvePlayerTarget, TargetKinds } from "./target.js";
 import { resolveNamespaceLabel } from "./format.js";
-import { buildBlockLabel } from "./blocks/general.js";
+import { composeBlockTarget } from "./blocks/general.js";
 import { composeEntityTarget } from "./entities/index.js";
 import { captureBlockSlot, onPreviewOwnerDeath, pickBlockItem, restoreBlockSlot } from "./render/blockRender.js";
-import { initializeActionbarQueue, setSecondaryActionbarEnabled } from "./actionbarQueue.js";
+import { initializeActionbarQueue, configureSecondaryActionbar } from "./actionbarQueue.js";
 import { initializeActionbarQueueBridge } from "./actionbarQueueBridge.js";
 import { initializeCustomEffectsHud } from "./effects/titleHandler.js";
 import { initializeStatsCoreActivityHud } from "./hud/statsCoreActivity.js";
@@ -27,6 +29,7 @@ import { updateDurabilityIndicator } from "./hud/durabilityIndicator.js";
 import { clearLatched, initializeTitleBus, sendLatchedPair } from "./titleBus.js";
 
 const MIN_DURABILITY_INTERVAL_TICKS = 8;
+const SETTINGS_VERSION = 1;
 
 let initialized = false;
 let nextPlayerPhase = 0;
@@ -97,6 +100,7 @@ function normalizeMainSettings(settings = {}, player) {
 
     return {
         secondaryActionbar: main.secondaryActionbar !== false,
+        secondaryActionbarAnchor: main.secondaryActionbarAnchor === "waila" ? "waila" : "bottom",
         enabled: main.enabled !== false,
         updateIntervalTicks: clampNumber(
             main.updateIntervalTicks,
@@ -137,8 +141,11 @@ function normalizeBlockSettings(settings = {}) {
         fluidContainers: block.fluidContainers === true,
         gasContainers: block.gasContainers === true,
         overclockLevel: block.overclockLevel === true,
+        machineStatus: block.machineStatus !== false,
+        containerPreview: block.containerPreview === true,
         blockRender: block.blockRender !== false,
         preferredTool: block.preferredTool === true,
+        preferredToolDisplayStyle: block.preferredToolDisplayStyle === "icon" ? "icon" : "text",
         toolTier: block.toolTier === true,
         location: block.location === true,
         identifier: block.identifier === true,
@@ -164,6 +171,8 @@ function normalizeEntitySettings(settings = {}) {
       DEFAULT_CORE_SETTINGS.entity.maxHeartDisplayHealth,
     ),
     effectHearts: entity?.effectHearts !== false,
+    tamingInfo: entity?.tamingInfo !== false,
+    mountDetails: entity?.mountDetails !== false,
     tamedHearts: typeof entity?.tamedHearts === "boolean"
       ? entity.tamedHearts
       : entity?.animalHearts !== false,
@@ -237,7 +246,14 @@ function readStoredSettings(source, player) {
     try {
         const raw = source?.getDynamicProperty?.(CORE_SETTINGS_DYNAMIC_PROPERTY);
         if (typeof raw === "string" && raw.length) {
-            return normalizeSettings(JSON.parse(raw), player);
+            const settings = JSON.parse(raw);
+            const main = getSettingsSection(settings, "main");
+            // Before settings were versioned, every saved profile wrote out
+            // the default refresh interval even if the player never set it.
+            if (settings?.settingsVersion === undefined && main?.updateIntervalTicks === 4) {
+                main.updateIntervalTicks = DEFAULT_CORE_SETTINGS.main.updateIntervalTicks;
+            }
+            return normalizeSettings(settings, player);
         }
     } catch {
         // Use defaults when the property is missing or malformed.
@@ -266,7 +282,10 @@ function saveSettings(player, settings) {
 
     try {
         const target = player ?? world;
-        target.setDynamicProperty(CORE_SETTINGS_DYNAMIC_PROPERTY, JSON.stringify(normalized));
+        target.setDynamicProperty(CORE_SETTINGS_DYNAMIC_PROPERTY, JSON.stringify({
+            settingsVersion: SETTINGS_VERSION,
+            ...normalized
+        }));
     } catch {
         // Runtime settings still work in memory if persistence is unavailable.
     }
@@ -274,7 +293,7 @@ function saveSettings(player, settings) {
     const cacheKey = getPlayerSettingsCacheKey(player);
     if (cacheKey) {
         playerSettingsCache.set(cacheKey, normalized);
-        setSecondaryActionbarEnabled(player, normalized.main.secondaryActionbar);
+        configureSecondaryActionbar(player, normalized.main);
         startPlayerUpdates(player, true);
     }
 
@@ -384,7 +403,7 @@ function normalizeRawtextParts(parts) {
  * @param {Array<object>} parts
  * @param {MainSettings} mainSettings
  */
-function buildWailaRawMessage(parts, mainSettings, meta, source) {
+function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "") {
     const rawtext = normalizeRawtextParts(parts);
 
     if (!rawtext.length) {
@@ -397,10 +416,12 @@ function buildWailaRawMessage(parts, mainSettings, meta, source) {
     const metaField = String(meta || "default:")
         .slice(0, WAILA_META_FIELD_LENGTH)
         .padEnd(WAILA_META_FIELD_LENGTH, "~");
+    const toolTexture = toolIcon ? `textures/items/${toolIcon}` : "";
+    const toolField = toolTexture.slice(0, WAILA_TOOL_TEXTURE_FIELD_LENGTH).padEnd(WAILA_TOOL_TEXTURE_FIELD_LENGTH, "~");
 
     return {
         rawtext: [
-            { text: `${CHANNEL_WAILA}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${buildLayoutField(mainSettings)}${metaField}${sourceField}` },
+            { text: `${CHANNEL_WAILA}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${buildLayoutField(mainSettings)}${metaField}${sourceField}${toolField}` },
             ...rawtext
         ]
     };
@@ -409,8 +430,11 @@ function buildWailaRawMessage(parts, mainSettings, meta, source) {
 /** @param {CoreSettings} settings */
 function sendTargetMessage(player, settings, state) {
     const target = resolvePlayerTarget(player, settings.main);
+    const showContainerPreview = target.kind === TargetKinds.Block && settings.block.containerPreview && player.isSneaking;
+    if (!showContainerPreview) state.containerPreview = undefined;
+
     if (target.kind === TargetKinds.Entity) {
-        const entityTarget = composeEntityTarget(target.entity, settings.entity);
+        const entityTarget = composeEntityTarget(target.entity, settings.entity, player);
         const shouldRenderEntity = settings.entity.entityRender && entityTarget.canRender && entityTarget.entityId;
         const renderMeta = shouldRenderEntity
             ? `entity:${entityTarget.renderHeightClass}:${entityTarget.entityId}`
@@ -422,9 +446,12 @@ function sendTargetMessage(player, settings, state) {
     }
 
     if (target.kind === TargetKinds.Block) {
-        const parts = buildBlockLabel(target.block, settings.block);
+        const preview = showContainerPreview
+            ? { cache: state.containerPreview ??= {}, tick: system.currentTick }
+            : undefined;
+        const { rawtext, toolIcon } = composeBlockTarget(target.block, settings.block, preview);
         const source = resolveNamespaceLabel(target.block.typeId);
-        const message = meta => buildWailaRawMessage(parts, settings.main, meta, source);
+        const message = meta => buildWailaRawMessage(rawtext, settings.main, meta, source, toolIcon);
         let pick;
         if (settings.block.blockRender) {
             try { pick = pickBlockItem(target.block, state); } catch { /* The block label is still available. */ }
@@ -541,8 +568,9 @@ export function initializeGlobalPlayerInterval() {
     initializeStatsCoreActivityHud();
     initializeCustomEffectsHud();
     world.afterEvents.playerSpawn.subscribe(({ player }) => {
+        rememberTamedOwnerName(player);
         restoreBlockSlot(player);
-        setSecondaryActionbarEnabled(player, getCoreSettings(player).main.secondaryActionbar);
+        configureSecondaryActionbar(player, getCoreSettings(player).main);
         startPlayerUpdates(player);
     });
     world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
@@ -556,8 +584,9 @@ export function initializeGlobalPlayerInterval() {
     });
     world.afterEvents.worldLoad.subscribe(() => {
         for (const player of world.getAllPlayers()) {
+            rememberTamedOwnerName(player);
             restoreBlockSlot(player);
-            setSecondaryActionbarEnabled(player, getCoreSettings(player).main.secondaryActionbar);
+            configureSecondaryActionbar(player, getCoreSettings(player).main);
             startPlayerUpdates(player);
         }
     });

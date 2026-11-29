@@ -7,9 +7,11 @@ slot 35. The active HUD layout captures `hotbar_items[35].#item_id_aux` using
 The value comes from the client. There is no server-side AUX lookup.
 
 The fixed fields following `insight_waila:` are style (40), font (12),
-layout (1), render metadata (64), and addon name (64). The localized label
-follows. Alternating `slot:a` and `slot:b` makes a fresh control visible on
-each capture, even when moving between two blocks. Entity previews still use
+layout (1), render metadata (64), addon name (64), and preferred tool (40).
+The preferred-tool field contains a `textures/items/` path padded on the right
+with `~`. An all-padding field hides the tool icon. The localized label starts
+after those 221 characters. Alternating `slot:a` and `slot:b` makes a fresh control
+visible on each capture, even between two blocks. Entity previews still use
 `entity:<height class>:<entity id>` in the title. The renderer reads the ID from
 the matching raw-text subtitle. The HUD hides the native subtitle for
 Insight titles and passes the captured ID directly to the renderer.
@@ -22,7 +24,9 @@ icon, the text remains available.
 
 
 The secondary actionbar latches titles beginning with
-`ds:insight:actionbar_secondary:`. The rest is the rendered message. A bare
-prefix clears it. The StatsCore activity panel retains
+`ds:insight:actionbar_secondary:`. The next character is the placement
+(`b` above the hotbar, `d` below desktop WAILA, `m` below mobile WAILA).
+The rendered message follows the placement character. A bare prefix clears it.
+The StatsCore activity panel retains
 `ds:insight:statscore:` followed by 128 characters for the primary line,
 256 for attributes, and the level-up line.

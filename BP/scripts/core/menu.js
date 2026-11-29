@@ -190,6 +190,22 @@ async function openStyleSettingsMenu(player) {
       },
     )
     .dropdown(
+      mutedText("Preferred Tool"),
+      ["Text", "Item Icon"],
+      {
+        defaultValueIndex: settings.block.preferredToolDisplayStyle === "icon" ? 1 : 0,
+        tooltip: "Switch between text and a tool icon in the required tier. Enable Preferred Tool in Block Settings to show it.",
+      },
+    )
+    .dropdown(
+      mutedText("Secondary Bar Position"),
+      ["Above Hotbar", "Below WAILA"],
+      {
+        defaultValueIndex: settings.main.secondaryActionbarAnchor === "waila" ? 1 : 0,
+        tooltip: "Show the secondary bar above the hotbar or directly below WAILA.",
+      },
+    )
+    .dropdown(
       mutedText("Health and Absorption"),
       STAT_DISPLAY_STYLES.map((style) => style.label),
       {
@@ -238,6 +254,8 @@ async function openStyleSettingsMenu(player) {
   const [
     panelStyleIndex,
     fontScaleIndex,
+    preferredToolStyleIndex,
+    secondaryActionbarAnchorIndex,
     healthDisplayStyleIndex,
     hungerDisplayStyleIndex,
     armorAirDisplayStyleIndex,
@@ -252,6 +270,10 @@ async function openStyleSettingsMenu(player) {
     main: {
       panelStyleId: panelStyle.id,
       fontScale,
+      secondaryActionbarAnchor: secondaryActionbarAnchorIndex === 1 ? "waila" : "bottom",
+    },
+    block: {
+      preferredToolDisplayStyle: preferredToolStyleIndex === 1 ? "icon" : "text",
     },
     entity: {
       healthDisplayStyle: styleAt(healthDisplayStyleIndex),
@@ -285,17 +307,25 @@ async function openBlockSettingsMenu(player) {
       defaultValue: settings.block.overclockLevel,
       tooltip: "Shows the UtilityCraft machine overclock level."
     })
+    .toggle(mutedText("Machine Status"), {
+      defaultValue: settings.block.machineStatus,
+      tooltip: "Shows active UtilityCraft machines and their latest available warnings."
+    })
+    .toggle(mutedText("Container Preview"), {
+      defaultValue: settings.block.containerPreview,
+      tooltip: "Sneak and keep looking at a supported container briefly to see its contents."
+    })
     .toggle(mutedText("Block Render"), {
       defaultValue: settings.block.blockRender,
       tooltip: "Shows the targeted block item render next to the WAILA text when the block has an item form."
     })
     .toggle(mutedText("Preferred Tool"), {
       defaultValue: settings.block.preferredTool,
-      tooltip: "Shows the tool type associated with block destructible tags, such as Pickaxe or Shovel."
+      tooltip: "Shows the recommended tool. Choose text or the tiered item icon in Style Settings."
     })
     .toggle(mutedText("Tool Tier"), {
       defaultValue: settings.block.toolTier,
-      tooltip: "Shows the destructible tier tag. Blocks without a tier show Hand."
+      tooltip: "Shows the minimum tool tier as text. The preferred-tool item icon includes the tier."
     })
     .toggle(mutedText("Location"), {
       defaultValue: settings.block.location,
@@ -323,13 +353,19 @@ async function openBlockSettingsMenu(player) {
     return;
   }
 
-  const [energyContainers, fluidContainers, gasContainers, overclockLevel, blockRender, preferredTool, toolTier, location, identifier, blockTags, states, separators] = result.formValues;
+  const [
+    energyContainers, fluidContainers, gasContainers, overclockLevel,
+    machineStatus, containerPreview, blockRender, preferredTool, toolTier,
+    location, identifier, blockTags, states, separators,
+  ] = result.formValues;
   setCoreSettings(player, {
     block: {
       energyContainers: Boolean(energyContainers),
       fluidContainers: Boolean(fluidContainers),
       gasContainers: Boolean(gasContainers),
       overclockLevel: Boolean(overclockLevel),
+      machineStatus: Boolean(machineStatus),
+      containerPreview: Boolean(containerPreview),
       blockRender: Boolean(blockRender),
       preferredTool: Boolean(preferredTool),
       toolTier: Boolean(toolTier),
@@ -368,10 +404,18 @@ async function openEntitySettingsMenu(player) {
       tooltip:
         "Changes hearts for fire, poison, wither, and freezing when the matching state is available.",
     })
+    .toggle(mutedText("Taming and Owner"), {
+      defaultValue: settings.entity.tamingInfo,
+      tooltip: "Shows taming status, ownership, and ways to tame wild mobs.",
+    })
+    .toggle(mutedText("Mount Details"), {
+      defaultValue: settings.entity.mountDetails,
+      tooltip: "Sneak while looking at a mount to inspect its available attributes and equipment.",
+    })
     .toggle(mutedText("Tamed Hearts"), {
       defaultValue: settings.entity.tamedHearts,
       tooltip:
-        "Uses tamed hearts only after taming is detected. Horses, mules, and donkeys are supported as explicit mount exceptions.",
+        "Uses special hearts for entities confirmed as tamed.",
     })
     .toggle(mutedText("Absorption"), {
       defaultValue: settings.entity.absorption,
@@ -457,6 +501,8 @@ async function openEntitySettingsMenu(player) {
     health,
     maxHeartDisplayHealth,
     effectHearts,
+    tamingInfo,
+    mountDetails,
     tamedHearts,
     absorption,
     hunger,
@@ -481,6 +527,8 @@ async function openEntitySettingsMenu(player) {
       health: Boolean(health),
       maxHeartDisplayHealth: Number(maxHeartDisplayHealth),
       effectHearts: Boolean(effectHearts),
+      tamingInfo: Boolean(tamingInfo),
+      mountDetails: Boolean(mountDetails),
       tamedHearts: Boolean(tamedHearts),
       absorption: Boolean(absorption),
       hunger: Boolean(hunger),

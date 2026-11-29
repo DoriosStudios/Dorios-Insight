@@ -10,6 +10,7 @@ const MAX_QUEUE_ENTRIES = 32;
 
 const stateByPlayer = new Map();
 const secondaryDisabledByPlayer = new Set();
+const secondaryAnchorByPlayer = new Map();
 const retiredSecondaryByPlayer = new Map();
 let sequence = 0;
 let initialized = false;
@@ -69,10 +70,10 @@ function selectDisplays(entries, secondaryEnabled) {
   return { primary, secondary };
 }
 
-function composeSecondaryTitle(entry) {
+function composeSecondaryTitle(entry, anchor) {
   return {
     rawtext: [
-      { text: CHANNEL_ACTIONBAR_SECONDARY },
+      { text: CHANNEL_ACTIONBAR_SECONDARY + anchor },
       ...toRawtextParts(entry.payload),
     ],
   };
@@ -125,7 +126,8 @@ function renderState(state, currentTick) {
     !secondaryDisabledByPlayer.has(state.player.id),
   );
   const primaryKey = displayKey(primary);
-  const secondaryKey = displayKey(secondary);
+  const anchor = secondaryAnchorByPlayer.get(state.player.id) ?? "b";
+  const secondaryKey = secondary ? anchor + displayKey(secondary) : "";
 
   if (primaryKey !== state.primaryKey ||
       (primary && currentTick - state.primaryTick >= ACTIONBAR_KEEPALIVE_TICKS)) {
@@ -145,7 +147,7 @@ function renderState(state, currentTick) {
     sendLatchedTitle(
       state.player,
       CHANNEL_ACTIONBAR_SECONDARY,
-      secondary ? composeSecondaryTitle(secondary) : CHANNEL_ACTIONBAR_SECONDARY,
+      secondary ? composeSecondaryTitle(secondary, anchor) : CHANNEL_ACTIONBAR_SECONDARY,
     );
     if (secondary) retiredSecondaryByPlayer.delete(state.player.id);
     else retiredSecondaryByPlayer.set(state.player.id, state.player);
@@ -246,9 +248,12 @@ export function clearQueuedActionbar(player, namespace) {
   return true;
 }
 
-export function setSecondaryActionbarEnabled(player, enabled) {
-  if (enabled) secondaryDisabledByPlayer.delete(player.id);
+export function configureSecondaryActionbar(player, settings) {
+  if (settings.secondaryActionbar) secondaryDisabledByPlayer.delete(player.id);
   else secondaryDisabledByPlayer.add(player.id);
+  if (settings.secondaryActionbarAnchor === "waila") {
+    secondaryAnchorByPlayer.set(player.id, settings.wailaMobileLayout ? "m" : "d");
+  } else secondaryAnchorByPlayer.delete(player.id);
 }
 
 export function initializeActionbarQueue() {
@@ -282,6 +287,7 @@ export function initializeActionbarQueue() {
   world.afterEvents.playerLeave.subscribe((event) => {
     stateByPlayer.delete(event.playerId);
     secondaryDisabledByPlayer.delete(event.playerId);
+    secondaryAnchorByPlayer.delete(event.playerId);
     retiredSecondaryByPlayer.delete(event.playerId);
   });
 }

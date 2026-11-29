@@ -311,3 +311,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Aplicar Para Todos)\n§3Atu
 ui.dorios.insight.feedback.admin_only_denied=§cApenas admins podem alterar esta opção.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only ativado. Fonte do perfil global: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only desativado. Jogadores voltaram a usar seus próprios perfis.
+
+ui.dorios.insight.taming.tamed=Domesticado
+ui.dorios.insight.taming.untamed=Não domesticado
+ui.dorios.insight.taming.owner=Dono:
+ui.dorios.insight.taming.owner_unavailable=Indisponível
+ui.dorios.insight.taming.your_pet=Seu pet
+ui.dorios.insight.taming.items=Domestique com:
+ui.dorios.insight.taming.ride=Monte para domesticar
+
+ui.dorios.insight.mount.speed=Velocidade de movimento:
+ui.dorios.insight.mount.power_jump=Pode dar salto carregado
+ui.dorios.insight.mount.equipment=Equipamento:
+
+ui.dorios.insight.machine.status=Estado:
+ui.dorios.insight.machine.last_warning=Último aviso:
+ui.dorios.insight.machine.running=Em funcionamento
+ui.dorios.insight.machine.no_energy=Sem energia
+ui.dorios.insight.machine.output_full=Saída cheia
+ui.dorios.insight.machine.invalid_recipe=Receita inválida
+ui.dorios.insight.machine.no_input=Sem item de entrada
+ui.dorios.insight.machine.no_recipe=Sem receita
+ui.dorios.insight.machine.recipe_conflict=Conflito de receita
+
+ui.dorios.insight.container.contents=Conteúdo
+ui.dorios.insight.container.more=(+%1 pilhas)
+ui.dorios.insight.container.empty=Vazio

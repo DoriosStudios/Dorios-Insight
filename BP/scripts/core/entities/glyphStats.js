@@ -1,4 +1,5 @@
 import { getInsightEntityEffects } from "../effects/entityEffects.js";
+import { readEntityComponent as safeGetComponent } from "./components.js";
 
 const GLYPHS = Object.freeze({
   armorFull: "\uF5B9",
@@ -108,8 +109,9 @@ const BUBBLE_GLYPHS = Object.freeze({
   empty: GLYPHS.bubbleEmpty,
 });
 
-// Only effects explicitly present in root_extras/emojis.txt are listed here.
+// Glyph assignments follow Ascendant Technology's extras/emojis.txt.
 const EFFECT_GLYPHS = Object.freeze({
+  absorption: "\uF52A",
   bad_omen: "\uF548",
   blindness: "\uF51C",
   conduit: "\uF51D",
@@ -126,8 +128,10 @@ const EFFECT_GLYPHS = Object.freeze({
   jump_boost: "\uF52D",
   levitation: "\uF52E",
   mining_fatigue: "\uF52F",
+  oozing: "\uF537",
   poison: "\uF54C",
   raid_omen: "\uF54E",
+  regeneration: "\uF59A",
   resistance: "\uF539",
   slow_falling: "\uF53A",
   slowness: "\uF53C",
@@ -164,14 +168,6 @@ const NEGATIVE_EFFECT_IDS = new Set([
 function asFiniteNumber(value) {
   const number = Number(value);
   return Number.isFinite(number) ? number : undefined;
-}
-
-function safeGetComponent(entity, componentId) {
-  try {
-    return entity?.getComponent?.(componentId);
-  } catch {
-    return undefined;
-  }
 }
 
 function getAttributeRange(entity, componentId) {
@@ -335,46 +331,7 @@ function isEntityFrozen(entity) {
   return value !== undefined && value > 0;
 }
 
-const TAMED_HEART_MOUNT_EXCEPTIONS = new Set([
-  "minecraft:horse",
-  "minecraft:skeleton_horse",
-  "minecraft:zombie_horse",
-  "minecraft:mule",
-  "minecraft:donkey",
-]);
-
 const MAX_STAT_GLYPHS_PER_LINE = 10;
-
-function shouldUseTamedHeart(entity) {
-  const typeId = String(entity?.typeId || "");
-  if (typeId === "minecraft:player") {
-    return false;
-  }
-
-  if (TAMED_HEART_MOUNT_EXCEPTIONS.has(typeId)) {
-    return true;
-  }
-
-  if (safeGetComponent(entity, "minecraft:is_tamed")) {
-    return true;
-  }
-
-  const tameable = safeGetComponent(entity, "minecraft:tameable");
-  if (
-    tameable?.isTamed === true ||
-    tameable?.tamed === true ||
-    Boolean(tameable?.tamedToPlayerId) ||
-    Boolean(tameable?.tamedToPlayer)
-  ) {
-    return true;
-  }
-
-  try {
-    return entity?.getProperty?.("minecraft:is_tamed") === true;
-  } catch {
-    return false;
-  }
-}
 
 function resolveHeartGlyphs(stats, settings) {
   if (settings.effectHearts !== false) {
@@ -759,7 +716,7 @@ function buildAttributeDisplay(attributes, settings) {
   return parts.join("  ");
 }
 
-export function collectEntityGlyphStats(entity) {
+export function collectEntityGlyphStats(entity, tamed = false) {
   const isPlayer = String(entity?.typeId || "") === "minecraft:player";
   const effects = getEffects(entity);
   const customEffects = getInsightEntityEffects(entity);
@@ -781,7 +738,7 @@ export function collectEntityGlyphStats(entity) {
     effectFlags: getEffectFlags(effects),
     onFire,
     frozen: isEntityFrozen(entity),
-    tamedHeart: shouldUseTamedHeart(entity),
+    tamedHeart: tamed,
     attributes: {
       attack: getAttributeCurrentValue(entity, "minecraft:attack"),
       movement: getAttributeCurrentValue(entity, "minecraft:movement"),

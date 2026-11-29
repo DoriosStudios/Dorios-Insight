@@ -3,6 +3,9 @@ import { getEnergyLine } from "./energyContainers.js";
 import { getFluidLines } from "./fluidContainers.js";
 import { getGasLines } from "./gasContainers.js";
 import { getOverclockLine } from "./overclockLevel.js";
+import { getMachineStatusLines } from "./machineStatus.js";
+import { getContainerPreviewLines } from "./containerPreview.js";
+import { getBlockToolRequirements, getPreferredToolIcon } from "./preferredTool.js";
 
 /**
  * @typedef {object} RawTextPart
@@ -11,52 +14,6 @@ import { getOverclockLine } from "./overclockLevel.js";
  */
 
 /** @typedef {import("../const.js").BlockSettings} BlockSettings */
-
-const BLOCK_TOOL_DESCRIPTORS = [
-  {
-    label: "Pickaxe",
-    tags: ["minecraft:is_pickaxe_item_destructible", "minecraft:pickaxe_item_destructible"],
-  },
-  {
-    label: "Axe",
-    tags: ["minecraft:is_axe_item_destructible", "minecraft:axe_item_destructible"],
-  },
-  {
-    label: "Shovel",
-    tags: ["minecraft:is_shovel_item_destructible", "minecraft:shovel_item_destructible"],
-  },
-  {
-    label: "Hoe",
-    tags: ["minecraft:is_hoe_item_destructible", "minecraft:hoe_item_destructible"],
-  },
-  {
-    label: "Shears",
-    tags: ["minecraft:is_shears_item_destructible", "minecraft:shears_item_destructible"],
-  },
-  {
-    label: "Sword",
-    tags: ["minecraft:is_sword_item_destructible", "minecraft:sword_item_destructible"],
-  },
-];
-
-const BLOCK_TOOL_TIER_DESCRIPTORS = [
-  {
-    label: "Netherite",
-    tags: ["minecraft:netherite_tier_destructible", "minecraft:is_netherite_tier_destructible"],
-  },
-  {
-    label: "Diamond",
-    tags: ["minecraft:diamond_tier_destructible", "minecraft:is_diamond_tier_destructible"],
-  },
-  {
-    label: "Iron",
-    tags: ["minecraft:iron_tier_destructible", "minecraft:is_iron_tier_destructible"],
-  },
-  {
-    label: "Stone",
-    tags: ["minecraft:stone_tier_destructible", "minecraft:is_stone_tier_destructible"],
-  },
-];
 
 function getDividerLine() {
   return { text: "\n§7--------------------§r" };
@@ -102,37 +59,6 @@ function getBlockTags(block) {
   } catch {
     return [];
   }
-}
-
-/**
- * @param {ReadonlySet<string>} tagSet
- * @returns {RawTextPart}
- */
-function getPreferredToolLine(tagSet) {
-  const tools = getPreferredTools(tagSet);
-
-  return { text: `\n§fTool: ${tools.length ? tools.join(", ") : "Hand"}§r` };
-}
-
-/**
- * @param {ReadonlySet<string>} tagSet
- * @returns {string[]}
- */
-function getPreferredTools(tagSet) {
-  return BLOCK_TOOL_DESCRIPTORS.filter((descriptor) => descriptor.tags.some((tag) => tagSet.has(tag))).map((descriptor) => descriptor.label);
-}
-
-/**
- * @param {ReadonlySet<string>} tagSet
- * @returns {RawTextPart}
- */
-function getToolTierLine(tagSet) {
-  const tier = BLOCK_TOOL_TIER_DESCRIPTORS.find((descriptor) => descriptor.tags.some((tag) => tagSet.has(tag)));
-  const tools = getPreferredTools(tagSet);
-  const onlyHandTierTools = tools.length > 0 && tools.every((tool) => tool === "Shovel" || tool === "Hoe");
-  const fallbackTier = !tools.length || onlyHandTierTools ? "Hand" : "Wood";
-
-  return { text: `\n§fTier: ${tier?.label || fallbackTier}§r` };
 }
 
 /**
@@ -211,16 +137,46 @@ function getBlockStatesLine(block) {
   }
 }
 
+function findBlockContainerEntity(block) {
+  const { x, y, z } = block.location;
+  return block.dimension.getEntitiesAtBlockLocation(block.location).find((entity) => {
+    try {
+      const position = entity.location;
+      if (Math.floor(position.x) !== x || Math.floor(position.y) !== y || Math.floor(position.z) !== z) return false;
+      const family = entity.getComponent("minecraft:type_family");
+      return family?.hasTypeFamily("utilitycraft:block_container") || family?.hasTypeFamily("dorios:machine");
+    } catch {
+      return false;
+    }
+  });
+}
+
 /**
  * @param {import("@minecraft/server").Block | undefined} block
  * @param {BlockSettings} [settings]
- * @returns {RawTextPart[]}
+ * @param {{cache: {key?: string, nextRefresh?: number, lines?: RawTextPart[]}, tick: number}} [preview]
+ * @returns {{rawtext: RawTextPart[], toolIcon: string}}
  */
-export function buildBlockLabel(block, settings = {}) {
+export function composeBlockTarget(block, settings = {}, preview) {
   const blockTags = getBlockTags(block);
   const tagSet = new Set(blockTags);
   const rawtext = [{ text: "§f" }, ...getBlockName(block)];
   const containerDetails = [];
+  const isMachine = tagSet.has("dorios:machine");
+  let containerEntity;
+
+  function getContainerEntity() {
+    if (containerEntity === undefined) {
+      const hasContainer = isMachine || tagSet.has("dorios:container") ||
+        typeof block?.permutation.getState("utilitycraft:has_selection") === "boolean";
+      containerEntity = (hasContainer ? findBlockContainerEntity(block) : undefined) ?? null;
+    }
+    return containerEntity;
+  }
+
+  if (isMachine && settings.machineStatus !== false) {
+    containerDetails.push(...getMachineStatusLines(block, getContainerEntity));
+  }
 
   if (settings.energyContainers) {
     const energyLine = getEnergyLine(block);
@@ -246,14 +202,29 @@ export function buildBlockLabel(block, settings = {}) {
 
   pushSection(rawtext, containerDetails, settings.separators !== false);
 
-  const details = [];
-
-  if (settings.preferredTool) {
-    details.push(getPreferredToolLine(tagSet));
+  if (preview && settings.containerPreview === true) {
+    pushSection(rawtext, getContainerPreviewLines(block, getContainerEntity, preview), settings.separators !== false);
   }
 
-  if (settings.toolTier) {
-    details.push(getToolTierLine(tagSet));
+  const details = [];
+  let toolIcon = "";
+
+  if (settings.preferredTool || settings.toolTier) {
+    const requirements = getBlockToolRequirements(block?.typeId, tagSet);
+    const { tools, tier } = requirements;
+    if (settings.preferredTool && settings.preferredToolDisplayStyle === "icon") {
+      toolIcon = getPreferredToolIcon(requirements);
+    }
+
+    if (!toolIcon) {
+      if (settings.preferredTool) {
+        details.push({ text: `\n§fTool: ${tools.map(({ label }) => label).join(", ") || "Hand"}§r` });
+      }
+      if (settings.toolTier) {
+        const onlyHandTierTools = tools.every(({ id }) => id === "shovel" || id === "hoe" || id === "shears");
+        details.push({ text: `\n§fTier: ${tier?.label ?? (onlyHandTierTools ? "Hand" : "Wood")}§r` });
+      }
+    }
   }
 
   if (settings.location) {
@@ -290,5 +261,5 @@ export function buildBlockLabel(block, settings = {}) {
     }
   }
 
-  return rawtext;
+  return { rawtext, toolIcon };
 }

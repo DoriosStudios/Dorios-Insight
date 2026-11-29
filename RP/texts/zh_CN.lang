@@ -290,3 +290,29 @@ ui.dorios.insight.menu.admin_only_button=Admin Only (Apply To All)\n§3Current: 
 ui.dorios.insight.feedback.admin_only_denied=§cOnly admins can change this option.
 ui.dorios.insight.feedback.admin_only_enabled=§aAdmin Only enabled. Global profile source: %1.
 ui.dorios.insight.feedback.admin_only_disabled=§eAdmin Only disabled. Players use their own profiles again.
+
+ui.dorios.insight.taming.tamed=已驯服
+ui.dorios.insight.taming.untamed=未驯服
+ui.dorios.insight.taming.owner=主人：
+ui.dorios.insight.taming.owner_unavailable=无法获取
+ui.dorios.insight.taming.your_pet=你的宠物
+ui.dorios.insight.taming.items=驯服物品：
+ui.dorios.insight.taming.ride=骑乘以驯服
+
+ui.dorios.insight.mount.speed=移动速度：
+ui.dorios.insight.mount.power_jump=可以蓄力跳跃
+ui.dorios.insight.mount.equipment=装备：
+
+ui.dorios.insight.machine.status=状态：
+ui.dorios.insight.machine.last_warning=最近的警告：
+ui.dorios.insight.machine.running=运行中
+ui.dorios.insight.machine.no_energy=没有能量
+ui.dorios.insight.machine.output_full=输出已满
+ui.dorios.insight.machine.invalid_recipe=无效配方
+ui.dorios.insight.machine.no_input=没有输入物品
+ui.dorios.insight.machine.no_recipe=没有配方
+ui.dorios.insight.machine.recipe_conflict=配方冲突
+
+ui.dorios.insight.container.contents=内容
+ui.dorios.insight.container.more=（另有 %1 组）
+ui.dorios.insight.container.empty=空

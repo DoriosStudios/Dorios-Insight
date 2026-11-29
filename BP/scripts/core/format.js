@@ -59,6 +59,12 @@ export function safeTranslateOrText(localizationKey, fallbackText) {
     return { text: normalizeHeaderText(fallbackText) };
 }
 
+export function getItemDisplayName(item) {
+    const customName = normalizeHeaderText(item.nameTag?.replace(/§./g, ""), "");
+    if (customName) return { text: customName };
+    return safeTranslateOrText(item.localizationKey, formatTypeIdToText(item.typeId));
+}
+
 export function safeTextValue(value, fallback = "Unknown") {
     if (typeof value === "string") {
         return normalizeHeaderText(value, fallback);
