@@ -1,6 +1,6 @@
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { ItemStack, system, world } from "@minecraft/server";
-import { PANEL_STYLES, STAT_DISPLAY_STYLES, WAILA_FONT_SCALE_OPTIONS } from "./const.js";
+import { getWailaPositionIndex, PANEL_STYLES, STAT_DISPLAY_STYLES, WAILA_FONT_SCALE_OPTIONS, WAILA_POSITIONS } from "./const.js";
 import { getStatsCoreInsightBridgeEnabled, setStatsCoreInsightBridgeEnabled } from "./hud/statsCoreActivity.js";
 import { getCoreSettings, setCoreSettings } from "./globalPlayerInterval.js";
 
@@ -190,6 +190,14 @@ async function openStyleSettingsMenu(player) {
       },
     )
     .dropdown(
+      mutedText("WAILA Position"),
+      WAILA_POSITIONS.map((position) => position.label),
+      {
+        defaultValueIndex: getWailaPositionIndex(settings.main.wailaPosition),
+        tooltip: "Choose where WAILA appears along the edge of the HUD.",
+      },
+    )
+    .dropdown(
       mutedText("Preferred Tool"),
       ["Text", "Item Icon"],
       {
@@ -254,6 +262,7 @@ async function openStyleSettingsMenu(player) {
   const [
     panelStyleIndex,
     fontScaleIndex,
+    wailaPositionIndex,
     preferredToolStyleIndex,
     secondaryActionbarAnchorIndex,
     healthDisplayStyleIndex,
@@ -264,12 +273,14 @@ async function openStyleSettingsMenu(player) {
   ] = result.formValues;
   const panelStyle = PANEL_STYLES[Number(panelStyleIndex)] ?? PANEL_STYLES[0];
   const fontScale = WAILA_FONT_SCALE_OPTIONS[Number(fontScaleIndex)]?.scale ?? 1;
+  const wailaPosition = WAILA_POSITIONS[Number(wailaPositionIndex)] ?? WAILA_POSITIONS[0];
   const styleAt = (index) => STAT_DISPLAY_STYLES[Number(index)]?.id ?? "glyphs";
 
   setCoreSettings(player, {
     main: {
       panelStyleId: panelStyle.id,
       fontScale,
+      wailaPosition: wailaPosition.id,
       secondaryActionbarAnchor: secondaryActionbarAnchorIndex === 1 ? "waila" : "bottom",
     },
     block: {
@@ -284,7 +295,7 @@ async function openStyleSettingsMenu(player) {
     },
   });
 
-  sendMessage(player, `§aStyle settings updated: ${getPanelStyleLabel(panelStyle.id)}.`);
+  sendMessage(player, `§aStyle settings updated: ${getPanelStyleLabel(panelStyle.id)}. WAILA position: ${wailaPosition.label}.`);
 }
 
 async function openBlockSettingsMenu(player) {

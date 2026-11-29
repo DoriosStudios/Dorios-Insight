@@ -316,3 +316,5 @@ ui.dorios.insight.machine.recipe_conflict=Rezeptkonflikt
 ui.dorios.insight.container.contents=Inhalt
 ui.dorios.insight.container.more=(+%1 Stapel)
 ui.dorios.insight.container.empty=Leer
+item.dorios:insight_settings=§eDorios' Insight – Einstellungen
+tile.dorios:insight_settings.tooltip=§r§7Interagiere, um das Einstellungsmenü zu öffnen.\n§r§o§9@Dorios' Insight

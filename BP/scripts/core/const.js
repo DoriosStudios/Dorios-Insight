@@ -9,6 +9,22 @@ export const CHANNEL_ACTIONBAR_SECONDARY = "ds:insight:actionbar_secondary:";
 
 export const CORE_SETTINGS_DYNAMIC_PROPERTY = "insight:core_settings";
 
+// The index is the one-digit position code in the WAILA title header.
+export const WAILA_POSITIONS = [
+  { id: "top_middle", label: "Top Center" },
+  { id: "top_left", label: "Top Left" },
+  { id: "top_right", label: "Top Right" },
+  { id: "left_middle", label: "Middle Left" },
+  { id: "right_middle", label: "Middle Right" },
+  { id: "bottom_left", label: "Bottom Left" },
+  { id: "bottom_middle", label: "Bottom Center" },
+  { id: "bottom_right", label: "Bottom Right" },
+];
+
+export function getWailaPositionIndex(id) {
+  return Math.max(0, WAILA_POSITIONS.findIndex((position) => position.id === id));
+}
+
 export const STAT_DISPLAY_STYLES = [
   { id: "glyphs", label: "Only Icons" },
   { id: "text", label: "Only Text" },
@@ -26,6 +42,7 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} offhandDurability
  * @property {boolean} armorDurability
  * @property {boolean} wailaMobileLayout
+ * @property {string} wailaPosition
  * @property {boolean} secondaryActionbar
  * @property {"bottom"|"waila"} secondaryActionbarAnchor
  * @property {boolean} durabilityMobileLayout
@@ -101,6 +118,7 @@ export const DEFAULT_CORE_SETTINGS = {
     offhandDurability: true,
     armorDurability: true,
     wailaMobileLayout: false,
+    wailaPosition: WAILA_POSITIONS[0].id,
     durabilityMobileLayout: false,
     secondaryActionbar: true,
     secondaryActionbarAnchor: "bottom",
@@ -171,7 +189,6 @@ export const CORE_LIMITS = {
 
 export const WAILA_STYLE_TEXTURE_FIELD_LENGTH = 40;
 export const WAILA_FONT_SCALE_FIELD_LENGTH = 12;
-export const WAILA_LAYOUT_FIELD_LENGTH = 1;
 export const WAILA_META_FIELD_LENGTH = 64;
 export const WAILA_SOURCE_FIELD_LENGTH = 64;
 export const WAILA_TOOL_TEXTURE_FIELD_LENGTH = 40;

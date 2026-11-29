@@ -316,3 +316,5 @@ ui.dorios.insight.machine.recipe_conflict=配方冲突
 ui.dorios.insight.container.contents=内容
 ui.dorios.insight.container.more=（另有 %1 组）
 ui.dorios.insight.container.empty=空
+item.dorios:insight_settings=§eDorios' Insight 设置
+tile.dorios:insight_settings.tooltip=§r§7使用以打开设置菜单。\n§r§o§9@Dorios' Insight

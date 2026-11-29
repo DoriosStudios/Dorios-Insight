@@ -10,7 +10,7 @@
     "components": {
       "minecraft:icon": "insight_book",
       "minecraft:display_name": {
-        "value": "§eDorios' Insight Settings\n§7Interact to open the settings menu."
+        "value": "item.dorios:insight_settings"
       },
       "minecraft:max_stack_size": 1,
       "dorios:insight_settings": {}

@@ -337,3 +337,5 @@ ui.dorios.insight.machine.recipe_conflict=Recipe Conflict
 ui.dorios.insight.container.contents=Contents
 ui.dorios.insight.container.more=(+%1 stacks)
 ui.dorios.insight.container.empty=Empty
+item.dorios:insight_settings=§eDorios' Insight Settings
+tile.dorios:insight_settings.tooltip=§r§7Interact to open the settings menu.\n§r§o§9@Dorios' Insight

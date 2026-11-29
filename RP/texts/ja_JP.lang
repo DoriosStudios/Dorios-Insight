@@ -316,3 +316,5 @@ ui.dorios.insight.machine.recipe_conflict=レシピが競合
 ui.dorios.insight.container.contents=中身
 ui.dorios.insight.container.more=（ほか%1スタック）
 ui.dorios.insight.container.empty=空
+item.dorios:insight_settings=§eDorios' Insightの設定
+tile.dorios:insight_settings.tooltip=§r§7使用すると設定メニューが開きます。\n§r§o§9@Dorios' Insight

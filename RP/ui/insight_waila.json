@@ -45,892 +45,1072 @@
                 "waila_secondary_data@insight_actionbar_queue.secondary_data": {}
             },
             {
-                "desktop_waila": {
-                    "type": "stack_panel",
-                    "orientation": "vertical",
-                    "anchor_from": "top_middle",
-                    "anchor_to": "top_middle",
-                    "offset": [0, "1%"],
+                "waila_anchors": {
+                    "type": "panel",
                     "size": [
-                        "100%cm",
-                        "100%c"
+                        "100%",
+                        "100%"
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_visible",
+                            "binding_name_override": "#visible"
+                        }
                     ],
                     "controls": [
                         {
-                            "display_background": {
-                                "type": "image",
-                                "texture": "textures/insight/style_default",
-                                "alpha": 0.85,
-                                "property_bag": {
-                                    "#current_title_text": "",
-                                    "#entity_id": "",
-                                    "#waila_mobile_layout": "d",
-                                    "#waila_tool_texture": ""
-                                },
-                                "anchor_from": "top_middle",
-                                "anchor_to": "top_middle",
-                                "size": [
-                                    "100%c + 20px",
-                                    "100%cm + 10px"
+                            "waila_top_middle@insight_waila.anchored_waila": {
+                                "$anchor": "top_middle",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d0') or ((%.16s * #preserved_waila_text) = 'insight_waila:m0'))",
+                                "$desktop_route": "insight_waila:d0",
+                                "$mobile_route": "insight_waila:m0",
+                                "$desktop_offset": [
+                                    0,
+                                    "1%"
                                 ],
-                                "nineslice_size": 4,
-                                "controls": [
-                                    {
-                                        "display_stack": {
-                                            "type": "stack_panel",
-                                            "orientation": "horizontal",
-                                            "anchor_from": "center",
-                                            "anchor_to": "center",
-                                            "size": [
-                                                "100%c",
-                                                "100%cm"
-                                            ],
-                                            "layer": 5,
-                                            "controls": [
-                                                {
-                                                    "block_display_panel": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            32,
-                                                            "100%sm"
-                                                        ],
-                                                        "max_size": [
-                                                            "100%y",
-                                                            "100%sm"
-                                                        ],
-                                                        "controls": [
-                                                            {
-                                                                "capture_a@insight_waila.block_slot": {
-                                                                    "$capture": "slot:a"
-                                                                }
-                                                            },
-                                                            {
-                                                                "capture_b@insight_waila.block_slot": {
-                                                                    "$capture": "slot:b"
-                                                                }
-                                                            }
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "entity_display_panel": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            32,
-                                                            "100%sm"
-                                                        ],
-                                                        "max_size": [
-                                                            "100%y",
-                                                            "100%sm"
-                                                        ],
-                                                        "controls": [
-                                                            {
-                                                                "entity_display_h1": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 4px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        8
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h1:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h2": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 10px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        20
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h2:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_p2": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 10px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        -12
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:p2:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h3": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 14px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        24
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h3:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h4": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 18px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        28
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h4:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h5": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 22px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        32
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h5:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            }
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "(not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = ''))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "render_gap": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            4,
-                                                            0
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "(((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b')) or (not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = '')))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_50@insight_waila.text_display": {
-                                                        "$scale_id": 50,
-                                                        "$font_scale": 0.5
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_75@insight_waila.text_display": {
-                                                        "$scale_id": 75,
-                                                        "$font_scale": 0.75
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_100@insight_waila.text_display": {
-                                                        "$scale_id": 100,
-                                                        "$font_scale": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_125@insight_waila.text_display": {
-                                                        "$scale_id": 125,
-                                                        "$font_scale": 1.25
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_150@insight_waila.text_display": {
-                                                        "$scale_id": 150,
-                                                        "$font_scale": 1.5
-                                                    }
-                                                },
-                                                {
-                                                    "tool_icon@insight_waila.preferred_tool_icon": {}
-                                                }
-                                            ]
-                                        }
-                                    }
-                                ],
-                                "bindings": [
-                                    {
-                                        "binding_name": "#hud_title_text_string",
-                                        "binding_name_override": "#current_title_text"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_control_name": "data_control_waila",
-                                        "source_property_name": "#preserved_entity_id",
-                                        "target_property_name": "#entity_id",
-                                        "binding_condition": "always"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_control_name": "data_control_waila",
-                                        "source_property_name": "(#preserved_waila_text - 'insight_waila:')",
-                                        "target_property_name": "#waila_payload"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.40s * #waila_payload) - '~')",
-                                        "target_property_name": "#panel_texture"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "#panel_texture",
-                                        "target_property_name": "#texture"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((%.52s * #waila_payload) - (%.40s * #waila_payload) - '~') * 1)",
-                                        "target_property_name": "#waila_font_scale_id"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.53s * #waila_payload) - (%.52s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_mobile_layout"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.117s * #waila_payload) - (%.53s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_meta"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.181s * #waila_payload) - (%.117s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_source"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.221s * #waila_payload) - (%.181s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_tool_texture"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(#waila_payload - (%.221s * #waila_payload))",
-                                        "target_property_name": "#waila_text"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((not (#waila_text = '')) and not (#preserved_waila_text = 'insight_waila:')) and not (#waila_mobile_layout = 'm'))",
-                                        "target_property_name": "#visible"
-                                    }
+                                "$mobile_offset": [
+                                    0,
+                                    "7.5%"
                                 ]
                             }
                         },
                         {
-                            "secondary_actionbar@insight_actionbar_queue.desktop_message": {}
+                            "waila_top_left@insight_waila.anchored_waila": {
+                                "$anchor": "top_left",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d1') or ((%.16s * #preserved_waila_text) = 'insight_waila:m1'))",
+                                "$desktop_route": "insight_waila:d1",
+                                "$mobile_route": "insight_waila:m1",
+                                "$desktop_offset": [
+                                    6,
+                                    "1%"
+                                ],
+                                "$mobile_offset": [
+                                    6,
+                                    "7.5%"
+                                ]
+                            }
+                        },
+                        {
+                            "waila_top_right@insight_waila.anchored_waila": {
+                                "$anchor": "top_right",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d2') or ((%.16s * #preserved_waila_text) = 'insight_waila:m2'))",
+                                "$desktop_route": "insight_waila:d2",
+                                "$mobile_route": "insight_waila:m2",
+                                "$desktop_offset": [
+                                    -6,
+                                    "1%"
+                                ],
+                                "$mobile_offset": [
+                                    -6,
+                                    "7.5%"
+                                ]
+                            }
+                        },
+                        {
+                            "waila_left_middle@insight_waila.anchored_waila": {
+                                "$anchor": "left_middle",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d3') or ((%.16s * #preserved_waila_text) = 'insight_waila:m3'))",
+                                "$desktop_route": "insight_waila:d3",
+                                "$mobile_route": "insight_waila:m3",
+                                "$desktop_offset": [
+                                    6,
+                                    0
+                                ],
+                                "$mobile_offset": [
+                                    6,
+                                    0
+                                ]
+                            }
+                        },
+                        {
+                            "waila_right_middle@insight_waila.anchored_waila": {
+                                "$anchor": "right_middle",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d4') or ((%.16s * #preserved_waila_text) = 'insight_waila:m4'))",
+                                "$desktop_route": "insight_waila:d4",
+                                "$mobile_route": "insight_waila:m4",
+                                "$desktop_offset": [
+                                    -6,
+                                    0
+                                ],
+                                "$mobile_offset": [
+                                    -6,
+                                    0
+                                ]
+                            }
+                        },
+                        {
+                            "waila_bottom_left@insight_waila.anchored_waila": {
+                                "$anchor": "bottom_left",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d5') or ((%.16s * #preserved_waila_text) = 'insight_waila:m5'))",
+                                "$desktop_route": "insight_waila:d5",
+                                "$mobile_route": "insight_waila:m5",
+                                "$desktop_offset": [
+                                    6,
+                                    -48
+                                ],
+                                "$mobile_offset": [
+                                    6,
+                                    -48
+                                ]
+                            }
+                        },
+                        {
+                            "waila_bottom_middle@insight_waila.anchored_waila": {
+                                "$anchor": "bottom_middle",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d6') or ((%.16s * #preserved_waila_text) = 'insight_waila:m6'))",
+                                "$desktop_route": "insight_waila:d6",
+                                "$mobile_route": "insight_waila:m6",
+                                "$desktop_offset": [
+                                    0,
+                                    -92
+                                ],
+                                "$mobile_offset": [
+                                    0,
+                                    -92
+                                ]
+                            }
+                        },
+                        {
+                            "waila_bottom_right@insight_waila.anchored_waila": {
+                                "$anchor": "bottom_right",
+                                "$anchor_match": "(((%.16s * #preserved_waila_text) = 'insight_waila:d7') or ((%.16s * #preserved_waila_text) = 'insight_waila:m7'))",
+                                "$desktop_route": "insight_waila:d7",
+                                "$mobile_route": "insight_waila:m7",
+                                "$desktop_offset": [
+                                    -6,
+                                    -48
+                                ],
+                                "$mobile_offset": [
+                                    -6,
+                                    -48
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "anchored_waila": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "visible": false,
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "data_control_waila",
+                "source_property_name": "$anchor_match",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ],
+        "controls": [
+            {
+                "desktop_waila@insight_waila.desktop_waila": {
+                    "$waila_route": "$desktop_route",
+                    "anchor_from": "$anchor",
+                    "anchor_to": "$anchor",
+                    "offset": "$desktop_offset"
+                }
+            },
+            {
+                "mobile_waila@insight_waila.mobile_waila": {
+                    "$waila_route": "$mobile_route",
+                    "anchor_from": "$anchor",
+                    "anchor_to": "$anchor",
+                    "offset": "$mobile_offset"
+                }
+            }
+        ]
+    },
+    "desktop_waila": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "size": [
+            "100%cm",
+            "100%c"
+        ],
+        "controls": [
+            {
+                "display_background": {
+                    "type": "image",
+                    "texture": "textures/insight/style_default",
+                    "alpha": 0.85,
+                    "property_bag": {
+                        "#current_title_text": "",
+                        "#entity_id": "",
+                        "#waila_tool_texture": ""
+                    },
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "size": [
+                        "100%c + 20px",
+                        "100%cm + 10px"
+                    ],
+                    "nineslice_size": 4,
+                    "controls": [
+                        {
+                            "display_stack": {
+                                "type": "stack_panel",
+                                "orientation": "horizontal",
+                                "anchor_from": "center",
+                                "anchor_to": "center",
+                                "size": [
+                                    "100%c",
+                                    "100%cm"
+                                ],
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "block_display_panel": {
+                                            "type": "panel",
+                                            "size": [
+                                                32,
+                                                "100%sm"
+                                            ],
+                                            "max_size": [
+                                                "100%y",
+                                                "100%sm"
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "capture_a@insight_waila.block_slot": {
+                                                        "$capture": "slot:a"
+                                                    }
+                                                },
+                                                {
+                                                    "capture_b@insight_waila.block_slot": {
+                                                        "$capture": "slot:b"
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "entity_display_panel": {
+                                            "type": "panel",
+                                            "size": [
+                                                32,
+                                                "100%sm"
+                                            ],
+                                            "max_size": [
+                                                "100%y",
+                                                "100%sm"
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "entity_display_h1": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 4px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            8
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h1:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h2": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 10px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            20
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h2:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_p2": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 10px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            -12
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:p2:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h3": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 14px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            24
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h3:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h4": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 18px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            28
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h4:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h5": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 22px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            32
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h5:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "(not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = ''))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "render_gap": {
+                                            "type": "panel",
+                                            "size": [
+                                                4,
+                                                0
+                                            ],
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "(((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b')) or (not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = '')))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "text_display_50@insight_waila.text_display": {
+                                            "$scale_id": 50,
+                                            "$font_scale": 0.5
+                                        }
+                                    },
+                                    {
+                                        "text_display_75@insight_waila.text_display": {
+                                            "$scale_id": 75,
+                                            "$font_scale": 0.75
+                                        }
+                                    },
+                                    {
+                                        "text_display_100@insight_waila.text_display": {
+                                            "$scale_id": 100,
+                                            "$font_scale": 1.0
+                                        }
+                                    },
+                                    {
+                                        "text_display_125@insight_waila.text_display": {
+                                            "$scale_id": 125,
+                                            "$font_scale": 1.25
+                                        }
+                                    },
+                                    {
+                                        "text_display_150@insight_waila.text_display": {
+                                            "$scale_id": 150,
+                                            "$font_scale": 1.5
+                                        }
+                                    },
+                                    {
+                                        "tool_icon@insight_waila.preferred_tool_icon": {}
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_title_text_string",
+                            "binding_name_override": "#current_title_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "data_control_waila",
+                            "source_property_name": "#preserved_entity_id",
+                            "target_property_name": "#entity_id",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "data_control_waila",
+                            "source_property_name": "(#preserved_waila_text - 'insight_waila:')",
+                            "target_property_name": "#waila_payload"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(((%.42s * #waila_payload) - (%.2s * #waila_payload)) - '~')",
+                            "target_property_name": "#panel_texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#panel_texture",
+                            "target_property_name": "#texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(((%.54s * #waila_payload) - (%.42s * #waila_payload) - '~') * 1)",
+                            "target_property_name": "#waila_font_scale_id"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.118s * #waila_payload) - (%.54s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_meta"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.182s * #waila_payload) - (%.118s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_source"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.222s * #waila_payload) - (%.182s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_tool_texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#waila_payload - (%.222s * #waila_payload))",
+                            "target_property_name": "#waila_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#waila_text = ''))",
+                            "target_property_name": "#visible"
                         }
                     ]
                 }
             },
             {
-                "mobile_waila": {
-                    "type": "stack_panel",
-                    "orientation": "vertical",
+                "secondary_actionbar@insight_actionbar_queue.desktop_message": {}
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "data_control_waila",
+                "source_property_name": "((%.16s * #preserved_waila_text) = $waila_route)",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "mobile_waila": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "size": [
+            "100%cm",
+            "100%c"
+        ],
+        "controls": [
+            {
+                "display_background": {
+                    "type": "image",
+                    "texture": "textures/insight/style_default",
+                    "alpha": 0.85,
+                    "property_bag": {
+                        "#current_title_text": "",
+                        "#entity_id": "",
+                        "#waila_tool_texture": ""
+                    },
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
-                    "offset": [0, "7.5%"],
                     "size": [
-                        "100%cm",
-                        "100%c"
+                        "100%c + 20px",
+                        "100%cm + 10px"
                     ],
+                    "nineslice_size": 4,
                     "controls": [
                         {
-                            "display_background": {
-                                "type": "image",
-                                "texture": "textures/insight/style_default",
-                                "alpha": 0.85,
-                                "property_bag": {
-                                    "#current_title_text": "",
-                                    "#entity_id": "",
-                                    "#waila_mobile_layout": "d",
-                                    "#waila_tool_texture": ""
-                                },
-                                "anchor_from": "top_middle",
-                                "anchor_to": "top_middle",
+                            "display_stack": {
+                                "type": "stack_panel",
+                                "orientation": "horizontal",
+                                "anchor_from": "center",
+                                "anchor_to": "center",
                                 "size": [
-                                    "100%c + 20px",
-                                    "100%cm + 10px"
+                                    "100%c",
+                                    "100%cm"
                                 ],
-                                "nineslice_size": 4,
+                                "layer": 5,
                                 "controls": [
                                     {
-                                        "display_stack": {
-                                            "type": "stack_panel",
-                                            "orientation": "horizontal",
-                                            "anchor_from": "center",
-                                            "anchor_to": "center",
+                                        "block_display_panel": {
+                                            "type": "panel",
                                             "size": [
-                                                "100%c",
-                                                "100%cm"
+                                                32,
+                                                "100%sm"
                                             ],
-                                            "layer": 5,
+                                            "max_size": [
+                                                "100%y",
+                                                "100%sm"
+                                            ],
                                             "controls": [
                                                 {
-                                                    "block_display_panel": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            32,
-                                                            "100%sm"
-                                                        ],
-                                                        "max_size": [
-                                                            "100%y",
-                                                            "100%sm"
-                                                        ],
-                                                        "controls": [
-                                                            {
-                                                                "capture_a@insight_waila.block_slot": {
-                                                                    "$capture": "slot:a"
-                                                                }
-                                                            },
-                                                            {
-                                                                "capture_b@insight_waila.block_slot": {
-                                                                    "$capture": "slot:b"
-                                                                }
-                                                            }
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
+                                                    "capture_a@insight_waila.block_slot": {
+                                                        "$capture": "slot:a"
                                                     }
                                                 },
                                                 {
-                                                    "entity_display_panel": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            32,
-                                                            "100%sm"
-                                                        ],
-                                                        "max_size": [
-                                                            "100%y",
-                                                            "100%sm"
-                                                        ],
-                                                        "controls": [
-                                                            {
-                                                                "entity_display_h1": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 4px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        8
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h1:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h2": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 10px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        20
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h2:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_p2": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 10px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        -12
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:p2:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h3": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 14px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        24
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h3:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h4": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 18px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        28
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h4:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            },
-                                                            {
-                                                                "entity_display_h5": {
-                                                                    "type": "custom",
-                                                                    "renderer": "live_horse_renderer",
-                                                                    "size": [
-                                                                        "100% - 22px",
-                                                                        "100%x"
-                                                                    ],
-                                                                    "offset": [
-                                                                        0,
-                                                                        32
-                                                                    ],
-                                                                    "anchor_from": "center",
-                                                                    "anchor_to": "center",
-                                                                    "property_bag": {
-                                                                        "#entity_id": "#entity_id",
-                                                                        "#look_at_cursor": false
-                                                                    },
-                                                                    "bindings": [
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "data_control_waila",
-                                                                            "source_property_name": "#preserved_entity_id",
-                                                                            "target_property_name": "#entity_id",
-                                                                            "binding_condition": "always"
-                                                                        },
-                                                                        {
-                                                                            "binding_type": "view",
-                                                                            "source_control_name": "display_background",
-                                                                            "source_property_name": "(not ((#waila_meta - 'entity:h5:') = #waila_meta) and not (#entity_id = ''))",
-                                                                            "target_property_name": "#visible",
-                                                                            "binding_condition": "always"
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            }
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "(not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = ''))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
+                                                    "capture_b@insight_waila.block_slot": {
+                                                        "$capture": "slot:b"
                                                     }
-                                                },
+                                                }
+                                            ],
+                                            "bindings": [
                                                 {
-                                                    "render_gap": {
-                                                        "type": "panel",
-                                                        "size": [
-                                                            4,
-                                                            0
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "display_background",
-                                                                "source_property_name": "(((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b')) or (not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = '')))",
-                                                                "target_property_name": "#visible",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_50@insight_waila.text_display": {
-                                                        "$scale_id": 50,
-                                                        "$font_scale": 0.5
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_75@insight_waila.text_display": {
-                                                        "$scale_id": 75,
-                                                        "$font_scale": 0.75
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_100@insight_waila.text_display": {
-                                                        "$scale_id": 100,
-                                                        "$font_scale": 1.0
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_125@insight_waila.text_display": {
-                                                        "$scale_id": 125,
-                                                        "$font_scale": 1.25
-                                                    }
-                                                },
-                                                {
-                                                    "text_display_150@insight_waila.text_display": {
-                                                        "$scale_id": 150,
-                                                        "$font_scale": 1.5
-                                                    }
-                                                },
-                                                {
-                                                    "tool_icon@insight_waila.preferred_tool_icon": {}
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
                                                 }
                                             ]
                                         }
-                                    }
-                                ],
-                                "bindings": [
-                                    {
-                                        "binding_name": "#hud_title_text_string",
-                                        "binding_name_override": "#current_title_text"
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_control_name": "data_control_waila",
-                                        "source_property_name": "#preserved_entity_id",
-                                        "target_property_name": "#entity_id",
-                                        "binding_condition": "always"
+                                        "entity_display_panel": {
+                                            "type": "panel",
+                                            "size": [
+                                                32,
+                                                "100%sm"
+                                            ],
+                                            "max_size": [
+                                                "100%y",
+                                                "100%sm"
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "entity_display_h1": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 4px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            8
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h1:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h2": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 10px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            20
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h2:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_p2": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 10px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            -12
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:p2:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h3": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 14px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            24
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h3:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h4": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 18px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            28
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h4:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "entity_display_h5": {
+                                                        "type": "custom",
+                                                        "renderer": "live_horse_renderer",
+                                                        "size": [
+                                                            "100% - 22px",
+                                                            "100%x"
+                                                        ],
+                                                        "offset": [
+                                                            0,
+                                                            32
+                                                        ],
+                                                        "anchor_from": "center",
+                                                        "anchor_to": "center",
+                                                        "property_bag": {
+                                                            "#entity_id": "#entity_id",
+                                                            "#look_at_cursor": false
+                                                        },
+                                                        "bindings": [
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "data_control_waila",
+                                                                "source_property_name": "#preserved_entity_id",
+                                                                "target_property_name": "#entity_id",
+                                                                "binding_condition": "always"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_control_name": "display_background",
+                                                                "source_property_name": "(not ((#waila_meta - 'entity:h5:') = #waila_meta) and not (#entity_id = ''))",
+                                                                "target_property_name": "#visible",
+                                                                "binding_condition": "always"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ],
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "(not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = ''))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
+                                                }
+                                            ]
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_control_name": "data_control_waila",
-                                        "source_property_name": "(#preserved_waila_text - 'insight_waila:')",
-                                        "target_property_name": "#waila_payload"
+                                        "render_gap": {
+                                            "type": "panel",
+                                            "size": [
+                                                4,
+                                                0
+                                            ],
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "display_background",
+                                                    "source_property_name": "(((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b')) or (not ((#waila_meta - 'entity:') = #waila_meta) and not (#entity_id = '')))",
+                                                    "target_property_name": "#visible",
+                                                    "binding_condition": "always"
+                                                }
+                                            ]
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.40s * #waila_payload) - '~')",
-                                        "target_property_name": "#panel_texture"
+                                        "text_display_50@insight_waila.text_display": {
+                                            "$scale_id": 50,
+                                            "$font_scale": 0.5
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "#panel_texture",
-                                        "target_property_name": "#texture"
+                                        "text_display_75@insight_waila.text_display": {
+                                            "$scale_id": 75,
+                                            "$font_scale": 0.75
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((%.52s * #waila_payload) - (%.40s * #waila_payload) - '~') * 1)",
-                                        "target_property_name": "#waila_font_scale_id"
+                                        "text_display_100@insight_waila.text_display": {
+                                            "$scale_id": 100,
+                                            "$font_scale": 1.0
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.53s * #waila_payload) - (%.52s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_mobile_layout"
+                                        "text_display_125@insight_waila.text_display": {
+                                            "$scale_id": 125,
+                                            "$font_scale": 1.25
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.117s * #waila_payload) - (%.53s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_meta"
+                                        "text_display_150@insight_waila.text_display": {
+                                            "$scale_id": 150,
+                                            "$font_scale": 1.5
+                                        }
                                     },
                                     {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.181s * #waila_payload) - (%.117s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_source"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "((%.221s * #waila_payload) - (%.181s * #waila_payload) - '~')",
-                                        "target_property_name": "#waila_tool_texture"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(#waila_payload - (%.221s * #waila_payload))",
-                                        "target_property_name": "#waila_text"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((not (#waila_text = '')) and not (#preserved_waila_text = 'insight_waila:')) and (#waila_mobile_layout = 'm'))",
-                                        "target_property_name": "#visible"
+                                        "tool_icon@insight_waila.preferred_tool_icon": {}
                                     }
                                 ]
                             }
+                        }
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_title_text_string",
+                            "binding_name_override": "#current_title_text"
                         },
                         {
-                            "secondary_actionbar@insight_actionbar_queue.mobile_message": {}
+                            "binding_type": "view",
+                            "source_control_name": "data_control_waila",
+                            "source_property_name": "#preserved_entity_id",
+                            "target_property_name": "#entity_id",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "data_control_waila",
+                            "source_property_name": "(#preserved_waila_text - 'insight_waila:')",
+                            "target_property_name": "#waila_payload"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(((%.42s * #waila_payload) - (%.2s * #waila_payload)) - '~')",
+                            "target_property_name": "#panel_texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#panel_texture",
+                            "target_property_name": "#texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(((%.54s * #waila_payload) - (%.42s * #waila_payload) - '~') * 1)",
+                            "target_property_name": "#waila_font_scale_id"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.118s * #waila_payload) - (%.54s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_meta"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.182s * #waila_payload) - (%.118s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_source"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((%.222s * #waila_payload) - (%.182s * #waila_payload) - '~')",
+                            "target_property_name": "#waila_tool_texture"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#waila_payload - (%.222s * #waila_payload))",
+                            "target_property_name": "#waila_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#waila_text = ''))",
+                            "target_property_name": "#visible"
                         }
                     ]
                 }
+            },
+            {
+                "secondary_actionbar@insight_actionbar_queue.mobile_message": {}
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "data_control_waila",
+                "source_property_name": "((%.16s * #preserved_waila_text) = $waila_route)",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
             }
         ]
     },

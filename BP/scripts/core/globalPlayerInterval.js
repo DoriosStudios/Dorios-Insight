@@ -5,12 +5,12 @@ import {
     CORE_LIMITS,
     CORE_SETTINGS_DYNAMIC_PROPERTY,
     DEFAULT_CORE_SETTINGS,
-    EMPTY_WAILA_TEXT,
+    getWailaPositionIndex,
     PANEL_STYLES,
     STAT_DISPLAY_STYLES,
     WAILA_FONT_SCALE_FIELD_LENGTH,
     WAILA_FONT_SCALE_OPTIONS,
-    WAILA_LAYOUT_FIELD_LENGTH,
+    WAILA_POSITIONS,
     WAILA_META_FIELD_LENGTH,
     WAILA_SOURCE_FIELD_LENGTH,
     WAILA_STYLE_TEXTURE_FIELD_LENGTH,
@@ -26,7 +26,7 @@ import { initializeActionbarQueueBridge } from "./actionbarQueueBridge.js";
 import { initializeCustomEffectsHud } from "./effects/titleHandler.js";
 import { initializeStatsCoreActivityHud } from "./hud/statsCoreActivity.js";
 import { updateDurabilityIndicator } from "./hud/durabilityIndicator.js";
-import { clearLatched, initializeTitleBus, sendLatchedPair } from "./titleBus.js";
+import { initializeTitleBus, sendLatchedPair } from "./titleBus.js";
 
 const MIN_DURABILITY_INTERVAL_TICKS = 8;
 const SETTINGS_VERSION = 1;
@@ -121,6 +121,7 @@ function normalizeMainSettings(settings = {}, player) {
             DEFAULT_CORE_SETTINGS.main.panelStyleId
         ),
         fontScale: getNearestFontScale(main.fontScale),
+        wailaPosition: WAILA_POSITIONS[getWailaPositionIndex(main.wailaPosition)].id,
         mainhandDurability: main.mainhandDurability !== false,
         offhandDurability: main.offhandDurability !== false,
         armorDurability: main.armorDurability !== false,
@@ -379,10 +380,14 @@ function buildFontScaleField(mainSettings) {
 }
 
 /** @param {MainSettings} mainSettings */
-function buildLayoutField(mainSettings) {
-    return (mainSettings.wailaMobileLayout ? "m" : "d")
-        .slice(0, WAILA_LAYOUT_FIELD_LENGTH)
-        .padEnd(WAILA_LAYOUT_FIELD_LENGTH, "d");
+function buildWailaRoute(mainSettings) {
+    const layout = mainSettings.wailaMobileLayout ? "m" : "d";
+    return `${CHANNEL_WAILA}${layout}${getWailaPositionIndex(mainSettings.wailaPosition)}`;
+}
+
+function hideWaila(player, mainSettings) {
+    // A route without a body hides the panel and keeps the secondary bar at the chosen edge.
+    sendLatchedPair(player, CHANNEL_WAILA, buildWailaRoute(mainSettings), "");
 }
 
 function normalizeRawtextParts(parts) {
@@ -408,7 +413,7 @@ function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "") 
 
     if (!rawtext.length) {
         return {
-            rawtext: [{ text: CHANNEL_WAILA }]
+            rawtext: [{ text: buildWailaRoute(mainSettings) }]
         };
     }
 
@@ -421,7 +426,7 @@ function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "") 
 
     return {
         rawtext: [
-            { text: `${CHANNEL_WAILA}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${buildLayoutField(mainSettings)}${metaField}${sourceField}${toolField}` },
+            { text: `${buildWailaRoute(mainSettings)}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${metaField}${sourceField}${toolField}` },
             ...rawtext
         ]
     };
@@ -473,7 +478,7 @@ function sendTargetMessage(player, settings, state) {
         });
     }
 
-    return clearLatched(player, CHANNEL_WAILA);
+    return hideWaila(player, settings.main);
 }
 
 function stopPlayerUpdates(playerId) {
@@ -496,8 +501,8 @@ function startPlayerUpdates(player, settingsChanged = false) {
 
     const settings = getCoreSettings(player);
     if (!settings.main.enabled) {
+        hideWaila(player, settings.main);
         if (settingsChanged) {
-            clearLatched(player, CHANNEL_WAILA);
             updateDurabilityIndicator(player, {
                 ...settings.main,
                 mainhandDurability: false,
@@ -538,7 +543,7 @@ function updatePlayer(player, state) {
         try {
             sendTargetMessage(player, settings, state);
         } catch {
-            clearLatched(player, CHANNEL_WAILA);
+            hideWaila(player, settings.main);
         }
     }
 

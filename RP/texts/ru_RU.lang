@@ -316,3 +316,5 @@ ui.dorios.insight.machine.recipe_conflict=Конфликт рецептов
 ui.dorios.insight.container.contents=Содержимое
 ui.dorios.insight.container.more=(ещё %1 стоп.)
 ui.dorios.insight.container.empty=Пусто
+item.dorios:insight_settings=§eНастройки Dorios' Insight
+tile.dorios:insight_settings.tooltip=§r§7Используйте, чтобы открыть меню настроек.\n§r§o§9@Dorios' Insight

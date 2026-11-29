@@ -337,3 +337,5 @@ ui.dorios.insight.machine.recipe_conflict=Conflito de receita
 ui.dorios.insight.container.contents=Conteúdo
 ui.dorios.insight.container.more=(+%1 pilhas)
 ui.dorios.insight.container.empty=Vazio
+item.dorios:insight_settings=§eConfigurações do Dorios' Insight
+tile.dorios:insight_settings.tooltip=§r§7Interaja para abrir o menu de configurações.\n§r§o§9@Dorios' Insight
