@@ -1,21 +1,12 @@
-# Dorios' Insight v1.2.3
+# Dorios' Insight v1.2.4
 
-This update improves block inspection and spreads HUD updates across players.
-
-## Highlights
-
-- The universal block renderer uses the game's item icons for vanilla and addon blocks without a precomputed AUX table.
-- Fixed Power Beacon targeting through the machine's interaction entity or selection outline.
-- Restored addon names for supported packs that moved attribution to item tooltips.
-- The inspection panel fits its longest line. The settings menu has a dedicated HUD Features page.
-
-## Other changes
-
-- Kept the Settings Book and separate block and entity **Separators** toggles from v1.2.1.
-- Staggered target checks across players and reduced the frequency of durability checks.
-- Updated entity preview ID handling and internal subtitle visibility.
-- Kept entity stat styles, detailed dropped-item inspection, and StatsCore integration from v1.2.1.
-- Improved secondary actionbar placement and message priority, with a per-player toggle.
-- Added an Ascendant Technology effects panel that can show timers and charges together.
-- Fixed expired effects and secondary actionbar messages lingering after menus.
-- Fixed stray characters in the gas-storage display.
+- Added eight positions for the WAILA panel, including all four screen corners.
+- Added an optional preview of up to three item stacks. Enable Container Preview, then sneak while looking at a supported container.
+- Added status and warning messages for supported machines.
+- Added taming hints and owner names for tameable mobs where available. Sneak while looking at a mount to see available details such as movement speed, equipment, and power-jump capability.
+- Added a preferred tool icon that can show the required mining tier. The text display is still available.
+- The secondary actionbar can now appear below the WAILA panel or above the hotbar.
+- Changed the default inspection refresh interval from 4 to 6 ticks to reduce how often the addon checks targets.
+- Renamed the settings book to Dorios' Insight Settings.
+- Fixed the tamed-heart display so it follows the mob's actual taming state.
+- Restored the missing icons for Absorption, Oozing, and Regeneration.
