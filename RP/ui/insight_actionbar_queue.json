@@ -23,7 +23,13 @@
           ],
           "controls": [
             {"secondary_actionbar@insight_actionbar_queue.bottom_message": {}},
-            {"spacing@insight_actionbar_queue.text_space": {}}
+            {"spacing@insight_actionbar_queue.text_space": {}},
+            {
+              "native_actionbar_space": {
+                "type": "panel",
+                "size": ["1px", "76px"]
+              }
+            }
           ],
           "bindings": [
             {
@@ -42,7 +48,6 @@
       1,
       "100%c"
     ],
-    "$text_baseline|default": 76,
     "controls": [
       {
         "item_tooltip_space": {
@@ -82,15 +87,6 @@
               "binding_name": "#interact_visible",
               "binding_name_override": "#visible"
             }
-          ]
-        }
-      },
-      {
-        "native_actionbar_space": {
-          "type": "panel",
-          "size": [
-            1,
-            "$text_baseline"
           ]
         }
       },

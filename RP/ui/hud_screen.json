@@ -734,8 +734,12 @@
                 }
             },
             {
-                "spacing@insight_actionbar_queue.text_space": {
-                    "$text_baseline": 60
+                "spacing@insight_actionbar_queue.text_space": {}
+            },
+            {
+                "native_actionbar_space": {
+                    "type": "panel",
+                    "size": ["1px", "60px"]
                 }
             }
         ]
@@ -750,37 +754,37 @@
         "controls": [
             {
                 "s00_first@hud.insight_text_spacer": {
-                    "$height": 10,
+                    "size": ["1px", "10px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_first_route = 'c00'))"
                 }
             },
             {
                 "s00_second@hud.insight_text_spacer": {
-                    "$height": 10,
+                    "size": ["1px", "10px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_second_route = 'c00'))"
                 }
             },
             {
                 "s00_third@hud.insight_text_spacer": {
-                    "$height": 10,
+                    "size": ["1px", "10px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_third_route = 'c00'))"
                 }
             },
             {
                 "s01_first@hud.insight_text_spacer": {
-                    "$height": 2,
+                    "size": ["1px", "2px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_first_route = 'c00'))"
                 }
             },
             {
                 "s01_second@hud.insight_text_spacer": {
-                    "$height": 2,
+                    "size": ["1px", "2px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_second_route = 'c00'))"
                 }
             },
             {
                 "s01_third@hud.insight_text_spacer": {
-                    "$height": 2,
+                    "size": ["1px", "2px"],
                     "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_third_route = 'c00'))"
                 }
             }
@@ -788,10 +792,6 @@
     },
     "insight_text_spacer": {
         "type": "panel",
-        "size": [
-            1,
-            "$height"
-        ],
         "visible": false,
         "bindings": [
             {

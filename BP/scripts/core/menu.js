@@ -107,6 +107,10 @@ async function openMainSettingsMenu(player) {
     .slider(mutedText("max_distance"), 1, 32, {
       defaultValue: mainSettings.maxDistance,
       tooltip: tr("tip.max_distance"),
+    })
+    .toggle(mutedText("lock_block_render_slot"), {
+      defaultValue: settings.block.lockBlockRenderSlot,
+      tooltip: tr("tip.lock_block_render_slot"),
     });
 
   const result = await form.show(player);
@@ -118,6 +122,7 @@ async function openMainSettingsMenu(player) {
     enabled,
     updateIntervalTicks,
     maxDistance,
+    lockBlockRenderSlot,
   ] = result.formValues;
   const next = setCoreSettings(player, {
     main: {
@@ -125,6 +130,7 @@ async function openMainSettingsMenu(player) {
       updateIntervalTicks: Number(updateIntervalTicks),
       maxDistance: Number(maxDistance),
     },
+    block: { lockBlockRenderSlot: Boolean(lockBlockRenderSlot) },
   });
 
   sendMessage(player, colored(UI.success, tr("main_settings_updated", { rawtext: [
@@ -294,8 +300,8 @@ async function openPlayerHudStyleMenu(player) {
 async function openBarsMenu(player) {
   const { main } = getCoreSettings(player);
   const layouts = ["vanilla", "left", "right", "stacked"];
-  const bars = PROGRESS_BARS.filter(isProgressBarAvailable);
-  const hasSouls = bars.includes("souls");
+  const addonBars = PROGRESS_BARS.filter(bar => bar !== "xp" && isProgressBarAvailable(bar));
+  const hasSouls = addonBars.includes("souls");
   let selection = main.progressBarContent.split("_");
   let plain = main.progressBarStyle === "plain";
   let layout = layouts.indexOf(main.xpLocatorLayout);
@@ -303,26 +309,27 @@ async function openBarsMenu(player) {
   let exceedsLimit = false;
 
   while (player.isValid) {
-    const form = new ModalFormData().title(infoLabel("bars.title"));
-    for (const bar of bars) {
-      form.toggle(bar === "xp" ? mutedText("bars.xp") : addonLabel("bars." + bar), {
-        defaultValue: selection.includes(bar),
-      });
-    }
-    form.dropdown(mutedText("bars.style"), [tr("bars.icons"), tr("bars.plain")], { defaultValueIndex: Number(plain) })
+    const form = new ModalFormData()
+      .title(infoLabel("bars.title"))
+      .toggle(mutedText("bars.xp"), { defaultValue: selection.includes("xp") })
+      .dropdown(mutedText("bars.style"), [tr("bars.icons"), tr("bars.plain")], { defaultValueIndex: Number(plain) })
       .dropdown(mutedText("xp_and_locator_bar"), [tr("automatic"), tr("progress_on_left"), tr("progress_on_right"), tr("progress_above_locator")], {
         defaultValueIndex: layout, tooltip: tr("tip.xp_and_locator_bar"),
       });
+    for (const bar of addonBars) {
+      form.toggle(addonLabel("bars." + bar), { defaultValue: selection.includes(bar) });
+    }
     if (hasSouls) form.toggle(addonLabel("bars.standalone"), { defaultValue: standalone, tooltip: tr("tip.soul_gauge") });
     form.label(exceedsLimit ? colored(UI.error, tr("bars.limit_error")) : mutedText("bars.limit"));
 
     const result = await form.show(player);
     if (result.canceled) return;
-    const values = result.formValues;
-    selection = bars.filter((bar, index) => values[index] === true && isProgressBarAvailable(bar));
-    plain = values[bars.length] === 1;
-    layout = values[bars.length + 1];
-    if (hasSouls) standalone = values[bars.length + 2] === true;
+    const [xp, style, selectedLayout, ...addonValues] = result.formValues;
+    selection = addonBars.filter((bar, index) => addonValues[index] === true && isProgressBarAvailable(bar));
+    if (xp === true) selection.unshift("xp");
+    plain = style === 1;
+    layout = selectedLayout;
+    if (hasSouls) standalone = addonValues[addonBars.length] === true;
     exceedsLimit = selection.length > MAX_PROGRESS_BARS;
     if (!exceedsLimit) {
       setCoreSettings(player, { main: {
@@ -389,26 +396,6 @@ async function openBlockSettingsMenu(player) {
   const settings = getCoreSettings(player);
   const form = new ModalFormData()
     .title(infoLabel("block_settings"))
-    .toggle(addonLabel("energy_containers"), {
-      defaultValue: settings.block.energyContainers,
-      tooltip: tr("tip.energy_containers")
-    })
-    .toggle(addonLabel("fluid_containers"), {
-      defaultValue: settings.block.fluidContainers,
-      tooltip: tr("tip.fluid_containers")
-    })
-    .toggle(addonLabel("gas_containers"), {
-      defaultValue: settings.block.gasContainers,
-      tooltip: tr("tip.gas_containers")
-    })
-    .toggle(addonLabel("overclock_level"), {
-      defaultValue: settings.block.overclockLevel,
-      tooltip: tr("tip.overclock_level")
-    })
-    .toggle(addonLabel("machine_status"), {
-      defaultValue: settings.block.machineStatus,
-      tooltip: tr("tip.machine_status")
-    })
     .toggle(mutedText("container_preview"), {
       defaultValue: settings.block.containerPreview,
       tooltip: tr("tip.container_preview")
@@ -416,10 +403,6 @@ async function openBlockSettingsMenu(player) {
     .toggle(mutedText("block_render"), {
       defaultValue: settings.block.blockRender,
       tooltip: tr("tip.block_render")
-    })
-    .toggle(mutedText("lock_block_render_slot"), {
-      defaultValue: settings.block.lockBlockRenderSlot,
-      tooltip: tr("tip.lock_block_render_slot")
     })
     .toggle(mutedText("preferred_tool"), {
       defaultValue: settings.block.preferredTool,
@@ -448,6 +431,26 @@ async function openBlockSettingsMenu(player) {
     .toggle(mutedText("separators"), {
       defaultValue: settings.block.separators,
       tooltip: tr("tip.separators")
+    })
+    .toggle(addonLabel("energy_containers"), {
+      defaultValue: settings.block.energyContainers,
+      tooltip: tr("tip.energy_containers")
+    })
+    .toggle(addonLabel("fluid_containers"), {
+      defaultValue: settings.block.fluidContainers,
+      tooltip: tr("tip.fluid_containers")
+    })
+    .toggle(addonLabel("gas_containers"), {
+      defaultValue: settings.block.gasContainers,
+      tooltip: tr("tip.gas_containers")
+    })
+    .toggle(addonLabel("overclock_level"), {
+      defaultValue: settings.block.overclockLevel,
+      tooltip: tr("tip.overclock_level")
+    })
+    .toggle(addonLabel("machine_status"), {
+      defaultValue: settings.block.machineStatus,
+      tooltip: tr("tip.machine_status")
     });
 
   const result = await form.show(player);
@@ -456,9 +459,9 @@ async function openBlockSettingsMenu(player) {
   }
 
   const [
-    energyContainers, fluidContainers, gasContainers, overclockLevel,
-    machineStatus, containerPreview, blockRender, lockBlockRenderSlot, preferredTool, toolTier,
+    containerPreview, blockRender, preferredTool, toolTier,
     location, identifier, blockTags, states, separators,
+    energyContainers, fluidContainers, gasContainers, overclockLevel, machineStatus,
   ] = result.formValues;
   setCoreSettings(player, {
     block: {
@@ -469,7 +472,6 @@ async function openBlockSettingsMenu(player) {
       machineStatus: Boolean(machineStatus),
       containerPreview: Boolean(containerPreview),
       blockRender: Boolean(blockRender),
-      lockBlockRenderSlot: Boolean(lockBlockRenderSlot),
       preferredTool: Boolean(preferredTool),
       toolTier: Boolean(toolTier),
       location: Boolean(location),
@@ -532,10 +534,6 @@ async function openEntitySettingsMenu(player) {
       defaultValue: settings.entity.armor,
       tooltip: tr("tip.armor"),
     })
-    .toggle(addonLabel("target_soul_gauge"), {
-      defaultValue: settings.entity.soulGauge,
-      tooltip: tr("tip.target_soul_gauge"),
-    })
     .toggle(mutedText("air_supply"), {
       defaultValue: settings.entity.air,
       tooltip: tr("tip.air_supply"),
@@ -584,6 +582,10 @@ async function openEntitySettingsMenu(player) {
     .toggle(mutedText("separators"), {
       defaultValue: settings.entity.separators,
       tooltip: tr("tip.separators"),
+    })
+    .toggle(addonLabel("target_soul_gauge"), {
+      defaultValue: settings.entity.soulGauge,
+      tooltip: tr("tip.target_soul_gauge"),
     });
 
   const result = await form.show(player);
@@ -603,7 +605,6 @@ async function openEntitySettingsMenu(player) {
     hunger,
     saturation,
     armor,
-    soulGauge,
     air,
     attackDamage,
     movementSpeed,
@@ -616,6 +617,7 @@ async function openEntitySettingsMenu(player) {
     tags,
     properties,
     separators,
+    soulGauge,
   ] = result.formValues;
   setCoreSettings(player, {
     entity: {
