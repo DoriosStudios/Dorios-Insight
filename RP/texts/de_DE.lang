@@ -318,3 +318,17 @@ ui.dorios.insight.container.more=(+%1 Stapel)
 ui.dorios.insight.container.empty=Leer
 item.dorios:insight_settings=§eDorios' Insight – Einstellungen
 tile.dorios:insight_settings.tooltip=§r§7Interagiere, um das Einstellungsmenü zu öffnen.\n§r§o§9@Dorios' Insight
+
+ui.dorios.insight.core.bars.title=Leisten
+ui.dorios.insight.core.bars.detail=Erfahrung, Ortungsleiste und Erweiterungen
+ui.dorios.insight.core.bars.xp=Erfahrung
+ui.dorios.insight.core.bars.mana=Mana
+ui.dorios.insight.core.bars.souls=Seelen
+ui.dorios.insight.core.bars.insanity=Wahnsinn
+ui.dorios.insight.core.bars.style=Leistenstil
+ui.dorios.insight.core.bars.icons=Mit Symbolen
+ui.dorios.insight.core.bars.plain=Ohne Symbole
+ui.dorios.insight.core.bars.standalone=Abgewählte Seelenleiste über der Hungeranzeige zeigen
+ui.dorios.insight.core.bars.limit=Wähle bis zu drei Leisten. Ohne Auswahl erscheint die Standardanzeige.
+ui.dorios.insight.core.bars.limit_error=Vier Leisten ausgewählt. Wähle eine ab, um zu speichern.
+ui.dorios.insight.core.bars.saved=Leisteneinstellungen gespeichert.

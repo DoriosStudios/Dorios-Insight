@@ -16,12 +16,23 @@ import {
   upsertCustomEffect,
 } from "./effects/titleHandler.js";
 import { getStoredInsightEntityEffects } from "./effects/store.js";
+import { suggestInsightDefaults } from "./settingsBridge.js";
+import { clearPlayerTitle, showPlayerTitle, updatePlayerSubtitle } from "./titleBus.js";
 
 export function exposeInsightApi() {
   globalThis.DoriosAPI ??= {};
   globalThis.DoriosAPI.insight ??= {};
 
   Object.assign(globalThis.DoriosAPI.insight, {
+    settings: {
+      version: 1,
+      suggestDefaults: suggestInsightDefaults,
+    },
+    title: {
+      show: showPlayerTitle,
+      updateSubtitle: updatePlayerSubtitle,
+      clear: clearPlayerTitle,
+    },
     actionbarQueue: {
       lifetimeTicks: ACTIONBAR_QUEUE_LIFETIME_TICKS,
       supportsSlots: true,

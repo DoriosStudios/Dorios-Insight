@@ -1,4 +1,5 @@
 import { getInsightEntityEffects } from "../effects/entityEffects.js";
+import { readSouls } from "../hud/playerVitals.js";
 import { readEntityComponent as safeGetComponent } from "./components.js";
 
 const GLYPHS = Object.freeze({
@@ -40,6 +41,10 @@ const GLYPHS = Object.freeze({
   walkingSpeed: "\uF518",
   swimmingSpeed: "\uF519",
   fire: "\uF54D",
+  soulEmpty: "\uF660",
+  soulHalf: "\uF661",
+  soulFull: "\uF662",
+  souls: "\uF663",
 });
 
 const HEART_GLYPH_SETS = Object.freeze({
@@ -200,8 +205,7 @@ function getAttributeCurrentValue(entity, componentId) {
   return current === undefined ? undefined : Math.max(0, current);
 }
 
-function getArmorInfo(entity) {
-  const equippable = safeGetComponent(entity, "minecraft:equippable");
+function getArmorInfo(entity, equippable) {
   const equippedArmor = asFiniteNumber(equippable?.totalArmor);
   if (equippedArmor !== undefined) {
     return {
@@ -332,6 +336,8 @@ function isEntityFrozen(entity) {
 }
 
 const MAX_STAT_GLYPHS_PER_LINE = 10;
+const CARD_POINTS = MAX_STAT_GLYPHS_PER_LINE * 2;
+const MAX_CARD_POINTS = CARD_POINTS * 4;
 
 function resolveHeartGlyphs(stats, settings) {
   if (settings.effectHearts !== false) {
@@ -442,6 +448,15 @@ function buildHealthDisplay(stats, settings) {
   const max = stats.health.max;
   const threshold = Math.max(1, Number(settings.maxHeartDisplayHealth) || 40);
 
+  if (settings.healthBarStyle === "cards" || settings.healthBarStyle === "rows") {
+    const shownMax = Math.min(max, MAX_CARD_POINTS);
+    const shownCurrent = Math.min(current, shownMax);
+    const bar = settings.healthBarStyle === "cards" && glyphs === HEART_GLYPH_SETS.normal
+      ? buildHeartCards(shownCurrent, shownMax, 0xF600)
+      : buildHalfStepBar(shownCurrent, shownMax, glyphs);
+    return max > shownMax ? `${bar} §c${formatNumber(current)}/${formatNumber(max)}§r` : bar;
+  }
+
   if (current > threshold || max > threshold) {
     return `${glyphs.full} §c${formatNumber(current)}§7/§c${
       formatNumber(max)
@@ -451,7 +466,33 @@ function buildHealthDisplay(stats, settings) {
   return buildHalfStepBar(current, max, glyphs);
 }
 
-function buildAbsorptionDisplay(value) {
+function columnPoints(total, column, depth) {
+  let points = 0;
+  for (let row = 0; row < depth; row++) {
+    points += Math.min(2, Math.max(0, total - row * CARD_POINTS - column * 2));
+  }
+  return points;
+}
+
+function buildHeartCards(current, capacity, baseGlyph) {
+  const points = roundToHalfUnits(current);
+  const max = roundToHalfUnits(capacity);
+  const columns = Math.min(MAX_STAT_GLYPHS_PER_LINE, Math.ceil(max / 2));
+  let result = "";
+  for (let column = 0; column < columns; column++) {
+    const depth = Math.ceil((max - column * 2) / CARD_POINTS);
+    const filled = columnPoints(points, column, depth);
+    result += String.fromCharCode(baseGlyph + depth * depth - 1 + filled);
+  }
+  return result;
+}
+
+function buildAbsorptionDisplay(value, style) {
+  if (style === "cards") {
+    const shown = Math.min(value, MAX_CARD_POINTS);
+    const bar = buildHeartCards(shown, shown, 0xF620);
+    return value > shown ? `${bar} §e+${formatNumber(value - shown)}§r` : bar;
+  }
   const halfUnits = roundToHalfUnits(value);
   const fullCount = Math.floor(halfUnits / 2);
   const halfCount = halfUnits % 2;
@@ -560,12 +601,24 @@ function buildHungerDisplay(stats, settings) {
   );
 }
 
-function buildArmorDisplay(armor) {
-  if (armor.current > 20) {
+function buildArmorDisplay(armor, style) {
+  if (armor.current <= CARD_POINTS) return buildHalfStepBar(armor.current, CARD_POINTS, ARMOR_GLYPHS);
+  if (style !== "rows" && style !== "cards" && style !== "tiers") {
     return `${GLYPHS.armorFull} §b${formatNumber(armor.current)}§r`;
   }
 
-  return buildHalfStepBar(armor.current, 20, ARMOR_GLYPHS);
+  const shown = Math.min(roundToHalfUnits(armor.current), MAX_CARD_POINTS);
+  let bar = "";
+  if (style === "rows") {
+    bar = buildHalfStepBar(shown, Math.ceil(shown / CARD_POINTS) * CARD_POINTS, ARMOR_GLYPHS);
+  } else {
+    for (let column = 0; column < MAX_STAT_GLYPHS_PER_LINE; column++) {
+      const points = columnPoints(shown, column, 4);
+      bar += style === "cards" ? String.fromCharCode(0xF640 + points)
+        : points <= 2 ? GLYPHS.armorFull : String.fromCharCode(0xF650 + points - 3);
+    }
+  }
+  return armor.current > MAX_CARD_POINTS ? `${bar} §b+${formatNumber(armor.current - MAX_CARD_POINTS)}§r` : bar;
 }
 
 function buildAirDisplay(air) {
@@ -613,23 +666,19 @@ function toRomanNumeral(value) {
 
 function buildEffectsDisplay(stats, settings) {
   const entries = [];
+  const durationOnly = settings.effectsDisplayStyle === "duration";
   const style = getDisplayStyle(settings, "effectsDisplayStyle");
+  const format = (glyph, label, time) => durationOnly
+    ? `${glyph}§r${time ? ` §7${time}§r` : ""}`
+    : formatStyledStat(style, `${glyph}§r`, label);
   const maxVisible = Math.max(
     1,
     Math.floor(Number(settings.maxVisibleEffects) || 4),
   );
 
   if (stats.onFire.active) {
-    const duration = stats.onFire.ticks > 0
-      ? ` §7(${formatEffectDuration(stats.onFire.ticks)})`
-      : "";
-    entries.push(
-      formatStyledStat(
-        style,
-        `${GLYPHS.fire}§r`,
-        `On Fire${duration}`,
-      ),
-    );
+    const time = stats.onFire.ticks > 0 ? formatEffectDuration(stats.onFire.ticks) : "";
+    entries.push(format(GLYPHS.fire, time ? `On Fire §7(${time})§r` : "On Fire", time));
   }
 
   for (const effect of stats.customEffects ?? []) {
@@ -645,11 +694,9 @@ function buildEffectsDisplay(stats, settings) {
     const value = !chargeDisplay ? duration
       : effect.displayMode === "charges_and_duration" ? `${duration} · ${charges}` : charges;
     entries.push(
-      formatStyledStat(
-        style,
-        `${effect?.glyph || GLYPHS.effectUnknown}§r`,
+      format(effect?.glyph || GLYPHS.effectUnknown,
         `${effect?.name || formatEffectLabel(effect?.id)}${levelSuffix} §7(${value})§r`,
-      ),
+        effect.displayMode === "charges" && chargeDisplay ? charges : duration),
     );
   }
 
@@ -665,15 +712,16 @@ function buildEffectsDisplay(stats, settings) {
     const levelSuffix = level > 1 ? ` ${toRomanNumeral(level)}` : "";
     const duration = formatEffectDuration(effect?.duration);
     entries.push(
-      formatStyledStat(
-        style,
-        `${glyph}§r`,
-        `${formatEffectLabel(typeId)}${levelSuffix} §7(${duration})§r`,
-      ),
+      format(glyph, `${formatEffectLabel(typeId)}${levelSuffix} §7(${duration})§r`, duration),
     );
   }
 
-  return entries.join("  ");
+  if (!durationOnly) return entries.join("  ");
+  const rows = [];
+  for (let index = 0; index < entries.length; index += 4) {
+    rows.push(entries.slice(index, index + 4).join("  "));
+  }
+  return rows.join("\n");
 }
 
 function buildAttributeDisplay(attributes, settings) {
@@ -685,7 +733,7 @@ function buildAttributeDisplay(attributes, settings) {
       formatStyledStat(
         style,
         `${GLYPHS.attackDamage}§r`,
-        formatValueText("Attack Damage", attributes.attack),
+        style === "both" ? formatNumber(attributes.attack) : formatValueText("Attack Damage", attributes.attack),
       ),
     );
   }
@@ -695,7 +743,7 @@ function buildAttributeDisplay(attributes, settings) {
       formatStyledStat(
         style,
         `${GLYPHS.walkingSpeed}§r`,
-        formatValueText("Movement Speed", attributes.movement),
+        style === "both" ? formatNumber(attributes.movement) : formatValueText("Movement Speed", attributes.movement),
       ),
     );
   }
@@ -708,7 +756,7 @@ function buildAttributeDisplay(attributes, settings) {
       formatStyledStat(
         style,
         `${GLYPHS.swimmingSpeed}§r`,
-        formatValueText("Swimming Speed", attributes.underwaterMovement),
+        style === "both" ? formatNumber(attributes.underwaterMovement) : formatValueText("Swimming Speed", attributes.underwaterMovement),
       ),
     );
   }
@@ -716,11 +764,12 @@ function buildAttributeDisplay(attributes, settings) {
   return parts.join("  ");
 }
 
-export function collectEntityGlyphStats(entity, tamed = false) {
+export function collectEntityGlyphStats(entity, tamed = false, settings = {}) {
   const isPlayer = String(entity?.typeId || "") === "minecraft:player";
   const effects = getEffects(entity);
   const customEffects = getInsightEntityEffects(entity);
   const onFire = isEntityOnFire(entity);
+  const equippable = safeGetComponent(entity, "minecraft:equippable");
 
   return {
     health: getAttributeRange(entity, "minecraft:health"),
@@ -731,7 +780,8 @@ export function collectEntityGlyphStats(entity, tamed = false) {
     saturation: isPlayer
       ? getAttributeCurrentValue(entity, "minecraft:player.saturation")
       : undefined,
-    armor: getArmorInfo(entity),
+    armor: getArmorInfo(entity, equippable),
+    souls: isPlayer && settings.soulGauge !== false ? readSouls(entity, equippable) : undefined,
     air: getAirSupplyInfo(entity),
     effects,
     customEffects,
@@ -771,7 +821,7 @@ export function renderEntityGlyphStats(stats, settings = {}) {
     lines.push({
       text: `\n${formatStyledStat(
         getDisplayStyle(settings, "healthDisplayStyle"),
-        buildAbsorptionDisplay(stats.absorption),
+        buildAbsorptionDisplay(stats.absorption, settings.healthBarStyle),
         formatValueText("Absorption", stats.absorption),
       )}`,
     });
@@ -797,10 +847,24 @@ export function renderEntityGlyphStats(stats, settings = {}) {
     lines.push({
       text: `\n${formatStyledStat(
         getDisplayStyle(settings, "armorAirDisplayStyle"),
-        buildArmorDisplay(stats.armor),
+        buildArmorDisplay(stats.armor, settings.armorBarStyle),
         formatValueText("Armor", stats.armor.current),
       )}`,
     });
+  }
+
+  if (settings.soulGauge !== false && stats.souls) {
+    const { current, capacity } = stats.souls;
+    const style = settings.soulDisplayStyle ?? "both";
+    const bar = style === "text" ? "" : GLYPHS.souls + " " + buildHalfStepBar(
+      current / capacity * CARD_POINTS,
+      CARD_POINTS,
+      { full: GLYPHS.soulFull, half: GLYPHS.soulHalf, empty: GLYPHS.soulEmpty },
+    );
+    lines.push({ text: `\n${bar}${style === "both" ? " " : ""}` });
+    if (style !== "glyphs") {
+      lines.push({ translate: "ui.dorios.insight.waila.souls", with: [String(current), String(capacity)] });
+    }
   }
 
   if (

@@ -1,13 +1,17 @@
 import { rememberTamedOwnerName } from "./entities/taming.js";
-import { system, world } from "@minecraft/server";
+import { ItemTypes, system, world } from "@minecraft/server";
 import {
+    ARMOR_OVERFLOW_STYLES,
     CHANNEL_WAILA,
     CORE_LIMITS,
     CORE_SETTINGS_DYNAMIC_PROPERTY,
     DEFAULT_CORE_SETTINGS,
     getWailaPositionIndex,
     PANEL_STYLES,
+    isProgressBarContent,
     STAT_DISPLAY_STYLES,
+    WAILA_ARMOR_BAR_STYLES,
+    WAILA_HEALTH_BAR_STYLES,
     WAILA_FONT_SCALE_FIELD_LENGTH,
     WAILA_FONT_SCALE_OPTIONS,
     WAILA_POSITIONS,
@@ -20,12 +24,14 @@ import { resolvePlayerTarget, TargetKinds } from "./target.js";
 import { resolveNamespaceLabel } from "./format.js";
 import { composeBlockTarget } from "./blocks/general.js";
 import { composeEntityTarget } from "./entities/index.js";
-import { captureBlockSlot, onPreviewOwnerDeath, pickBlockItem, restoreBlockSlot } from "./render/blockRender.js";
+import { getBlockPreviewMeta, getCachedBlockPreviewMeta, isBlockCaptureDue, onPreviewOwnerDeath, pickBlockItem, restoreBlockSlot } from "./render/blockRender.js";
 import { initializeActionbarQueue, configureSecondaryActionbar } from "./actionbarQueue.js";
 import { initializeActionbarQueueBridge } from "./actionbarQueueBridge.js";
 import { initializeCustomEffectsHud } from "./effects/titleHandler.js";
 import { initializeStatsCoreActivityHud } from "./hud/statsCoreActivity.js";
 import { updateDurabilityIndicator } from "./hud/durabilityIndicator.js";
+import { clearBiomeNotice, createBiomeNotice, updateBiomeNotice } from "./hud/biomeNotice.js";
+import { clearSoulHudAnnouncement } from "./hud/playerVitals.js";
 import { initializeTitleBus, sendLatchedPair } from "./titleBus.js";
 
 const MIN_DURABILITY_INTERVAL_TICKS = 8;
@@ -99,8 +105,9 @@ function normalizeMainSettings(settings = {}, player) {
         : undefined;
 
     return {
+        biomeNotice: typeof main.biomeNotice === "boolean" ? main.biomeNotice : DEFAULT_CORE_SETTINGS.main.biomeNotice,
         secondaryActionbar: main.secondaryActionbar !== false,
-        secondaryActionbarAnchor: main.secondaryActionbarAnchor === "waila" ? "waila" : "bottom",
+        secondaryActionbarAnchor: main.secondaryActionbarAnchor === "bottom" ? "bottom" : DEFAULT_CORE_SETTINGS.main.secondaryActionbarAnchor,
         enabled: main.enabled !== false,
         updateIntervalTicks: clampNumber(
             main.updateIntervalTicks,
@@ -125,6 +132,19 @@ function normalizeMainSettings(settings = {}, player) {
         mainhandDurability: main.mainhandDurability !== false,
         offhandDurability: main.offhandDurability !== false,
         armorDurability: main.armorDurability !== false,
+        armorOverflow: typeof main.armorOverflow === "boolean"
+            ? main.armorOverflow : DEFAULT_CORE_SETTINGS.main.armorOverflow,
+        heartHudStyle: main.heartHudStyle === "cards" ? "cards" : "vanilla",
+        armorOverflowStyle: ARMOR_OVERFLOW_STYLES.find(style => style.id === main.armorOverflowStyle)?.id
+            ?? DEFAULT_CORE_SETTINGS.main.armorOverflowStyle,
+        soulGauge: main.soulGauge !== false,
+        saturationHud: typeof main.saturationHud === "boolean" ? main.saturationHud : DEFAULT_CORE_SETTINGS.main.saturationHud,
+        saturationDisplayStyle: main.saturationDisplayStyle === "value" ? "value" : "overlay",
+        xpLocatorLayout: ["vanilla", "left", "right", "stacked"].includes(main.xpLocatorLayout)
+            ? main.xpLocatorLayout
+            : DEFAULT_CORE_SETTINGS.main.xpLocatorLayout,
+        progressBarContent: isProgressBarContent(main.progressBarContent) ? main.progressBarContent : DEFAULT_CORE_SETTINGS.main.progressBarContent,
+        progressBarStyle: main.progressBarStyle === "plain" ? "plain" : "icons",
         wailaMobileLayout: typeof main.wailaMobileLayout === "boolean"
             ? main.wailaMobileLayout
             : legacyMobileLayout ?? mobilePlatform,
@@ -138,26 +158,29 @@ function normalizeBlockSettings(settings = {}) {
     const block = getSettingsSection(settings, "block");
 
     return {
-        energyContainers: block.energyContainers === true,
+        energyContainers: typeof block.energyContainers === "boolean" ? block.energyContainers : DEFAULT_CORE_SETTINGS.block.energyContainers,
         fluidContainers: block.fluidContainers === true,
         gasContainers: block.gasContainers === true,
         overclockLevel: block.overclockLevel === true,
         machineStatus: block.machineStatus !== false,
         containerPreview: block.containerPreview === true,
         blockRender: block.blockRender !== false,
-        preferredTool: block.preferredTool === true,
-        preferredToolDisplayStyle: block.preferredToolDisplayStyle === "icon" ? "icon" : "text",
+        lockBlockRenderSlot: block.lockBlockRenderSlot === true,
+        preferredTool: typeof block.preferredTool === "boolean" ? block.preferredTool : DEFAULT_CORE_SETTINGS.block.preferredTool,
+        preferredToolDisplayStyle: block.preferredToolDisplayStyle === "text" ? "text" : DEFAULT_CORE_SETTINGS.block.preferredToolDisplayStyle,
         toolTier: block.toolTier === true,
         location: block.location === true,
         identifier: block.identifier === true,
         blockTags: block.blockTags === true,
         states: block.states === true,
-        separators: block.separators !== false
+        separators: typeof block.separators === "boolean" ? block.separators : DEFAULT_CORE_SETTINGS.block.separators
     };
 }
 
 function normalizeEntitySettings(settings = {}) {
   const entity = getSettingsSection(settings, "entity");
+  const healthBarStyle = entity?.healthBarStyle === "cards" ? "rows" : entity?.healthBarStyle;
+  const armorBarStyle = entity?.armorBarStyle === "cards" ? "rows" : entity?.armorBarStyle;
   const displayStyleIds = new Set(STAT_DISPLAY_STYLES.map((style) => style.id));
   const normalizeDisplayStyle = (value, fallback) =>
     displayStyleIds.has(value) ? value : fallback;
@@ -181,10 +204,16 @@ function normalizeEntitySettings(settings = {}) {
     hunger: entity?.hunger !== false,
     saturation: entity?.saturation !== false,
     armor: entity?.armor !== false,
+    soulGauge: entity?.soulGauge !== false,
+    healthBarStyle: WAILA_HEALTH_BAR_STYLES.find(({ id }) => id === healthBarStyle)?.id
+      ?? DEFAULT_CORE_SETTINGS.entity.healthBarStyle,
+    armorBarStyle: WAILA_ARMOR_BAR_STYLES.find(({ id }) => id === armorBarStyle)?.id
+      ?? DEFAULT_CORE_SETTINGS.entity.armorBarStyle,
+    soulDisplayStyle: normalizeDisplayStyle(entity?.soulDisplayStyle, DEFAULT_CORE_SETTINGS.entity.soulDisplayStyle),
     air: entity?.air !== false,
     attackDamage: typeof entity?.attackDamage === "boolean"
       ? entity.attackDamage
-      : entity?.attributes !== false,
+      : typeof entity?.attributes === "boolean" ? entity.attributes : DEFAULT_CORE_SETTINGS.entity.attackDamage,
     movementSpeed: entity?.movementSpeed === true,
     effects: entity?.effects !== false,
     maxVisibleEffects: clampNumber(
@@ -199,7 +228,7 @@ function normalizeEntitySettings(settings = {}) {
     typeFamilies: entity?.typeFamilies === true,
     tags: entity?.tags === true,
     properties: entity?.properties === true,
-    separators: entity?.separators !== false,
+    separators: typeof entity?.separators === "boolean" ? entity?.separators : DEFAULT_CORE_SETTINGS.entity.separators,
     healthDisplayStyle: normalizeDisplayStyle(
       entity?.healthDisplayStyle,
       DEFAULT_CORE_SETTINGS.entity.healthDisplayStyle,
@@ -212,7 +241,7 @@ function normalizeEntitySettings(settings = {}) {
       entity?.armorAirDisplayStyle,
       DEFAULT_CORE_SETTINGS.entity.armorAirDisplayStyle,
     ),
-    effectsDisplayStyle: normalizeDisplayStyle(
+    effectsDisplayStyle: entity?.effectsDisplayStyle === "duration" ? "duration" : normalizeDisplayStyle(
       entity?.effectsDisplayStyle,
       DEFAULT_CORE_SETTINGS.entity.effectsDisplayStyle,
     ),
@@ -268,9 +297,15 @@ function readStoredSettings(source, player) {
  * @returns {CoreSettings}
  */
 function loadSettings(player) {
-    return readStoredSettings(player, player)
-        ?? readStoredSettings(world, player)
-        ?? normalizeSettings({}, player);
+    return readStoredSettings(player, player) ?? readStoredSettings(world, player) ?? getDefaultCoreSettings(player);
+}
+
+export function getDefaultCoreSettings(player) {
+    // A registered item identifies the active pack, even before its soul scoreboard is ready.
+    const main = player && ItemTypes.get("dungeons:bottle_of_souls")
+        ? { progressBarContent: "xp_souls" }
+        : {};
+    return normalizeSettings({ main }, player);
 }
 
 /**
@@ -385,7 +420,8 @@ function buildWailaRoute(mainSettings) {
     return `${CHANNEL_WAILA}${layout}${getWailaPositionIndex(mainSettings.wailaPosition)}`;
 }
 
-function hideWaila(player, mainSettings) {
+function hideWaila(player, mainSettings, state) {
+    if (state) state.renderedBlockPick = undefined;
     // A route without a body hides the panel and keeps the secondary bar at the chosen edge.
     sendLatchedPair(player, CHANNEL_WAILA, buildWailaRoute(mainSettings), "");
 }
@@ -439,6 +475,7 @@ function sendTargetMessage(player, settings, state) {
     if (!showContainerPreview) state.containerPreview = undefined;
 
     if (target.kind === TargetKinds.Entity) {
+        state.renderedBlockPick = undefined;
         const entityTarget = composeEntityTarget(target.entity, settings.entity, player);
         const shouldRenderEntity = settings.entity.entityRender && entityTarget.canRender && entityTarget.entityId;
         const renderMeta = shouldRenderEntity
@@ -461,24 +498,27 @@ function sendTargetMessage(player, settings, state) {
         if (settings.block.blockRender) {
             try { pick = pickBlockItem(target.block, state); } catch { /* The block label is still available. */ }
         }
-        if (!pick?.item) return sendLatchedPair(player, CHANNEL_WAILA, message("default:"), "");
+        if (!pick?.item) {
+            state.renderedBlockPick = undefined;
+            return sendLatchedPair(player, CHANNEL_WAILA, message("default:"), "");
+        }
 
-        // The bus may queue durability first. Pulse the slot only when this
-        // WAILA title actually goes to the client, including keepalive sends.
-        return sendLatchedPair(player, CHANNEL_WAILA, message(`block:${pick.revision}`), "", {
-            prepareTitle() {
-                try {
-                    if (captureBlockSlot(player, pick.item)) {
-                        state.iconPhase = state.iconPhase === "a" ? "b" : "a";
-                        return message(`slot:${state.iconPhase}`);
-                    }
-                } catch { /* The inventory may have become unavailable. */ }
-                return message("default:");
-            }
+        const lockSlot = settings.block.lockBlockRenderSlot;
+        if (!isBlockCaptureDue(player, state, pick, lockSlot)) {
+            if (state.renderedBlockPick !== pick) state.renderedBlockPick = undefined;
+            return sendLatchedPair(player, CHANNEL_WAILA, message(getCachedBlockPreviewMeta(state, pick)), "", {
+                keepaliveTicks: Infinity
+            });
+        }
+
+        // Pulse the slot only when the title that captures it actually goes out.
+        return sendLatchedPair(player, CHANNEL_WAILA, message("block:pending"), "", {
+            keepaliveTicks: 0,
+            prepareTitle: () => message(getBlockPreviewMeta(player, state, pick, lockSlot)),
         });
     }
 
-    return hideWaila(player, settings.main);
+    return hideWaila(player, settings.main, state);
 }
 
 function stopPlayerUpdates(playerId) {
@@ -492,14 +532,13 @@ function stopPlayerUpdates(playerId) {
 }
 
 function startPlayerUpdates(player, settingsChanged = false) {
-    if (playerUpdates.has(player.id)) {
-        if (!settingsChanged) {
-            return;
-        }
-        stopPlayerUpdates(player.id);
-    }
+    const previousState = playerUpdates.get(player.id);
+    if (previousState && !settingsChanged) return;
+    if (previousState) stopPlayerUpdates(player.id);
 
     const settings = getCoreSettings(player);
+    const biomeEnabled = settings.main.enabled && settings.main.biomeNotice;
+    if (!biomeEnabled && previousState?.biome) clearBiomeNotice(player);
     if (!settings.main.enabled) {
         hideWaila(player, settings.main);
         if (settingsChanged) {
@@ -524,6 +563,9 @@ function startPlayerUpdates(player, settingsChanged = false) {
     const state = {
         nextWaila: system.currentTick + delay,
         nextDurability: system.currentTick + delay,
+        blockCaptureTick: previousState?.blockCaptureTick,
+        iconPhase: previousState?.iconPhase,
+        biome: biomeEnabled ? previousState?.biome ?? createBiomeNotice(system.currentTick + delay) : undefined,
         job: system.runTimeout(() => updatePlayer(player, state), delay)
     };
     playerUpdates.set(player.id, state);
@@ -543,7 +585,7 @@ function updatePlayer(player, state) {
         try {
             sendTargetMessage(player, settings, state);
         } catch {
-            hideWaila(player, settings.main);
+            hideWaila(player, settings.main, state);
         }
     }
 
@@ -556,7 +598,8 @@ function updatePlayer(player, state) {
         }
     }
 
-    const nextUpdate = Math.min(state.nextWaila, state.nextDurability);
+    const nextBiome = state.biome ? updateBiomeNotice(player, state.biome, now) : Infinity;
+    const nextUpdate = Math.min(state.nextWaila, state.nextDurability, nextBiome);
     state.job = system.runTimeout(() => updatePlayer(player, state), nextUpdate - now);
 }
 
@@ -575,8 +618,14 @@ export function initializeGlobalPlayerInterval() {
     world.afterEvents.playerSpawn.subscribe(({ player }) => {
         rememberTamedOwnerName(player);
         restoreBlockSlot(player);
+        const state = playerUpdates.get(player.id);
+        if (state) state.renderedBlockPick = undefined;
         configureSecondaryActionbar(player, getCoreSettings(player).main);
         startPlayerUpdates(player);
+    });
+    world.afterEvents.playerDimensionChange.subscribe(({ player }) => {
+        const state = playerUpdates.get(player.id);
+        if (state) state.renderedBlockPick = undefined;
     });
     world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
         if (deadEntity?.isValid && deadEntity.typeId === "minecraft:player") {
@@ -584,6 +633,7 @@ export function initializeGlobalPlayerInterval() {
         }
     });
     world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+        clearSoulHudAnnouncement(playerId);
         stopPlayerUpdates(playerId);
         playerSettingsCache.delete(playerId);
     });

@@ -1,6 +1,7 @@
 import { CHANNEL_HUD } from "../const.js";
 import { defineSchema, encodePayload } from "../uiDataEncoder.js";
 import { sendLatchedTitle } from "../titleBus.js";
+import { announceSoulHud, EMPTY_VITALS, encodeVitals, readHeartLayout, VITALS_CHANNEL } from "./playerVitals.js";
 
 const EMPTY_DURABILITY_DATA = {
     durPercent: 0,
@@ -63,10 +64,12 @@ const HUD_SCHEMAS = [
         { name: "saturation", digits: 2 }
     ]),
     defineSchema("c", [
-        { name: "armor", digits: 2 },
-        { name: "toughness", digits: 2 },
-        { name: "xpLevel", digits: 2 },
-        { name: "xpProgress", digits: 2 }
+        // Section c at index 20 carries three two-digit selectors.
+        // 00 hides each layer and 01–20 selects its fill. The style is carried separately.
+        { name: "armorOverflowFirst", digits: 2 },
+        { name: "armorOverflowSecond", digits: 2 },
+        { name: "armorOverflowThird", digits: 2 },
+        { name: "armorRowsStyle", digits: 2 }
     ]),
     defineSchema("d", [
         { name: "activeEffects", digits: 2 },
@@ -261,16 +264,24 @@ function shouldShowEquipmentSlot(config, settings = {}) {
     return settings.armorDurability !== false;
 }
 
-function encodeEquipmentData(player, settings = {}) {
-    let equippable;
-    if (settings.armorDurability !== false || settings.offhandDurability !== false) {
-        try {
-            equippable = player.getComponent?.("minecraft:equippable");
-        } catch {
-            equippable = undefined;
-        }
+function readEquippable(player) {
+    try {
+        return player.getComponent?.("minecraft:equippable");
+    } catch {
+        return undefined;
     }
+}
 
+function readArmorOverflow(equippable) {
+    try {
+        const armor = equippable?.totalArmor;
+        return Number.isFinite(armor) ? Math.min(9999, Math.max(0, Math.floor(armor) - 20)) : 0;
+    } catch {
+        return 0;
+    }
+}
+
+function encodeEquipmentData(equippable, settings) {
     return EQUIPMENT_SLOT_CONFIGS.map((config) => {
         const slot = shouldShowEquipmentSlot(config, settings)
             ? collectEquipmentSlotData(equippable, config)
@@ -289,13 +300,37 @@ function encodeDurabilityData(data) {
     return fullPayload.slice(0, -CHANNEL_HUD.length);
 }
 
+function encodeArmorRow(points) {
+    return Math.max(0, Math.min(20, points));
+}
+
 export function updateDurabilityIndicator(player, settings = {}) {
-    const mainhandData = {
+    const showArmorOverflow = settings.enabled !== false && settings.armorOverflow !== false;
+    const equippable = settings.enabled !== false || settings.armorDurability !== false || settings.offhandDurability !== false
+        ? readEquippable(player)
+        : undefined;
+    const overflow = showArmorOverflow ? readArmorOverflow(equippable) : 0;
+    const tierIcons = settings.armorOverflowStyle === "tiers";
+    const cardStack = settings.armorOverflowStyle === "cards";
+    const heartLayout = settings.enabled !== false && (settings.heartHudStyle === "cards" || overflow > 0)
+        ? readHeartLayout(player, settings.heartHudStyle)
+        : undefined;
+    const hudData = {
         ...(settings.mainhandDurability === false
             ? EMPTY_DURABILITY_DATA
             : collectDurabilityData(player)),
+        healthGap: overflow > 0 ? heartLayout?.armorGap ?? 0 : 0,
+        armorOverflowFirst: encodeArmorRow(overflow),
+        armorOverflowSecond: encodeArmorRow(overflow - 20),
+        armorOverflowThird: encodeArmorRow(overflow - 40),
+        armorRowsStyle: tierIcons ? 2 : cardStack ? 1 : 0,
         durReserved: settings.durabilityMobileLayout ? 1 : 0
     };
 
-    sendLatchedTitle(player, CHANNEL_HUD, `${encodeDurabilityData(mainhandData)}${encodeEquipmentData(player, settings)}`);
+    // An optional label follows the fixed 128-character payload when the three layers are full.
+    const armorCaption = !tierIcons && overflow > 60 ? `r+${overflow}` : "";
+    sendLatchedTitle(player, CHANNEL_HUD, `${encodeDurabilityData(hudData)}${encodeEquipmentData(equippable, settings)}${armorCaption}`);
+    const vitals = encodeVitals(player, equippable, settings, heartLayout);
+    sendLatchedTitle(player, VITALS_CHANNEL, vitals, { keepaliveTicks: vitals === EMPTY_VITALS ? Infinity : 40 });
+    announceSoulHud(player, vitals);
 }

@@ -1,0 +1,216 @@
+{
+    "namespace": "insight_biome",
+    "root": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "biome_data@insight_biome.data": {}
+            },
+            {
+                "biome_notice@insight_biome.notice": {}
+            }
+        ]
+    },
+    "data": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#biome_title": "",
+            "#biome_dimension": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#biome_title",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_name": "#hud_subtitle_text_string",
+                "binding_name_override": "#biome_dimension",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #biome_title) and (('%.14s' * #hud_title_text_string) = 'insight_biome:'))",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "notice": {
+        "type": "panel",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "offset": [
+            0,
+            "26%"
+        ],
+        "size": [
+            "95%",
+            32
+        ],
+        "layer": 27,
+        "bindings": [
+            {
+                "binding_name": "#hud_visible",
+                "binding_name_override": "#visible"
+            }
+        ],
+        "controls": [
+            {
+                "notice_title_gate@insight_biome.title_gate": {}
+            }
+        ]
+    },
+    "title_gate": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#hud_title_text_string = '') or (('%.8s' * #hud_title_text_string) = 'insight_') or (('%.11s' * #hud_title_text_string) = 'ds:insight:'))",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ],
+        "controls": [
+            {
+                "opacity_1@insight_biome.opacity_frame": {
+                    "$opacity": 0.167,
+                    "$frame_prefix": "insight_biome:1"
+                }
+            },
+            {
+                "opacity_2@insight_biome.opacity_frame": {
+                    "$opacity": 0.333,
+                    "$frame_prefix": "insight_biome:2"
+                }
+            },
+            {
+                "opacity_3@insight_biome.opacity_frame": {
+                    "$opacity": 0.5,
+                    "$frame_prefix": "insight_biome:3"
+                }
+            },
+            {
+                "opacity_4@insight_biome.opacity_frame": {
+                    "$opacity": 0.667,
+                    "$frame_prefix": "insight_biome:4"
+                }
+            },
+            {
+                "opacity_5@insight_biome.opacity_frame": {
+                    "$opacity": 0.833,
+                    "$frame_prefix": "insight_biome:5"
+                }
+            },
+            {
+                "opacity_6@insight_biome.opacity_frame": {
+                    "$opacity": 1.0,
+                    "$frame_prefix": "insight_biome:6"
+                }
+            }
+        ]
+    },
+    "opacity_frame": {
+        "type": "panel",
+        "$frame_prefix|default": "insight_biome:6",
+        "$opacity|default": 1.0,
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "alpha": "$opacity",
+        "propagate_alpha": true,
+        "visible": false,
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "biome_data",
+                "source_property_name": "(('%.15s' * #biome_title) = $frame_prefix)",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ],
+        "controls": [
+            {
+                "biome_name@insight_biome.biome_name": {}
+            },
+            {
+                "dimension_name@insight_biome.dimension_name": {}
+            }
+        ]
+    },
+    "notice_label": {
+        "type": "label",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "size": [
+            "100%",
+            "default"
+        ],
+        "text_alignment": "center",
+        "text": "#text",
+        "shadow": true,
+        "localize": false
+    },
+    "biome_name@insight_biome.notice_label": {
+        "font_type": "MinecraftTen",
+        "backup_font_type": "UIFont",
+        "font_scale_factor": 1.25,
+        "variables": [
+            {
+                "requires": "(not $is_low_memory_device)",
+                "offset": [0, -2]
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "biome_data",
+                "source_property_name": "(#biome_title - ('%.15s' * #biome_title))",
+                "target_property_name": "#text",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "dimension_name@insight_biome.notice_label": {
+        "offset": [
+            0,
+            14
+        ],
+        "font_scale_factor": 0.95,
+        "color": [
+            0.79,
+            0.83,
+            0.88
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "biome_data",
+                "source_property_name": "#biome_dimension",
+                "target_property_name": "#text",
+                "binding_condition": "always"
+            }
+        ]
+    }
+}

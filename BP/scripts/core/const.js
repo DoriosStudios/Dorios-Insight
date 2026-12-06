@@ -5,6 +5,7 @@ export const CHANNEL_DEFAULT_WAILA = CHANNEL_WAILA;
 export const CHANNEL_HUD = "insight_hud:";
 export const CHANNEL_STATSCORE_ACTIVITY = "ds:insight:statscore:";
 export const CHANNEL_EFFECTS = "ds:insight:effects:v1:";
+export const CHANNEL_DEPOSIT = "ds:insight:deposit:v1:";
 export const CHANNEL_ACTIONBAR_SECONDARY = "ds:insight:actionbar_secondary:";
 
 export const CORE_SETTINGS_DYNAMIC_PROPERTY = "insight:core_settings";
@@ -25,10 +26,37 @@ export function getWailaPositionIndex(id) {
   return Math.max(0, WAILA_POSITIONS.findIndex((position) => position.id === id));
 }
 
+export const ARMOR_OVERFLOW_STYLES = [
+  { id: "rows", label: "Extra Rows" },
+  { id: "cards", label: "Card Stack" },
+  { id: "tiers", label: "Tier Icons" },
+];
+
+export const PROGRESS_BARS = ["xp", "mana", "souls", "insanity"];
+export const MAX_PROGRESS_BARS = 3;
+
+// Canonical IDs keep existing settings, profiles and integration defaults readable.
+export function isProgressBarContent(value) {
+  if (value === "vanilla") return true;
+  if (typeof value !== "string") return false;
+  const bars = value.split("_");
+  return bars.length <= MAX_PROGRESS_BARS && PROGRESS_BARS.filter(bar => bars.includes(bar)).join("_") === value && value !== "";
+}
+
 export const STAT_DISPLAY_STYLES = [
   { id: "glyphs", label: "Only Icons" },
   { id: "text", label: "Only Text" },
   { id: "both", label: "Both" },
+];
+
+export const WAILA_HEALTH_BAR_STYLES = [
+  { id: "compact", label: "Compact" },
+  { id: "rows", label: "Extra Rows" },
+];
+
+export const WAILA_ARMOR_BAR_STYLES = [
+  { id: "compact", label: "Compact" },
+  ...ARMOR_OVERFLOW_STYLES.filter(({ id }) => id !== "cards"),
 ];
 
 /**
@@ -40,9 +68,19 @@ export const STAT_DISPLAY_STYLES = [
  * @property {number} fontScale
  * @property {boolean} mainhandDurability
  * @property {boolean} offhandDurability
+ * @property {"vanilla"|"cards"} heartHudStyle
+ * @property {boolean} armorOverflow
+ * @property {"rows"|"cards"|"tiers"} armorOverflowStyle
+ * @property {boolean} soulGauge
+ * @property {boolean} saturationHud
+ * @property {"overlay"|"value"} saturationDisplayStyle
+ * @property {"vanilla"|"left"|"right"|"stacked"} xpLocatorLayout
+ * @property {string} progressBarContent
+ * @property {"icons"|"plain"} progressBarStyle
  * @property {boolean} armorDurability
  * @property {boolean} wailaMobileLayout
  * @property {string} wailaPosition
+ * @property {boolean} biomeNotice
  * @property {boolean} secondaryActionbar
  * @property {"bottom"|"waila"} secondaryActionbarAnchor
  * @property {boolean} durabilityMobileLayout
@@ -57,6 +95,7 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} machineStatus
  * @property {boolean} containerPreview
  * @property {boolean} blockRender
+ * @property {boolean} lockBlockRenderSlot
  * @property {boolean} preferredTool
  * @property {"text"|"icon"} preferredToolDisplayStyle
  * @property {boolean} toolTier
@@ -80,6 +119,10 @@ export const STAT_DISPLAY_STYLES = [
  * @property {boolean} hunger
  * @property {boolean} saturation
  * @property {boolean} armor
+ * @property {boolean} soulGauge
+ * @property {string} healthBarStyle
+ * @property {string} armorBarStyle
+ * @property {"glyphs"|"text"|"both"} soulDisplayStyle
  * @property {boolean} air
  * @property {boolean} attackDamage
  * @property {boolean} movementSpeed
@@ -95,7 +138,7 @@ export const STAT_DISPLAY_STYLES = [
  * @property {"glyphs"|"text"|"both"} healthDisplayStyle
  * @property {"glyphs"|"text"|"both"} hungerDisplayStyle
  * @property {"glyphs"|"text"|"both"} armorAirDisplayStyle
- * @property {"glyphs"|"text"|"both"} effectsDisplayStyle
+ * @property {"glyphs"|"text"|"both"|"duration"} effectsDisplayStyle
  * @property {"glyphs"|"text"|"both"} attributesDisplayStyle
  */
 
@@ -117,28 +160,39 @@ export const DEFAULT_CORE_SETTINGS = {
     mainhandDurability: true,
     offhandDurability: true,
     armorDurability: true,
+    armorOverflow: false,
+    heartHudStyle: "vanilla",
+    armorOverflowStyle: "rows",
+    soulGauge: true,
+    saturationHud: true,
+    saturationDisplayStyle: "overlay",
+    xpLocatorLayout: "stacked",
+    progressBarContent: "vanilla",
+    progressBarStyle: "icons",
     wailaMobileLayout: false,
     wailaPosition: WAILA_POSITIONS[0].id,
     durabilityMobileLayout: false,
+    biomeNotice: false,
     secondaryActionbar: true,
-    secondaryActionbarAnchor: "bottom",
+    secondaryActionbarAnchor: "waila",
   },
   block: {
-    energyContainers: false,
+    energyContainers: true,
     fluidContainers: false,
     gasContainers: false,
     overclockLevel: false,
     machineStatus: true,
     containerPreview: false,
     blockRender: true,
-    preferredTool: false,
-    preferredToolDisplayStyle: "text",
+    lockBlockRenderSlot: false,
+    preferredTool: true,
+    preferredToolDisplayStyle: "icon",
     toolTier: false,
     location: false,
     identifier: false,
     blockTags: false,
     states: false,
-    separators: true,
+    separators: false,
   },
   entity: {
     entityRender: true,
@@ -152,23 +206,27 @@ export const DEFAULT_CORE_SETTINGS = {
     hunger: true,
     saturation: true,
     armor: true,
+    soulGauge: true,
+    healthBarStyle: "compact",
+    armorBarStyle: "compact",
+    soulDisplayStyle: "glyphs",
     air: true,
-    attackDamage: true,
+    attackDamage: false,
     movementSpeed: false,
     effects: true,
-    maxVisibleEffects: 4,
+    maxVisibleEffects: 8,
     hostile: false,
     specialInfo: false,
     identifier: false,
     typeFamilies: false,
     tags: false,
     properties: false,
-    separators: true,
+    separators: false,
     healthDisplayStyle: "glyphs",
     hungerDisplayStyle: "glyphs",
     armorAirDisplayStyle: "glyphs",
-    effectsDisplayStyle: "glyphs",
-    attributesDisplayStyle: "glyphs",
+    effectsDisplayStyle: "duration",
+    attributesDisplayStyle: "both",
   },
 };
 

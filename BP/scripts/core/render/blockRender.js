@@ -1,8 +1,13 @@
 import { ItemLockMode, ItemStack, system, world } from "@minecraft/server";
 
 const SLOT = 35;
+const FIRST_BACKPACK_SLOT = 9;
 const MARKER = "dorios_insight:slot_preview";
-const HOLD_TICKS = 2;
+export const SLOT_CAPTURE_HOLD_TICKS = 2;
+const MIN_BLOCK_CAPTURE_INTERVAL_TICKS = 8;
+const SAME_BLOCK_RECAPTURE_TICKS = 200;
+const IDLE_BLOCK_RECAPTURE_TICKS = 600;
+const VIEW_DIRECTION_CHANGE_SQUARED = 0.0003; // Approximately one degree.
 
 // A real stack stays in the inventory whenever there is space. In a full bag
 // only a plain, reproducible stack can be represented by its type and count.
@@ -11,11 +16,10 @@ function plainStack(item) {
     return item.isStackableWith(new ItemStack(item.typeId));
 }
 
-function findStorage(container, original, selected) {
+function findStorage(container, original) {
     if (!original) return { slot: SLOT };
     let plain = plainStack(original) ? SLOT : undefined;
-    for (let i = SLOT - 1; i >= 0; i--) {
-        if (i === selected) continue;
+    for (let i = FIRST_BACKPACK_SLOT; i < SLOT; i++) {
         const other = container.getItem(i);
         if (!other) return { slot: i };
         if (plain === undefined && plainStack(other)) plain = i;
@@ -87,7 +91,7 @@ export function captureBlockSlot(player, item) {
     if (!container || container.size <= SLOT) return false;
     const original = container.getItem(SLOT);
     if (original?.isStackableWith(item)) return true;
-    const record = findStorage(container, original, player.selectedSlotIndex);
+    const record = findStorage(container, original);
     if (!record) return false;
 
     const token = `${system.currentTick}/${++sequence}`;
@@ -111,7 +115,7 @@ export function captureBlockSlot(player, item) {
     }
     system.runTimeout(() => {
         if (player.isValid) restoreBlockSlot(player, saved);
-    }, HOLD_TICKS);
+    }, SLOT_CAPTURE_HOLD_TICKS);
     return true;
 }
 
@@ -119,10 +123,57 @@ export function pickBlockItem(block, state) {
     const previous = state.blockPick;
     const permutation = block.permutation;
     if (previous?.typeId === block.typeId && permutation.matches(previous.typeId, previous.states)) return previous;
+    const states = permutation.getAllStates();
+    const item = block.getItemStack(1, false);
+    if (item && previous?.item?.isStackableWith(item)) {
+        previous.typeId = block.typeId;
+        previous.states = states;
+        return previous;
+    }
+
     return state.blockPick = {
         typeId: block.typeId,
-        states: permutation.getAllStates(),
-        item: block.getItemStack(1, false),
-        revision: (previous?.revision ?? 0) + 1
+        states,
+        item
     };
+}
+
+export function isBlockCaptureDue(player, state, pick, lockSlot = false) {
+    const elapsed = system.currentTick - (state.blockCaptureTick ?? -Infinity);
+    if (elapsed < MIN_BLOCK_CAPTURE_INTERVAL_TICKS) return false;
+    if (state.renderedBlockPick !== pick) return true;
+    if (lockSlot && state.blockCaptureDirection) return false;
+    if (elapsed < SAME_BLOCK_RECAPTURE_TICKS) return false;
+
+    const lastDirection = state.blockCaptureDirection;
+    if (!lastDirection || elapsed >= IDLE_BLOCK_RECAPTURE_TICKS) return true;
+    const direction = player.getViewDirection();
+    const changeSquared = (direction.x - lastDirection.x) ** 2
+        + (direction.y - lastDirection.y) ** 2
+        + (direction.z - lastDirection.z) ** 2;
+    return changeSquared >= VIEW_DIRECTION_CHANGE_SQUARED;
+}
+
+export function getCachedBlockPreviewMeta(state, pick) {
+    return state.renderedBlockPick === pick ? state.blockPreviewMeta : "default:";
+}
+
+export function getBlockPreviewMeta(player, state, pick, lockSlot = false) {
+    if (!isBlockCaptureDue(player, state, pick, lockSlot)) return getCachedBlockPreviewMeta(state, pick);
+
+    state.renderedBlockPick = pick;
+    state.blockCaptureTick = system.currentTick;
+    state.blockCaptureDirection = undefined;
+    state.blockPreviewMeta = "default:";
+    try {
+        const direction = player.getViewDirection();
+        if (captureBlockSlot(player, pick.item)) {
+            state.blockCaptureDirection = direction;
+            state.iconPhase = state.iconPhase === "a" ? "b" : "a";
+            state.blockPreviewMeta = `slot:${state.iconPhase}`;
+        }
+    } catch {
+        // Keep the text visible if the inventory cannot provide a preview.
+    }
+    return state.blockPreviewMeta;
 }

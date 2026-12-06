@@ -1,0 +1,802 @@
+{
+    "namespace": "insight_armor_overflow",
+    "bar": {
+        "type": "panel",
+        "size": [120, 45],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "visible": false,
+        "$separate_row_1|default": [0, 20],
+        "$separate_row_2|default": [0, 10],
+        "$separate_row_3|default": [0, 0],
+        "$card_base_offset|default": [0, 32],
+        "$card_row_1|default": [0, 30],
+        "$card_row_2|default": [0, 28],
+        "$card_row_3|default": [0, 26],
+        "$armor_caption_offset|default": [84, 20],
+        "property_bag": {
+            "#show_armor_group": false
+        },
+        "controls": [
+            {
+                "base_armor@insight_armor_overflow.base_image": {
+                    "offset": "$armor_base_offset",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#armor_rows_style = 's01'))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_base_armor@insight_armor_overflow.base_image": {
+                    "offset": "$card_base_offset",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#armor_rows_style = 's01')",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "separate_1@insight_armor_overflow.row_image": {
+                    "layer": 2,
+                    "offset": "$separate_row_1",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's00') and (not (#armor_first_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_first_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_1@insight_armor_overflow.row_image": {
+                    "layer": 2,
+                    "offset": "$card_row_1",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's01') and (not (#armor_first_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_first_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "separate_2@insight_armor_overflow.row_image": {
+                    "layer": 3,
+                    "offset": "$separate_row_2",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's00') and (not (#armor_second_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_second_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_2@insight_armor_overflow.row_image": {
+                    "layer": 3,
+                    "offset": "$card_row_2",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's01') and (not (#armor_second_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_second_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "separate_3@insight_armor_overflow.row_image": {
+                    "layer": 4,
+                    "offset": "$separate_row_3",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's00') and (not (#armor_third_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_third_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_3@insight_armor_overflow.row_image": {
+                    "layer": 4,
+                    "offset": "$card_row_3",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's01') and (not (#armor_third_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/row_' + #armor_third_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "diamond@insight_armor_overflow.row_image": {
+                    "layer": 2,
+                    "offset": "$armor_base_offset",
+                    "texture": "textures/insight/armor/diamond_c20",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's02') and (not (#armor_first_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/diamond_' + #armor_first_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "netherite@insight_armor_overflow.row_image": {
+                    "layer": 3,
+                    "offset": "$armor_base_offset",
+                    "texture": "textures/insight/armor/netherite_c20",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's02') and (not (#armor_second_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/netherite_' + #armor_second_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "aetherium@insight_armor_overflow.row_image": {
+                    "layer": 4,
+                    "offset": "$armor_base_offset",
+                    "texture": "textures/insight/armor/aetherium_c20",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#armor_rows_style = 's02') and (not (#armor_third_route = 'c00')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/armor/aetherium_' + #armor_third_route)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_caption": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": "$armor_caption_offset",
+                    "size": [36, 10],
+                    "text": "#text",
+                    "shadow": true,
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_armor_data",
+                            "source_property_name": "(#armor_caption - 'r')",
+                            "target_property_name": "#text",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_armor_data",
+                            "source_property_name": "(('%.2s' * #armor_caption) = 'r+')",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ],
+        "$armor_base_offset|default": [0, 30]
+    },
+    "data": {
+        "type": "panel",
+        "size": [0, 0],
+        "property_bag": {
+            "#stored_text": "insight_hud:a0000000000b00000000c00000000",
+            "#armor_payload": "a0000000000b00000000c00000000",
+            "#armor_caption": "",
+            "#armor_first_route": "c00",
+            "#armor_second_route": "c00",
+            "#armor_third_route": "c00",
+            "#armor_gap": "g00",
+            "#uses_armor_rows": false,
+            "#armor_rows_style": "s00"
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#stored_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#stored_text - 'insight_hud:')",
+                "target_property_name": "#armor_payload"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.23s' * #armor_payload) - ('%.20s' * #armor_payload))",
+                "target_property_name": "#armor_first_route"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('c' + ('%.25s' * #armor_payload)) - ('%.23s' * #armor_payload))",
+                "target_property_name": "#armor_second_route"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('c' + ('%.27s' * #armor_payload)) - ('%.25s' * #armor_payload))",
+                "target_property_name": "#armor_third_route"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#armor_payload - ('%.128s' * #armor_payload))",
+                "target_property_name": "#armor_caption"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('g' + ('%.11s' * #armor_payload)) - ('%.9s' * #armor_payload))",
+                "target_property_name": "#armor_gap"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#armor_first_route = 'c00') and (('%.3s' * #armor_first_route) = #armor_first_route) and (('%.12s' * #stored_text) = 'insight_hud:'))",
+                "target_property_name": "#uses_armor_rows"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('s' + ('%.29s' * #armor_payload)) - ('%.27s' * #armor_payload))",
+                "target_property_name": "#armor_rows_style"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #stored_text) and not ((#hud_title_text_string - 'insight_hud:a') = #hud_title_text_string))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "layout": {
+        "type": "panel",
+        "size": [0, 0],
+        "$layout_anchor|default": "bottom_left",
+        "$native_armor_offset|default": [-1, -40],
+        "anchor_from": "$layout_anchor",
+        "anchor_to": "$layout_anchor",
+        "controls": [
+            {
+                "native_armor@hud.armor_renderer": {
+                    "anchor_from": "$layout_anchor",
+                    "anchor_to": "$layout_anchor",
+                    "offset": "$native_armor_offset",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_00",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_00_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_03",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_03_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_06",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_06_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_09",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_09_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_10",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_10_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_20",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_20_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_30",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_30_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_40",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_40_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_50",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_50_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_60",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_60_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_70",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_70_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "armor_rows_80",
+                            "source_property_name": "#visible",
+                            "target_property_name": "#armor_layout_80_visible",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#is_armor_visible and (not (#armor_layout_00_visible or #armor_layout_03_visible or #armor_layout_06_visible or #armor_layout_09_visible or #armor_layout_10_visible or #armor_layout_20_visible or #armor_layout_30_visible or #armor_layout_40_visible or #armor_layout_50_visible or #armor_layout_60_visible or #armor_layout_70_visible or #armor_layout_80_visible)))",
+                            "target_property_name": "#visible"
+                        }
+                    ],
+                    "property_bag": {
+                        "#armor_layout_00_visible": false,
+                        "#armor_layout_03_visible": false,
+                        "#armor_layout_06_visible": false,
+                        "#armor_layout_09_visible": false,
+                        "#armor_layout_10_visible": false,
+                        "#armor_layout_20_visible": false,
+                        "#armor_layout_30_visible": false,
+                        "#armor_layout_40_visible": false,
+                        "#armor_layout_50_visible": false,
+                        "#armor_layout_60_visible": false,
+                        "#armor_layout_70_visible": false,
+                        "#armor_layout_80_visible": false
+                    }
+                }
+            },
+            {
+                "armor_rows_00@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_00",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g00'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_03@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_03",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g03'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_06@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_06",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g06'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_09@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_09",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g09'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_10@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_10",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g10'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_20@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_20",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g20'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_30@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_30",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g30'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_40@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_40",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g40'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_50@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_50",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g50'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_60@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_60",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g60'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_70@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_70",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g70'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "armor_rows_80@insight_armor_overflow.bar": {
+                    "offset": "$armor_position_80",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_armor_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#uses_armor_rows and (#armor_gap = 'g80'))",
+                            "target_property_name": "#show_armor_group",
+                            "source_control_name": "insight_armor_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_armor_group and #is_armor_visible and #show_survival_ui)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            }
+        ],
+        "$armor_position_00|default": [-1, -81],
+        "$armor_position_03|default": [-1, -86],
+        "$armor_position_06|default": [-1, -89],
+        "$armor_position_09|default": [-1, -92],
+        "$armor_position_10|default": [-1, -93],
+        "$armor_position_20|default": [-1, -103],
+        "$armor_position_30|default": [-1, -113],
+        "$armor_position_40|default": [-1, -123],
+        "$armor_position_50|default": [-1, -133],
+        "$armor_position_60|default": [-1, -143],
+        "$armor_position_70|default": [-1, -153],
+        "$armor_position_80|default": [-1, -163]
+    },
+    "base_image@insight_armor_overflow.row_image": {
+        "layer": 1,
+        "texture": "textures/insight/armor_overflow_rows",
+        "uv": [0, 171],
+        "uv_size": [81, 9]
+    },
+    "row_image": {
+        "type": "image",
+        "texture": "textures/insight/armor/row_c20",
+        "visible": false,
+        "size": [81, 9],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left"
+    }
+}

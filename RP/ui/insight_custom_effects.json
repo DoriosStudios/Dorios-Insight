@@ -5,6 +5,7 @@
     "size": ["100%", "100%"],
     "layer": 19,
     "controls": [
+      { "deposit_data@insight_deposit.data": {} },
       { "effect_0_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:duration:" } },
       { "effect_0_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:name:" } },
       { "effect_0_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:glyph:" } },
@@ -43,7 +44,8 @@
             { "effect_3@insight_custom_effects.effect_row": { "$duration_control": "effect_3_duration_data", "$duration_update": "ds:insight:effects:v1:3:duration:", "$name_control": "effect_3_name_data", "$name_update": "ds:insight:effects:v1:3:name:", "$glyph_control": "effect_3_glyph_data", "$glyph_update": "ds:insight:effects:v1:3:glyph:" } },
             { "effect_4@insight_custom_effects.effect_row": { "$duration_control": "effect_4_duration_data", "$duration_update": "ds:insight:effects:v1:4:duration:", "$name_control": "effect_4_name_data", "$name_update": "ds:insight:effects:v1:4:name:", "$glyph_control": "effect_4_glyph_data", "$glyph_update": "ds:insight:effects:v1:4:glyph:" } },
             { "effect_5@insight_custom_effects.effect_row": { "$duration_control": "effect_5_duration_data", "$duration_update": "ds:insight:effects:v1:5:duration:", "$name_control": "effect_5_name_data", "$name_update": "ds:insight:effects:v1:5:name:", "$glyph_control": "effect_5_glyph_data", "$glyph_update": "ds:insight:effects:v1:5:glyph:" } },
-            { "effect_6@insight_custom_effects.effect_row": { "$duration_control": "effect_6_duration_data", "$duration_update": "ds:insight:effects:v1:6:duration:", "$name_control": "effect_6_name_data", "$name_update": "ds:insight:effects:v1:6:name:", "$glyph_control": "effect_6_glyph_data", "$glyph_update": "ds:insight:effects:v1:6:glyph:" } }
+            { "effect_6@insight_custom_effects.effect_row": { "$duration_control": "effect_6_duration_data", "$duration_update": "ds:insight:effects:v1:6:duration:", "$name_control": "effect_6_name_data", "$name_update": "ds:insight:effects:v1:6:name:", "$glyph_control": "effect_6_glyph_data", "$glyph_update": "ds:insight:effects:v1:6:glyph:" } },
+            { "deposit_notices@insight_deposit.root": {} }
           ]
         }
       }

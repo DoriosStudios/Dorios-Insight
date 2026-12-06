@@ -318,3 +318,17 @@ ui.dorios.insight.container.more=（另有 %1 组）
 ui.dorios.insight.container.empty=空
 item.dorios:insight_settings=§eDorios' Insight 设置
 tile.dorios:insight_settings.tooltip=§r§7使用以打开设置菜单。\n§r§o§9@Dorios' Insight
+
+ui.dorios.insight.core.bars.title=状态条
+ui.dorios.insight.core.bars.detail=经验条、定位栏与附加包
+ui.dorios.insight.core.bars.xp=经验
+ui.dorios.insight.core.bars.mana=法力
+ui.dorios.insight.core.bars.souls=灵魂
+ui.dorios.insight.core.bars.insanity=疯狂值
+ui.dorios.insight.core.bars.style=状态条样式
+ui.dorios.insight.core.bars.icons=显示图标
+ui.dorios.insight.core.bars.plain=隐藏图标
+ui.dorios.insight.core.bars.standalone=未选择灵魂条时在饥饿值上方显示灵魂
+ui.dorios.insight.core.bars.limit=最多选择三条。全部取消时使用原版界面。
+ui.dorios.insight.core.bars.limit_error=已选择四条。请取消一条后保存。
+ui.dorios.insight.core.bars.saved=已保存状态条设置。

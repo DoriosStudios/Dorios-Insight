@@ -188,7 +188,7 @@ export function collectEntityGeneral(entity, settings = {}, viewer) {
     : undefined;
   const glyphStats = isDroppedItem
     ? undefined
-    : collectEntityGlyphStats(entity, taming?.tamed === true);
+    : collectEntityGlyphStats(entity, taming?.tamed === true, settings);
 
   return {
     typeId,

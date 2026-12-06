@@ -1,0 +1,490 @@
+{
+  "namespace": "insight_deposit",
+  "root": {
+    "type": "panel",
+    "size": [178, "100%c"],
+    "controls": [
+      {
+        "rotation_0@insight_deposit.rotation": {
+          "$layout_head": "0",
+          "controls": [
+            {
+              "row_0@insight_deposit.slot_0": {
+                "$rank": "A"
+              }
+            },
+            {
+              "row_1@insight_deposit.slot_1": {
+                "$rank": "B"
+              }
+            },
+            {
+              "row_2@insight_deposit.slot_2": {
+                "$rank": "C"
+              }
+            },
+            {
+              "row_3@insight_deposit.slot_3": {
+                "$rank": "D"
+              }
+            },
+            {
+              "row_4@insight_deposit.slot_4": {
+                "$rank": "E"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rotation_1@insight_deposit.rotation": {
+          "$layout_head": "1",
+          "controls": [
+            {
+              "row_0@insight_deposit.slot_1": {
+                "$rank": "A"
+              }
+            },
+            {
+              "row_1@insight_deposit.slot_2": {
+                "$rank": "B"
+              }
+            },
+            {
+              "row_2@insight_deposit.slot_3": {
+                "$rank": "C"
+              }
+            },
+            {
+              "row_3@insight_deposit.slot_4": {
+                "$rank": "D"
+              }
+            },
+            {
+              "row_4@insight_deposit.slot_0": {
+                "$rank": "E"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rotation_2@insight_deposit.rotation": {
+          "$layout_head": "2",
+          "controls": [
+            {
+              "row_0@insight_deposit.slot_2": {
+                "$rank": "A"
+              }
+            },
+            {
+              "row_1@insight_deposit.slot_3": {
+                "$rank": "B"
+              }
+            },
+            {
+              "row_2@insight_deposit.slot_4": {
+                "$rank": "C"
+              }
+            },
+            {
+              "row_3@insight_deposit.slot_0": {
+                "$rank": "D"
+              }
+            },
+            {
+              "row_4@insight_deposit.slot_1": {
+                "$rank": "E"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rotation_3@insight_deposit.rotation": {
+          "$layout_head": "3",
+          "controls": [
+            {
+              "row_0@insight_deposit.slot_3": {
+                "$rank": "A"
+              }
+            },
+            {
+              "row_1@insight_deposit.slot_4": {
+                "$rank": "B"
+              }
+            },
+            {
+              "row_2@insight_deposit.slot_0": {
+                "$rank": "C"
+              }
+            },
+            {
+              "row_3@insight_deposit.slot_1": {
+                "$rank": "D"
+              }
+            },
+            {
+              "row_4@insight_deposit.slot_2": {
+                "$rank": "E"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rotation_4@insight_deposit.rotation": {
+          "$layout_head": "4",
+          "controls": [
+            {
+              "row_0@insight_deposit.slot_4": {
+                "$rank": "A"
+              }
+            },
+            {
+              "row_1@insight_deposit.slot_0": {
+                "$rank": "B"
+              }
+            },
+            {
+              "row_2@insight_deposit.slot_1": {
+                "$rank": "C"
+              }
+            },
+            {
+              "row_3@insight_deposit.slot_2": {
+                "$rank": "D"
+              }
+            },
+            {
+              "row_4@insight_deposit.slot_3": {
+                "$rank": "E"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rotation": {
+    "$layout_head|default": "0",
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [178, "100%c"],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "deposit_layout_data",
+        "source_property_name": "((('%.3s' * (#stored_field_text - 'ds:insight:deposit:v1:')) - ('%.2s' * (#stored_field_text - 'ds:insight:deposit:v1:'))) = $layout_head)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "slide_in": {
+    "anim_type": "offset",
+    "duration": 0.14,
+    "easing": "out_cubic",
+    "from": [28, 0],
+    "to": [0, 0],
+    "resettable": true
+  },
+  "slot_0@insight_deposit.row": {
+    "$slot_code": "0",
+    "$notice_data": "deposit_0_data",
+    "$notice_prefix": "ds:insight:deposit:v1:0:",
+    "$aux_a": "deposit_0_aux_a",
+    "$aux_b": "deposit_0_aux_b"
+  },
+  "slot_1@insight_deposit.row": {
+    "$slot_code": "1",
+    "$notice_data": "deposit_1_data",
+    "$notice_prefix": "ds:insight:deposit:v1:1:",
+    "$aux_a": "deposit_1_aux_a",
+    "$aux_b": "deposit_1_aux_b"
+  },
+  "slot_2@insight_deposit.row": {
+    "$slot_code": "2",
+    "$notice_data": "deposit_2_data",
+    "$notice_prefix": "ds:insight:deposit:v1:2:",
+    "$aux_a": "deposit_2_aux_a",
+    "$aux_b": "deposit_2_aux_b"
+  },
+  "slot_3@insight_deposit.row": {
+    "$slot_code": "3",
+    "$notice_data": "deposit_3_data",
+    "$notice_prefix": "ds:insight:deposit:v1:3:",
+    "$aux_a": "deposit_3_aux_a",
+    "$aux_b": "deposit_3_aux_b"
+  },
+  "slot_4@insight_deposit.row": {
+    "$slot_code": "4",
+    "$notice_data": "deposit_4_data",
+    "$notice_prefix": "ds:insight:deposit:v1:4:",
+    "$aux_a": "deposit_4_aux_a",
+    "$aux_b": "deposit_4_aux_b"
+  },
+  "row": {
+    "$rank|default": "A",
+    "type": "panel",
+    "size": [178, 19],
+    "controls": [
+      {
+        "resting@insight_deposit.row_content": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "deposit_layout_data",
+              "source_property_name": "(not (('%.1s' * (#stored_field_text - 'ds:insight:deposit:v1:')) = $slot_code))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "arriving@insight_deposit.row_content": {
+          "offset": "@insight_deposit.slide_in",
+          "visible": false,
+          "disable_anim_fast_forward": true,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "deposit_layout_data",
+              "source_property_name": "(('%.1s' * (#stored_field_text - 'ds:insight:deposit:v1:')) = $slot_code)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "deposit_layout_data",
+        "source_property_name": "(not ((('%.8s' * (#stored_field_text - 'ds:insight:deposit:v1:')) - $rank) = ('%.8s' * (#stored_field_text - 'ds:insight:deposit:v1:'))))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "row_content": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [178, 19],
+    "controls": [
+      {
+        "deposit_label": {
+          "type": "label",
+          "size": [154, 19],
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "font_scale_factor": 0.85,
+          "text_alignment": "right",
+          "color": "$tool_tip_text",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "$notice_data",
+              "source_property_name": "((#stored_field_text - $notice_prefix) - ('%.8s' * (#stored_field_text - $notice_prefix)))",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      },
+      {
+        "deposit_icon": {
+          "type": "panel",
+          "size": [24, 19],
+          "controls": [
+            {
+              "icon_a@insight_deposit.captured_icon": {
+                "$capture_phase": "a",
+                "$aux_source": "$aux_a"
+              }
+            },
+            {
+              "icon_b@insight_deposit.captured_icon": {
+                "$capture_phase": "b",
+                "$aux_source": "$aux_b"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "capture": {
+    "type": "collection_panel",
+    "size": [0, 0],
+    "visible": false,
+    "$hotbar_collection_name": "hotbar_items",
+    "collection_name": "$hotbar_collection_name",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$notice_data",
+        "source_property_name": "((('%.7s' * (#stored_field_text - $notice_prefix)) - ('%.6s' * (#stored_field_text - $notice_prefix))) = $capture_phase)",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "$aux_control@hud.hotbar_hud_item_icon": {
+          "size": [16, 16],
+          "alpha": 0,
+          "collection_index": 35,
+          "bindings": [
+            {
+              "binding_name": "#item_id_aux"
+            },
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "$hotbar_collection_name",
+              "binding_name": "#item_id_aux",
+              "binding_condition": "visibility_changed"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "captured_icon": {
+    "type": "custom",
+    "renderer": "inventory_item_renderer",
+    "size": [16, 16],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "property_bag": {
+      "#item_id_aux": 0
+    },
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$notice_data",
+        "source_property_name": "((('%.7s' * (#stored_field_text - $notice_prefix)) - ('%.6s' * (#stored_field_text - $notice_prefix))) = $capture_phase)",
+        "target_property_name": "#visible"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "$aux_source",
+        "source_property_name": "#item_id_aux",
+        "target_property_name": "#item_id_aux"
+      }
+    ]
+  },
+  "data": {
+    "type": "panel",
+    "size": [0, 0],
+    "controls": [
+      {
+        "deposit_layout_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:"
+        }
+      },
+      {
+        "deposit_0_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:0:"
+        }
+      },
+      {
+        "deposit_0_capture_a@insight_deposit.capture": {
+          "$notice_data": "deposit_0_data",
+          "$notice_prefix": "ds:insight:deposit:v1:0:",
+          "$capture_phase": "a",
+          "$aux_control": "deposit_0_aux_a"
+        }
+      },
+      {
+        "deposit_0_capture_b@insight_deposit.capture": {
+          "$notice_data": "deposit_0_data",
+          "$notice_prefix": "ds:insight:deposit:v1:0:",
+          "$capture_phase": "b",
+          "$aux_control": "deposit_0_aux_b"
+        }
+      },
+      {
+        "deposit_1_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:1:"
+        }
+      },
+      {
+        "deposit_1_capture_a@insight_deposit.capture": {
+          "$notice_data": "deposit_1_data",
+          "$notice_prefix": "ds:insight:deposit:v1:1:",
+          "$capture_phase": "a",
+          "$aux_control": "deposit_1_aux_a"
+        }
+      },
+      {
+        "deposit_1_capture_b@insight_deposit.capture": {
+          "$notice_data": "deposit_1_data",
+          "$notice_prefix": "ds:insight:deposit:v1:1:",
+          "$capture_phase": "b",
+          "$aux_control": "deposit_1_aux_b"
+        }
+      },
+      {
+        "deposit_2_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:2:"
+        }
+      },
+      {
+        "deposit_2_capture_a@insight_deposit.capture": {
+          "$notice_data": "deposit_2_data",
+          "$notice_prefix": "ds:insight:deposit:v1:2:",
+          "$capture_phase": "a",
+          "$aux_control": "deposit_2_aux_a"
+        }
+      },
+      {
+        "deposit_2_capture_b@insight_deposit.capture": {
+          "$notice_data": "deposit_2_data",
+          "$notice_prefix": "ds:insight:deposit:v1:2:",
+          "$capture_phase": "b",
+          "$aux_control": "deposit_2_aux_b"
+        }
+      },
+      {
+        "deposit_3_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:3:"
+        }
+      },
+      {
+        "deposit_3_capture_a@insight_deposit.capture": {
+          "$notice_data": "deposit_3_data",
+          "$notice_prefix": "ds:insight:deposit:v1:3:",
+          "$capture_phase": "a",
+          "$aux_control": "deposit_3_aux_a"
+        }
+      },
+      {
+        "deposit_3_capture_b@insight_deposit.capture": {
+          "$notice_data": "deposit_3_data",
+          "$notice_prefix": "ds:insight:deposit:v1:3:",
+          "$capture_phase": "b",
+          "$aux_control": "deposit_3_aux_b"
+        }
+      },
+      {
+        "deposit_4_data@insight_custom_effects.effect_field_data": {
+          "$update_string": "ds:insight:deposit:v1:4:"
+        }
+      },
+      {
+        "deposit_4_capture_a@insight_deposit.capture": {
+          "$notice_data": "deposit_4_data",
+          "$notice_prefix": "ds:insight:deposit:v1:4:",
+          "$capture_phase": "a",
+          "$aux_control": "deposit_4_aux_a"
+        }
+      },
+      {
+        "deposit_4_capture_b@insight_deposit.capture": {
+          "$notice_data": "deposit_4_data",
+          "$notice_prefix": "ds:insight:deposit:v1:4:",
+          "$capture_phase": "b",
+          "$aux_control": "deposit_4_aux_b"
+        }
+      }
+    ]
+  }
+}

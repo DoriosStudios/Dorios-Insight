@@ -1,13 +1,47 @@
 {
     "namespace": "hud",
-
     "root_panel": {
         "modifications": [
             {
                 "array_name": "controls",
                 "operation": "insert_back",
                 "value": {
+                    "insight_armor_data@insight_armor_overflow.data": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_vitals_data@insight_player_vitals.data": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_xp_locator_data@insight_progress_bars.data": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_split_xp_bar@insight_progress_bars.root": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
                     "insight_waila_panel@insight_waila.root_panel": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_biome_notice@insight_biome.root": {}
                 }
             },
             {
@@ -40,28 +74,149 @@
             }
         ]
     },
-
+    "centered_gui_elements_at_bottom_middle": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_centered_stats@insight_progress_bars.centered_stats": {}
+                }
+            }
+        ]
+    },
+    "centered_gui_elements_at_bottom_middle_touch": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_centered_stats@insight_progress_bars.centered_stats": {
+                        "$horse_creative_origin": [200, -56],
+                        "$horse_survival_origin": [200, -50],
+                        "$hunger_origin": [200, -40]
+                    }
+                }
+            }
+        ]
+    },
+    "not_centered_gui_elements": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_extra_armor@insight_armor_overflow.layout": {
+                        "$layout_anchor": "top_left",
+                        "$native_armor_offset": [2, 2],
+                        "$armor_position_00": [2, 8],
+                        "$armor_position_03": [2, 13],
+                        "$armor_position_06": [2, 16],
+                        "$armor_position_09": [2, 19],
+                        "$armor_position_10": [2, 20],
+                        "$armor_position_20": [2, 30],
+                        "$armor_position_30": [2, 40],
+                        "$armor_position_40": [2, 50],
+                        "$armor_position_50": [2, 60],
+                        "$armor_position_60": [2, 70],
+                        "$armor_position_70": [2, 80],
+                        "$armor_position_80": [2, 90],
+                        "$card_base_offset": [0, 3],
+                        "$separate_row_1": [0, 15],
+                        "$card_row_1": [0, 5],
+                        "$separate_row_2": [0, 25],
+                        "$card_row_2": [0, 7],
+                        "$separate_row_3": [0, 35],
+                        "$card_row_3": [0, 9],
+                        "$armor_caption_offset": [84, 15],
+                        "$armor_base_offset": [0, 5]
+                    }
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_player_hearts@insight_player_vitals.hearts": {
+                        "$native_heart_anchor": "top_left",
+                        "$heart_origin": [2, 2],
+                        "$heart_card_1_offset": [0, 0],
+                        "$heart_card_2_offset": [0, 3],
+                        "$heart_card_3_offset": [0, 6],
+                        "$heart_card_4_offset": [0, 9]
+                    }
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_player_souls@insight_player_vitals.souls_and_air": {
+                        "$soul_anchor": "top_right",
+                        "$native_air_anchor": "top_right",
+                        "$soul_origin": [-2, 2],
+                        "$soul_strip_offset": [0, 9],
+                        "$normal_air_offset": [0, 10],
+                        "$raised_air_offset": [0, 20]
+                    }
+                }
+            }
+        ]
+    },
+    "centered_gui_elements_at_bottom_middle/heart_rend": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle/bubbles_rend_0": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle/bubbles_rend_1": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/heart_rend": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/bubbles_rend_0": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/bubbles_rend_1": {
+        "ignored": true
+    },
+    "not_centered_gui_elements/heart_rend": {
+        "ignored": true
+    },
+    "not_centered_gui_elements/bubbles_rend_0": {
+        "ignored": true
+    },
+    "not_centered_gui_elements/bubbles_rend_1": {
+        "ignored": true
+    },
     "hud_title_text": {
-        "$update_string": "insight_waila:",
-        "$hud_update_string": "insight_hud:",
-        "$activity_update_string": "ds:insight:statscore:",
-        "$effects_update_string": "ds:insight:effects:v1:",
-        "$secondary_update_string": "ds:insight:actionbar_secondary:",
-        "$title_txt": "$title_text",
-        "visible": "((($title_txt - $update_string) = $title_txt) and (($title_txt - $hud_update_string) = $title_txt) and (($title_txt - $activity_update_string) = $title_txt) and (($title_txt - $secondary_update_string) = $title_txt) and (($title_txt - $effects_update_string) = $title_txt))",
         "type": "stack_panel",
         "orientation": "vertical",
         "offset": [0, -19],
         "layer": 1,
-        "alpha": 0.0,
+        "alpha": "@hud.anim_title_text_alpha_in",
         "propagate_alpha": true,
         "controls": [
             {
                 "title_frame": {
                     "type": "panel",
-                    "visible": "(1=2)",
-                    "size": ["100%", "100%cm"],
+                    "size": [
+                        "100%",
+                        "100%cm"
+                    ],
                     "controls": [
+                        {
+                            "title_background": {
+                                "type": "image",
+                                "size": [
+                                    "100%sm + 30px",
+                                    "100%sm + 6px"
+                                ],
+                                "texture": "textures/ui/hud_tip_text_background",
+                                "alpha": "@hud.anim_title_background_alpha_in"
+                            }
+                        },
                         {
                             "title": {
                                 "type": "label",
@@ -73,8 +228,17 @@
                                 "layer": 31,
                                 "localize": false,
                                 "font_size": "extra_large",
-                                "visible": "(1=2)",
-                                "shadow": true,
+                                "variables": [
+                                    {
+                                        "requires": "(not $title_shadow)",
+                                        "$show_shadow": false
+                                    },
+                                    {
+                                        "requires": "$title_shadow",
+                                        "$show_shadow": true
+                                    }
+                                ],
+                                "shadow": "$show_shadow",
                                 "text_alignment": "center",
                                 "offset": [0, 6],
                                 "bindings": [
@@ -82,14 +246,22 @@
                                         "binding_name": "#hud_title_text_string",
                                         "binding_name_override": "#text",
                                         "binding_type": "global"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((#text - $update_string) = #text) and ((#text - $hud_update_string) = #text) and ((#text - $activity_update_string) = #text) and ((#text - $secondary_update_string) = #text) and ((#text - $effects_update_string) = #text))",
-                                        "target_property_name": "#visible"
                                     }
                                 ]
                             }
+                        }
+                    ],
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_title_text_string",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and (not (('%.14s' * #hud_title_text_string) = 'insight_biome:')))",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
                         }
                     ]
                 }
@@ -97,9 +269,33 @@
             {
                 "subtitle_frame": {
                     "type": "panel",
-                    "visible": "(1=2)",
-                    "size": ["100%", "100%cm"],
+                    "size": [
+                        "100%",
+                        "100%cm"
+                    ],
                     "controls": [
+                        {
+                            "subtitle_background": {
+                                "type": "image",
+                                "size": [
+                                    "100%sm + 20px",
+                                    "100%sm + 5px"
+                                ],
+                                "offset": [0, 16],
+                                "texture": "textures/ui/hud_tip_text_background",
+                                "variables": [
+                                    {
+                                        "requires": "$subtitle_initially_visible",
+                                        "$subtitle_bg": "@hud.anim_title_background_alpha_in"
+                                    },
+                                    {
+                                        "requires": "(not $subtitle_initially_visible)",
+                                        "$subtitle_bg": "@hud.anim_subtitle_background_alpha_in"
+                                    }
+                                ],
+                                "alpha": "$subtitle_bg"
+                            }
+                        },
                         {
                             "subtitle": {
                                 "type": "label",
@@ -111,28 +307,526 @@
                                 "layer": 31,
                                 "localize": false,
                                 "font_size": "large",
-                                "visible": "(1=2)",
-                                "shadow": true,
+                                "variables": [
+                                    {
+                                        "requires": "$subtitle_initially_visible",
+                                        "$anim_type": 1.0
+                                    },
+                                    {
+                                        "requires": "(not $subtitle_initially_visible)",
+                                        "$anim_type": "@hud.anim_subtitle_text_alpha_in"
+                                    },
+                                    {
+                                        "requires": "(not $title_shadow)",
+                                        "$show_shadow": false
+                                    },
+                                    {
+                                        "requires": "$title_shadow",
+                                        "$show_shadow": true
+                                    }
+                                ],
+                                "shadow": "$show_shadow",
+                                "alpha": "$anim_type",
                                 "text_alignment": "center",
-                                "offset": [0, 6],
+                                "offset": [1, 19],
                                 "bindings": [
                                     {
                                         "binding_name": "#hud_subtitle_text_string",
                                         "binding_name_override": "#text",
                                         "binding_type": "global"
-                                    },
-                                    {
-                                        "binding_name": "#hud_title_text_string"
-                                    },
-                                    {
-                                        "binding_type": "view",
-                                        "source_property_name": "(((#hud_title_text_string - $update_string) = #hud_title_text_string) and ((#hud_title_text_string - $hud_update_string) = #hud_title_text_string) and ((#hud_title_text_string - $activity_update_string) = #hud_title_text_string) and ((#hud_title_text_string - $secondary_update_string) = #hud_title_text_string) and ((#hud_title_text_string - $effects_update_string) = #hud_title_text_string))",
-                                        "target_property_name": "#visible"
                                     }
                                 ]
                             }
                         }
+                    ],
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_title_text_string",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and (not (('%.14s' * #hud_title_text_string) = 'insight_biome:')))",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
                     ]
+                }
+            }
+        ],
+        "$insight_title_input": "$title_text",
+        "visible": "((not ($insight_title_input = '')) and (($insight_title_input - 'insight_waila:') = $insight_title_input) and (($insight_title_input - 'insight_hud:') = $insight_title_input) and (($insight_title_input - 'ds:insight:statscore:') = $insight_title_input) and (($insight_title_input - 'ds:insight:effects:v1:') = $insight_title_input) and (($insight_title_input - 'ds:insight:deposit:v1:') = $insight_title_input) and (($insight_title_input - 'ds:insight:actionbar_secondary:') = $insight_title_input) and (($insight_title_input - 'insight_vitals:') = $insight_title_input) and (not (('%.14s' * $insight_title_input) = 'insight_biome:')))"
+    },
+    "centered_gui_elements_at_bottom_middle/armor_rend": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/armor_rend": {
+        "ignored": true
+    },
+    "not_centered_gui_elements/armor_rend": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle/horse_heart_rend_0": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle/horse_heart_rend_1": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle/hunger_rend": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/horse_heart_rend_0": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/horse_heart_rend_1": {
+        "ignored": true
+    },
+    "centered_gui_elements_at_bottom_middle_touch/hunger_rend": {
+        "ignored": true
+    },
+    "exp_progress_bar_and_hotbar/resizing_hotbar_locator_bar": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_xp_above_locator@insight_progress_bars.stacked_xp": {
+                        "size": [
+                            "100%sm",
+                            5
+                        ]
+                    }
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_locator_level@insight_progress_bars.locator_level": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_progress@insight_progress_bars.progress_group": {
+                        "size": [
+                            "100%sm",
+                            6
+                        ],
+                        "bindings": [
+                            {
+                                "binding_type": "view",
+                                "source_control_name": "insight_xp_locator_data",
+                                "source_property_name": "#custom_above",
+                                "target_property_name": "#visible",
+                                "binding_condition": "always"
+                            }
+                        ],
+                        "offset": [0, -5]
+                    }
+                }
+            }
+        ]
+    },
+    "exp_progress_bar_and_hotbar/resizing_hotbar_locator_bar/progress_text_label": {
+        "ignored": true
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_locator_bar": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_xp_above_locator@insight_progress_bars.stacked_xp": {
+                        "size": [
+                            "100%",
+                            5
+                        ]
+                    }
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_locator_level@insight_progress_bars.locator_level": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_progress@insight_progress_bars.progress_group": {
+                        "size": [
+                            "100%",
+                            6
+                        ],
+                        "bindings": [
+                            {
+                                "binding_type": "view",
+                                "source_control_name": "insight_xp_locator_data",
+                                "source_property_name": "#custom_above",
+                                "target_property_name": "#visible",
+                                "binding_condition": "always"
+                            }
+                        ],
+                        "offset": [0, -5]
+                    }
+                }
+            }
+        ]
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_locator_bar/progress_text_label": {
+        "ignored": true
+    },
+    "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_progress@insight_progress_bars.progress_group": {
+                        "size": [
+                            "100%sm",
+                            6
+                        ],
+                        "bindings": [
+                            {
+                                "binding_type": "view",
+                                "source_control_name": "insight_xp_locator_data",
+                                "source_property_name": "#custom_slot",
+                                "target_property_name": "#visible",
+                                "binding_condition": "always"
+                            }
+                        ],
+                        "offset": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar/empty_progress_bar": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencebarempty' + #xp_visual_route) - 'textures/ui/experiencebaremptyv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar/empty_progress_bar/full_progress_bar": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencebarfull' + #xp_visual_route) - 'textures/ui/experiencebarfullv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar/empty_progress_bar/full_progress_bar/progress_bar_nub": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencenub' + #xp_visual_route) - 'textures/ui/experiencenubv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar/progress_text_label": {
+        "property_bag": {
+            "#custom_slot": false
+        },
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "global",
+                    "binding_name": "#level_number_visible"
+                }
+            },
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_xp_locator_data",
+                    "source_property_name": "#custom_slot",
+                    "target_property_name": "#custom_slot",
+                    "binding_condition": "always"
+                }
+            },
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_property_name": "(#level_number_visible and not #custom_slot)",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always"
+                }
+            }
+        ]
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_xp_bar_with_hotbar": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_progress@insight_progress_bars.progress_group": {
+                        "size": [
+                            "100%",
+                            6
+                        ],
+                        "bindings": [
+                            {
+                                "binding_type": "view",
+                                "source_control_name": "insight_xp_locator_data",
+                                "source_property_name": "#custom_slot",
+                                "target_property_name": "#visible",
+                                "binding_condition": "always"
+                            }
+                        ],
+                        "offset": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_xp_bar_with_hotbar/empty_progress_bar": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencebarempty' + #xp_visual_route) - 'textures/ui/experiencebaremptyv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_xp_bar_with_hotbar/empty_progress_bar/full_progress_bar": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencebarfull' + #xp_visual_route) - 'textures/ui/experiencebarfullv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_xp_bar_with_hotbar/empty_progress_bar/full_progress_bar/progress_bar_nub": {
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_vitals_data",
+                    "source_property_name": "(((('textures/ui/experiencenub' + #xp_visual_route) - 'textures/ui/experiencenubv1') - 'v0') + ((('textures/insight/vitals/hidden_xp' + #xp_visual_route) - 'textures/insight/vitals/hidden_xpv0') - 'v1'))",
+                    "target_property_name": "#texture",
+                    "binding_condition": "always"
+                }
+            }
+        ],
+        "propagate_alpha": false
+    },
+    "exp_progress_bar_and_hotbar_pocket/resizing_xp_bar_with_hotbar/progress_text_label": {
+        "property_bag": {
+            "#custom_slot": false
+        },
+        "modifications": [
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "global",
+                    "binding_name": "#level_number_visible"
+                }
+            },
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_control_name": "insight_xp_locator_data",
+                    "source_property_name": "#custom_slot",
+                    "target_property_name": "#custom_slot",
+                    "binding_condition": "always"
+                }
+            },
+            {
+                "array_name": "bindings",
+                "operation": "insert_back",
+                "value": {
+                    "binding_type": "view",
+                    "source_property_name": "(#level_number_visible and not #custom_slot)",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always"
+                }
+            }
+        ]
+    },
+    "root_panel/hud_actionbar_text_area": {
+        "factory": {
+            "name": "hud_actionbar_text_factory",
+            "control_ids": {
+                "hud_actionbar_text": "hud_actionbar_text@hud.insight_actionbar_layout"
+            }
+        }
+    },
+    "insight_actionbar_layout": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+            "100%cm",
+            "100%c"
+        ],
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle",
+        "controls": [
+            {
+                "message@hud.hud_actionbar_text": {
+                    "offset": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "spacing@insight_actionbar_queue.text_space": {
+                    "$text_baseline": 60
+                }
+            }
+        ]
+    },
+    "insight_armor_text_space": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+            1,
+            "100%c"
+        ],
+        "controls": [
+            {
+                "s00_first@hud.insight_text_spacer": {
+                    "$height": 10,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_first_route = 'c00'))"
+                }
+            },
+            {
+                "s00_second@hud.insight_text_spacer": {
+                    "$height": 10,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_second_route = 'c00'))"
+                }
+            },
+            {
+                "s00_third@hud.insight_text_spacer": {
+                    "$height": 10,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's00') and not (#armor_third_route = 'c00'))"
+                }
+            },
+            {
+                "s01_first@hud.insight_text_spacer": {
+                    "$height": 2,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_first_route = 'c00'))"
+                }
+            },
+            {
+                "s01_second@hud.insight_text_spacer": {
+                    "$height": 2,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_second_route = 'c00'))"
+                }
+            },
+            {
+                "s01_third@hud.insight_text_spacer": {
+                    "$height": 2,
+                    "$occupied": "(#uses_armor_rows and (#armor_rows_style = 's01') and not (#armor_third_route = 'c00'))"
+                }
+            }
+        ]
+    },
+    "insight_text_spacer": {
+        "type": "panel",
+        "size": [
+            1,
+            "$height"
+        ],
+        "visible": false,
+        "bindings": [
+            {
+                "binding_name": "#is_armor_visible"
+            },
+            {
+                "binding_name": "#show_survival_ui"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_armor_data",
+                "source_property_name": "$occupied",
+                "target_property_name": "#occupied"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#occupied and #is_armor_visible and #show_survival_ui)",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "item_name_text_root/item_text_aligner": {
+        "modifications": [
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "xp_clearance@insight_progress_bars.clearance": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "armor_space@hud.insight_armor_text_space": {}
                 }
             }
         ]

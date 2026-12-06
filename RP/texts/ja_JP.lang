@@ -318,3 +318,17 @@ ui.dorios.insight.container.more=（ほか%1スタック）
 ui.dorios.insight.container.empty=空
 item.dorios:insight_settings=§eDorios' Insightの設定
 tile.dorios:insight_settings.tooltip=§r§7使用すると設定メニューが開きます。\n§r§o§9@Dorios' Insight
+
+ui.dorios.insight.core.bars.title=バー
+ui.dorios.insight.core.bars.detail=経験値、ロケーターバー、アドオン連携
+ui.dorios.insight.core.bars.xp=経験値
+ui.dorios.insight.core.bars.mana=マナ
+ui.dorios.insight.core.bars.souls=ソウル
+ui.dorios.insight.core.bars.insanity=狂気
+ui.dorios.insight.core.bars.style=バーのスタイル
+ui.dorios.insight.core.bars.icons=アイコンあり
+ui.dorios.insight.core.bars.plain=アイコンなし
+ui.dorios.insight.core.bars.standalone=ソウルが未選択のときは満腹度の上に表示
+ui.dorios.insight.core.bars.limit=バーは3つまで選べます。選択しない場合は標準のHUDを使います。
+ui.dorios.insight.core.bars.limit_error=4つ選択されています。保存するには1つ解除してください。
+ui.dorios.insight.core.bars.saved=バーの設定を保存しました。

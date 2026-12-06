@@ -1,0 +1,780 @@
+{
+    "namespace": "insight_progress_bars",
+    "root": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "xp_left@insight_progress_bars.xp_strip": {
+                    "anchor_from": "bottom_left",
+                    "anchor_to": "bottom_left",
+                    "offset": [8, -34],
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_name": "#hotbar_with_locator_bar"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "((#xp_route = 'x1') and not #custom_progress)",
+                            "target_property_name": "#split_xp_enabled"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#hud_visible and #show_survival_ui and #hotbar_with_locator_bar and #split_xp_enabled)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "xp_right@insight_progress_bars.xp_strip": {
+                    "anchor_from": "bottom_right",
+                    "anchor_to": "bottom_right",
+                    "offset": [-8, -34],
+                    "bindings": [
+                        {
+                            "binding_name": "#hud_visible"
+                        },
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_name": "#hotbar_with_locator_bar"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "((#xp_route = 'x2') and not #custom_progress)",
+                            "target_property_name": "#split_xp_enabled"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#hud_visible and #show_survival_ui and #hotbar_with_locator_bar and #split_xp_enabled)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "group_left@insight_progress_bars.progress_group": {
+                    "size": [72, 6],
+                    "anchor_from": "bottom_left",
+                    "anchor_to": "bottom_left",
+                    "offset": [8, -34],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#custom_left",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "group_right@insight_progress_bars.progress_group": {
+                    "size": [72, 6],
+                    "anchor_from": "bottom_right",
+                    "anchor_to": "bottom_right",
+                    "offset": [-8, -34],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#custom_right",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "xp_strip": {
+        "type": "panel",
+        "size": [72, 5],
+        "visible": false,
+        "property_bag": {
+            "#split_xp_enabled": false
+        },
+        "controls": [
+            {
+                "background@hud.empty_progress_bar": {
+                    "size": [
+                        "100%",
+                        5
+                    ],
+                    "layer": 1
+                }
+            },
+            {
+                "progress@hud.full_progress_bar": {
+                    "size": [
+                        "100%",
+                        5
+                    ],
+                    "layer": 2
+                }
+            }
+        ]
+    },
+    "data": {
+        "type": "panel",
+        "size": [0, 0],
+        "property_bag": {
+            "#xp_route": "x0",
+            "#stacked_active": false,
+            "#progress_mode": "p0",
+            "#has_mana": false,
+            "#soul_in_bar": false,
+            "#insanity_skin": false,
+            "#progress_xp": false,
+            "#progress_mana": false,
+            "#progress_souls": false,
+            "#custom_progress": false,
+            "#custom_slot": false,
+            "#custom_above": false,
+            "#custom_left": false,
+            "#custom_right": false,
+            "#base_clearance": false,
+            "#multiple_lanes": false,
+            "#three_lanes": false
+        },
+        "bindings": [
+            {
+                "binding_type": "global",
+                "binding_name": "#hud_visible"
+            },
+            {
+                "binding_type": "global",
+                "binding_name": "#show_survival_ui"
+            },
+            {
+                "binding_type": "global",
+                "binding_name": "#hotbar_with_locator_bar"
+            },
+            {
+                "binding_type": "global",
+                "binding_name": "#hotbar_with_xp_bar"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "#xp_route",
+                "target_property_name": "#xp_route",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "#progress_mode",
+                "target_property_name": "#progress_mode",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "#has_mana",
+                "target_property_name": "#has_mana",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "(('%.1s' * #soul_code) = 'b')",
+                "target_property_name": "#soul_in_bar",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "((('%.80s' * #vitals_payload) - ('%.79s' * #vitals_payload)) = 'i')",
+                "target_property_name": "#insanity_skin",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#progress_mode = 'p1') or (#progress_mode = 'p2') or (#progress_mode = 'p3') or (#progress_mode = 'p4'))",
+                "target_property_name": "#progress_xp",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#has_mana and ((#progress_mode = 'p3') or (#progress_mode = 'p4') or (#progress_mode = 'p5') or (#progress_mode = 'p7')))",
+                "target_property_name": "#progress_mana",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#soul_in_bar or #insanity_skin)",
+                "target_property_name": "#progress_souls",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#hud_visible and #show_survival_ui and (#hotbar_with_xp_bar or #hotbar_with_locator_bar) and (#progress_xp or #progress_mana or #progress_souls))",
+                "target_property_name": "#custom_progress",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#custom_progress and #hotbar_with_xp_bar and not #hotbar_with_locator_bar)",
+                "target_property_name": "#custom_slot",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#custom_progress and #hotbar_with_locator_bar and not ((#xp_route = 'x1') or (#xp_route = 'x2')))",
+                "target_property_name": "#custom_above",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#custom_progress and #hotbar_with_locator_bar and (#xp_route = 'x1'))",
+                "target_property_name": "#custom_left",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#custom_progress and #hotbar_with_locator_bar and (#xp_route = 'x2'))",
+                "target_property_name": "#custom_right",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#xp_route = 'x3') and #hud_visible and #show_survival_ui and #hotbar_with_locator_bar and not #custom_progress)",
+                "target_property_name": "#stacked_active",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#stacked_active or #custom_above)",
+                "target_property_name": "#base_clearance",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#progress_xp and #progress_mana) or (#progress_xp and #progress_souls) or (#progress_mana and #progress_souls) or (#soul_in_bar and #insanity_skin))",
+                "target_property_name": "#multiple_lanes",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#progress_xp and #progress_mana and #progress_souls) or ((#progress_xp or #progress_mana) and #soul_in_bar and #insanity_skin))",
+                "target_property_name": "#three_lanes",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "stacked_xp@insight_progress_bars.xp_strip": {
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle",
+        "offset": [0, -6],
+        "layer": 10,
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_property_name": "#stacked_active",
+                "target_property_name": "#visible",
+                "source_control_name": "insight_xp_locator_data",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "clearance": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [1, "100%c"],
+        "controls": [
+            {
+                "bar_space": {
+                    "type": "panel",
+                    "size": [1, 6],
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#base_clearance",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "icon_space": {
+                    "type": "panel",
+                    "size": [1, 2],
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "(#custom_slot or #custom_above)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "bottom_stack": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+            "100%",
+            "100%c"
+        ],
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle"
+    },
+    "centered_stats@insight_progress_bars.bottom_stack": {
+        "$horse_creative_origin|default": [180, -56],
+        "$horse_survival_origin|default": [180, -50],
+        "$hunger_origin|default": [180, -40],
+        "controls": [
+            {
+                "stats": {
+                    "type": "panel",
+                    "size": [
+                        "100%",
+                        50
+                    ],
+                    "controls": [
+                        {
+                            "horse_heart_rend_0@hud.horse_heart_renderer": {
+                                "offset": "$horse_creative_origin",
+                                "anchor_from": "bottom_left",
+                                "anchor_to": "bottom_left",
+                                "bindings": [
+                                    {
+                                        "binding_name": "#creative_horse_hearts",
+                                        "binding_name_override": "#visible"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "horse_heart_rend_1@hud.horse_heart_renderer": {
+                                "offset": "$horse_survival_origin",
+                                "anchor_from": "bottom_left",
+                                "anchor_to": "bottom_left",
+                                "bindings": [
+                                    {
+                                        "binding_name": "#survival_horse_hearts",
+                                        "binding_name_override": "#visible"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "hunger_rend@hud.hunger_renderer": {
+                                "offset": "$hunger_origin",
+                                "anchor_from": "bottom_left",
+                                "anchor_to": "bottom_left"
+                            }
+                        },
+                        {
+                            "insight_extra_armor@insight_armor_overflow.layout": {}
+                        },
+                        {
+                            "insight_player_hearts@insight_player_vitals.hearts": {}
+                        },
+                        {
+                            "insight_player_souls@insight_player_vitals.souls_and_air": {}
+                        }
+                    ]
+                }
+            },
+            {
+                "xp_clearance@insight_progress_bars.clearance": {}
+            }
+        ]
+    },
+    "locator_level": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [
+            "100%cm",
+            "100%c"
+        ],
+        "anchor_from": "top_middle",
+        "anchor_to": "bottom_middle",
+        "controls": [
+            {
+                "level@hud.progress_text_label": {
+                    "bindings": [
+                        {
+                            "binding_type": "global",
+                            "binding_name": "#level_number"
+                        },
+                        {
+                            "binding_type": "global",
+                            "binding_name": "#level_number_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#custom_progress",
+                            "target_property_name": "#custom_progress",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#level_number_visible and not #custom_progress)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ],
+                    "property_bag": {
+                        "#custom_progress": false
+                    }
+                }
+            },
+            {
+                "xp_clearance@insight_progress_bars.clearance": {}
+            }
+        ]
+    },
+    "progress_group": {
+        "type": "panel",
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle",
+        "size": [
+            "100%",
+            6
+        ],
+        "visible": false,
+        "layer": 12,
+        "controls": [
+            {
+                "one@insight_progress_bars.lane_set": {
+                    "$progress_lane_size": [
+                        "100%",
+                        6
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "(not #multiple_lanes)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "two@insight_progress_bars.lane_set": {
+                    "$progress_lane_size": [
+                        "50%",
+                        6
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "(#multiple_lanes and not #three_lanes)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "three@insight_progress_bars.lane_set": {
+                    "$progress_lane_size": [
+                        "33.333%",
+                        6
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#three_lanes",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "level@hud.progress_text_label": {
+                    "offset": [0, -3],
+                    "layer": 13,
+                    "property_bag": {
+                        "#progress_xp": false
+                    },
+                    "bindings": [
+                        {
+                            "binding_type": "global",
+                            "binding_name": "#level_number"
+                        },
+                        {
+                            "binding_type": "global",
+                            "binding_name": "#level_number_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#progress_xp",
+                            "target_property_name": "#progress_xp",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#level_number_visible and #progress_xp)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "lane": {
+        "type": "panel",
+        "size": "$progress_lane_size",
+        "visible": false,
+        "$icon_texture|default": "textures/insight/vitals/xp_bar_icon",
+        "$track_texture|default": "textures/insight/vitals/xp_track",
+        "$resource_fill|default": "xp",
+        "controls": [
+            {
+                "icon": {
+                    "type": "image",
+                    "size": [9, 9],
+                    "texture": "$icon_texture",
+                    "property_bag": {
+                        "#hide_icon": false
+                    },
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_vitals_data",
+                            "source_property_name": "#plain_bar_icons",
+                            "target_property_name": "#hide_icon",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not #hide_icon)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ],
+                    "offset": "$icon_offset",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "layer": 3
+                }
+            },
+            {
+                "track": {
+                    "type": "image",
+                    "size": "$track_size",
+                    "texture": "$track_texture",
+                    "offset": "$track_offset",
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "layer": 1
+                }
+            },
+            {
+                "xp_fill@insight_progress_bars.xp_fill": {
+                    "ignored": "(not ($resource_fill = 'xp'))"
+                }
+            },
+            {
+                "mana_fill@insight_progress_bars.mana_fill": {
+                    "ignored": "(not ($resource_fill = 'mana'))"
+                }
+            },
+            {
+                "soul_fill@insight_progress_bars.soul_fill": {
+                    "ignored": "(not ($resource_fill = 'soul'))"
+                }
+            },
+            {
+                "insanity_fill@insight_progress_bars.insanity_fill": {
+                    "ignored": "(not ($resource_fill = 'insanity'))"
+                }
+            }
+        ],
+        "$track_size|default": [
+            "100% - 2px",
+            5
+        ],
+        "$track_offset|default": [-1, 0],
+        "$icon_offset|default": [0, -2],
+        "$progress_lane_size|default": [
+            "100%",
+            6
+        ]
+    },
+    "lane_fill": {
+        "type": "image",
+        "size": "$track_size",
+        "offset": "$track_offset",
+        "anchor_from": "top_right",
+        "anchor_to": "top_right",
+        "layer": 2
+    },
+    "xp_fill@insight_progress_bars.lane_fill": {
+        "texture": "textures/insight/vitals/xp_fill",
+        "clip_direction": "left",
+        "clip_pixelperfect": true,
+        "bindings": [
+            {
+                "binding_type": "global",
+                "binding_name": "#exp_progress",
+                "binding_name_override": "#clip_ratio"
+            }
+        ]
+    },
+    "mana_fill@insight_progress_bars.lane_fill": {
+        "texture": "#texture",
+        "property_bag": {
+            "#texture": "textures/insight/vitals/frames/mana/c200"
+        },
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "('textures/insight/vitals/frames/mana/c' + (('%.75s' * #vitals_payload) - ('%.72s' * #vitals_payload)))",
+                "target_property_name": "#texture",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "soul_fill@insight_progress_bars.lane_fill": {
+        "texture": "#texture",
+        "property_bag": {
+            "#texture": "textures/insight/vitals/frames/soul/c200"
+        },
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "('textures/insight/vitals/frames/soul/c' + (('%.6s' * #vitals_payload) - ('%.3s' * #vitals_payload)))",
+                "target_property_name": "#texture",
+                "binding_condition": "always_when_visible"
+            }
+        ]
+    },
+    "insanity_fill@insight_progress_bars.lane_fill": {
+        "texture": "#texture",
+        "property_bag": {
+            "#texture": "textures/insight/vitals/frames/insanity/c200"
+        },
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "insight_vitals_data",
+                "source_property_name": "('textures/insight/vitals/frames/insanity/c' + (('%.79s' * #vitals_payload) - ('%.76s' * #vitals_payload)))",
+                "target_property_name": "#texture",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "xp_lane@insight_progress_bars.lane": {
+        "$icon_texture": "textures/insight/vitals/xp_bar_icon",
+        "$track_texture": "textures/insight/vitals/xp_track"
+    },
+    "mana_lane@insight_progress_bars.lane": {
+        "$resource_fill": "mana",
+        "$icon_texture": "textures/insight/vitals/mana_bar_icon",
+        "$icon_offset": [0, -3],
+        "$track_texture": "textures/insight/vitals/mana_track"
+    },
+    "soul_lane@insight_progress_bars.lane": {
+        "$resource_fill": "soul",
+        "$icon_texture": "textures/insight/vitals/soul_bar_icon",
+        "$track_texture": "textures/insight/vitals/soul_track"
+    },
+    "insanity_lane@insight_progress_bars.soul_lane": {
+        "$resource_fill": "insanity",
+        "$icon_texture": "textures/insight/vitals/insanity_bar_icon",
+        "$track_texture": "textures/insight/vitals/insanity_track"
+    },
+    "lane_set": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": [
+            "100%",
+            6
+        ],
+        "visible": false,
+        "$progress_lane_size|default": [
+            "100%",
+            6
+        ],
+        "controls": [
+            {
+                "xp@insight_progress_bars.xp_lane": {
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#progress_xp",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "mana@insight_progress_bars.mana_lane": {
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#progress_mana",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "soul@insight_progress_bars.soul_lane": {
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "#soul_in_bar",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "insanity@insight_progress_bars.insanity_lane": {
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "insight_xp_locator_data",
+                            "source_property_name": "(#progress_souls and #insanity_skin)",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

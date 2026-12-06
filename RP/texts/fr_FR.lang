@@ -318,3 +318,17 @@ ui.dorios.insight.container.more=(+%1 piles)
 ui.dorios.insight.container.empty=Vide
 item.dorios:insight_settings=§eParamètres de Dorios' Insight
 tile.dorios:insight_settings.tooltip=§r§7Interagissez pour ouvrir le menu des paramètres.\n§r§o§9@Dorios' Insight
+
+ui.dorios.insight.core.bars.title=Barres
+ui.dorios.insight.core.bars.detail=Expérience, localisation et extensions
+ui.dorios.insight.core.bars.xp=Expérience
+ui.dorios.insight.core.bars.mana=Mana
+ui.dorios.insight.core.bars.souls=Âmes
+ui.dorios.insight.core.bars.insanity=Folie
+ui.dorios.insight.core.bars.style=Style des barres
+ui.dorios.insight.core.bars.icons=Avec icônes
+ui.dorios.insight.core.bars.plain=Sans icônes
+ui.dorios.insight.core.bars.standalone=Afficher les âmes au-dessus de la faim si la barre est décochée
+ui.dorios.insight.core.bars.limit=Choisissez jusqu’à trois barres. Sans sélection, le jeu affiche son interface d’origine.
+ui.dorios.insight.core.bars.limit_error=Quatre barres cochées. Décochez-en une pour enregistrer.
+ui.dorios.insight.core.bars.saved=Paramètres des barres enregistrés.

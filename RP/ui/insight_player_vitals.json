@@ -1,0 +1,1898 @@
+{
+    "namespace": "insight_player_vitals",
+    "data": {
+        "type": "panel",
+        "size": [0, 0],
+        "property_bag": {
+            "#stored_text": "insight_vitals:s--~~~~~~~h0e00r00g00e00r00g00e00r00g00e00r00g00t---~~~~nnnnnnnnnnx0p0m020002000v0",
+            "#vitals_payload": "s--~~~~~~~h0e00r00g00e00r00g00e00r00g00e00r00g00t---~~~~nnnnnnnnnnx0p0m020002000v0",
+            "#soul_code": "s--",
+            "#soul_text": "",
+            "#has_souls": false,
+            "#heart_mode": "h0",
+            "#cards_on": false,
+            "#card_1_e": "e00",
+            "#card_1_r": "r00",
+            "#card_1_g": "g00",
+            "#card_2_e": "e00",
+            "#card_2_r": "r00",
+            "#card_2_g": "g00",
+            "#card_3_e": "e00",
+            "#card_3_r": "r00",
+            "#card_3_g": "g00",
+            "#card_4_e": "e00",
+            "#card_4_r": "r00",
+            "#card_4_g": "g00",
+            "#saturation_code": "t---",
+            "#saturation_amount": "",
+            "#saturation_number": false,
+            "#saturation_overlay": false,
+            "#saturation_slot_0": "n",
+            "#saturation_slot_1": "n",
+            "#saturation_slot_2": "n",
+            "#saturation_slot_3": "n",
+            "#saturation_slot_4": "n",
+            "#saturation_slot_5": "n",
+            "#saturation_slot_6": "n",
+            "#saturation_slot_7": "n",
+            "#saturation_slot_8": "n",
+            "#saturation_slot_9": "n",
+            "#xp_route": "x0",
+            "#progress_mode": "p0",
+            "#xp_visual_route": "v0",
+            "#has_mana": false,
+            "#plain_bar_icons": false,
+            "#soul_above_hunger": false
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#stored_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#stored_text - 'insight_vitals:')",
+                "target_property_name": "#vitals_payload"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.15s' * #stored_text) = 'insight_vitals:')",
+                "target_property_name": "#valid_vitals"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "('%.3s' * #vitals_payload)",
+                "target_property_name": "#soul_code"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((('%.10s' * #vitals_payload) - ('%.3s' * #vitals_payload)) - '~')",
+                "target_property_name": "#soul_text"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#valid_vitals and not (#soul_code = 's--'))",
+                "target_property_name": "#has_souls"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.12s' * #vitals_payload) - ('%.10s' * #vitals_payload))",
+                "target_property_name": "#heart_mode"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#valid_vitals and (#heart_mode = 'h1'))",
+                "target_property_name": "#cards_on"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.15s' * #vitals_payload) - ('%.12s' * #vitals_payload))",
+                "target_property_name": "#card_1_e"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.18s' * #vitals_payload) - ('%.15s' * #vitals_payload))",
+                "target_property_name": "#card_1_r"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.21s' * #vitals_payload) - ('%.18s' * #vitals_payload))",
+                "target_property_name": "#card_1_g"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.24s' * #vitals_payload) - ('%.21s' * #vitals_payload))",
+                "target_property_name": "#card_2_e"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.27s' * #vitals_payload) - ('%.24s' * #vitals_payload))",
+                "target_property_name": "#card_2_r"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.30s' * #vitals_payload) - ('%.27s' * #vitals_payload))",
+                "target_property_name": "#card_2_g"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.33s' * #vitals_payload) - ('%.30s' * #vitals_payload))",
+                "target_property_name": "#card_3_e"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.36s' * #vitals_payload) - ('%.33s' * #vitals_payload))",
+                "target_property_name": "#card_3_r"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.39s' * #vitals_payload) - ('%.36s' * #vitals_payload))",
+                "target_property_name": "#card_3_g"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.42s' * #vitals_payload) - ('%.39s' * #vitals_payload))",
+                "target_property_name": "#card_4_e"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.45s' * #vitals_payload) - ('%.42s' * #vitals_payload))",
+                "target_property_name": "#card_4_r"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.48s' * #vitals_payload) - ('%.45s' * #vitals_payload))",
+                "target_property_name": "#card_4_g"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.52s' * #vitals_payload) - ('%.48s' * #vitals_payload))",
+                "target_property_name": "#saturation_code"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(((('§6' + ('%.56s' * #vitals_payload)) - ('%.52s' * #vitals_payload)) - '~'))",
+                "target_property_name": "#saturation_amount"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#valid_vitals and (('%.2s' * #saturation_code) = 'tv'))",
+                "target_property_name": "#saturation_number"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#valid_vitals and (('%.2s' * #saturation_code) = 'to'))",
+                "target_property_name": "#saturation_overlay"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.57s' * #vitals_payload) - ('%.56s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_0"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.58s' * #vitals_payload) - ('%.57s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_1"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.59s' * #vitals_payload) - ('%.58s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_2"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.60s' * #vitals_payload) - ('%.59s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_3"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.61s' * #vitals_payload) - ('%.60s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_4"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.62s' * #vitals_payload) - ('%.61s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_5"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.63s' * #vitals_payload) - ('%.62s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_6"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.64s' * #vitals_payload) - ('%.63s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_7"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.65s' * #vitals_payload) - ('%.64s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_8"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.66s' * #vitals_payload) - ('%.65s' * #vitals_payload))",
+                "target_property_name": "#saturation_slot_9"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.68s' * #vitals_payload) - ('%.66s' * #vitals_payload))",
+                "target_property_name": "#xp_route"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.70s' * #vitals_payload) - ('%.68s' * #vitals_payload))",
+                "target_property_name": "#progress_mode",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(('%.82s' * #vitals_payload) - ('%.80s' * #vitals_payload))",
+                "target_property_name": "#xp_visual_route"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#valid_vitals and ((('%.72s' * #vitals_payload) - ('%.70s' * #vitals_payload)) = 'm1'))",
+                "target_property_name": "#has_mana",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((('%.76s' * #vitals_payload) - ('%.75s' * #vitals_payload)) = 'n')",
+                "target_property_name": "#plain_bar_icons",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#has_souls and (('%.1s' * #soul_code) = 's'))",
+                "target_property_name": "#soul_above_hunger",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((('%.15s' * #hud_title_text_string) = 'insight_vitals:') and (('%.97s' * #hud_title_text_string) = #hud_title_text_string) and not (('%.96s' * #hud_title_text_string) = #hud_title_text_string) and not (#hud_title_text_string = #stored_text))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "hearts": {
+        "type": "panel",
+        "size": [0, 0],
+        "$native_heart_anchor|default": "bottom_left",
+        "$heart_origin|default": [-1, -40],
+        "$heart_card_1_offset|default": [0, 0],
+        "$heart_card_2_offset|default": [0, -3],
+        "$heart_card_3_offset|default": [0, -6],
+        "$heart_card_4_offset|default": [0, -9],
+        "anchor_from": "$native_heart_anchor",
+        "anchor_to": "$native_heart_anchor",
+        "offset": "$heart_origin",
+        "controls": [
+            {
+                "native_hearts@hud.heart_renderer": {
+                    "anchor_from": "$native_heart_anchor",
+                    "anchor_to": "$native_heart_anchor",
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and not #cards_on)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_1_e@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_e00",
+                    "offset": "$heart_card_1_offset",
+                    "layer": 2,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_1_e)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_1_e = 'e00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_1_r@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_r00",
+                    "offset": "$heart_card_1_offset",
+                    "layer": 3,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_1_r)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_1_r = 'r00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_1_g@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_g00",
+                    "offset": "$heart_card_1_offset",
+                    "layer": 4,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_1_g)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_1_g = 'g00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_2_e@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_e00",
+                    "offset": "$heart_card_2_offset",
+                    "layer": 5,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_2_e)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_2_e = 'e00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_2_r@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_r00",
+                    "offset": "$heart_card_2_offset",
+                    "layer": 6,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_2_r)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_2_r = 'r00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_2_g@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_g00",
+                    "offset": "$heart_card_2_offset",
+                    "layer": 7,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_2_g)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_2_g = 'g00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_3_e@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_e00",
+                    "offset": "$heart_card_3_offset",
+                    "layer": 8,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_3_e)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_3_e = 'e00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_3_r@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_r00",
+                    "offset": "$heart_card_3_offset",
+                    "layer": 9,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_3_r)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_3_r = 'r00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_3_g@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_g00",
+                    "offset": "$heart_card_3_offset",
+                    "layer": 10,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_3_g)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_3_g = 'g00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_4_e@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_e00",
+                    "offset": "$heart_card_4_offset",
+                    "layer": 11,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_4_e)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_4_e = 'e00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_4_r@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_r00",
+                    "offset": "$heart_card_4_offset",
+                    "layer": 12,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_4_r)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_4_r = 'r00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "card_4_g@insight_player_vitals.heart_strip": {
+                    "texture": "textures/insight/vitals/heart_g00",
+                    "offset": "$heart_card_4_offset",
+                    "layer": 13,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#cards_on",
+                            "target_property_name": "#cards_on",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('textures/insight/vitals/heart_' + #card_4_g)",
+                            "target_property_name": "#texture",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always_when_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#card_4_g = 'g00'))",
+                            "target_property_name": "#card_layer_present",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #cards_on and #card_layer_present)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "heart_strip": {
+        "type": "image",
+        "size": [81, 9],
+        "visible": false,
+        "anchor_from": "top_left",
+        "anchor_to": "top_left"
+    },
+    "souls_and_air": {
+        "type": "panel",
+        "size": [0, 0],
+        "$soul_anchor|default": "bottom_right",
+        "$native_air_anchor|default": "bottom_left",
+        "$soul_origin|default": [0, -40],
+        "$soul_strip_offset|default": [0, -11],
+        "$normal_air_offset|default": [0, -10],
+        "$raised_air_offset|default": [0, -20],
+        "anchor_from": "$soul_anchor",
+        "anchor_to": "$soul_anchor",
+        "offset": "$soul_origin",
+        "controls": [
+            {
+                "souls_00@insight_player_vitals.soul_strip": {
+                    "uv": [0, 0],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's00'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_01@insight_player_vitals.soul_strip": {
+                    "uv": [0, 9],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's01'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_02@insight_player_vitals.soul_strip": {
+                    "uv": [0, 18],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's02'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_03@insight_player_vitals.soul_strip": {
+                    "uv": [0, 27],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's03'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_04@insight_player_vitals.soul_strip": {
+                    "uv": [0, 36],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's04'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_05@insight_player_vitals.soul_strip": {
+                    "uv": [0, 45],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's05'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_06@insight_player_vitals.soul_strip": {
+                    "uv": [0, 54],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's06'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_07@insight_player_vitals.soul_strip": {
+                    "uv": [0, 63],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's07'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_08@insight_player_vitals.soul_strip": {
+                    "uv": [0, 72],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's08'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_09@insight_player_vitals.soul_strip": {
+                    "uv": [0, 81],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's09'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_10@insight_player_vitals.soul_strip": {
+                    "uv": [0, 90],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's10'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_11@insight_player_vitals.soul_strip": {
+                    "uv": [0, 99],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's11'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_12@insight_player_vitals.soul_strip": {
+                    "uv": [0, 108],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's12'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_13@insight_player_vitals.soul_strip": {
+                    "uv": [0, 117],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's13'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_14@insight_player_vitals.soul_strip": {
+                    "uv": [0, 126],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's14'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_15@insight_player_vitals.soul_strip": {
+                    "uv": [0, 135],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's15'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_16@insight_player_vitals.soul_strip": {
+                    "uv": [0, 144],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's16'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_17@insight_player_vitals.soul_strip": {
+                    "uv": [0, 153],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's17'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_18@insight_player_vitals.soul_strip": {
+                    "uv": [0, 162],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's18'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_19@insight_player_vitals.soul_strip": {
+                    "uv": [0, 171],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's19'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "souls_20@insight_player_vitals.soul_strip": {
+                    "uv": [0, 180],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#soul_above_hunger and (#soul_code = 's20'))",
+                            "target_property_name": "#selected_soul_strip",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #selected_soul_strip)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "soul_amount": {
+                    "type": "label",
+                    "text": "#text",
+                    "size": [81, 9],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "offset": "$soul_strip_offset",
+                    "shadow": true,
+                    "text_alignment": "center",
+                    "font_scale_factor": 0.7,
+                    "layer": 3,
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_above_hunger",
+                            "target_property_name": "#soul_above_hunger",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_text",
+                            "target_property_name": "#text",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #soul_above_hunger)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "air_swimming_normal@hud.bubbles_renderer": {
+                    "anchor_from": "$native_air_anchor",
+                    "anchor_to": "$native_air_anchor",
+                    "offset": "$normal_air_offset",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_not_riding_bubbles",
+                            "binding_name_override": "#native_air_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_above_hunger",
+                            "target_property_name": "#soul_above_hunger",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#native_air_visible and (not #soul_above_hunger))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "air_swimming_raised@hud.bubbles_renderer": {
+                    "anchor_from": "$native_air_anchor",
+                    "anchor_to": "$native_air_anchor",
+                    "offset": "$raised_air_offset",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_not_riding_bubbles",
+                            "binding_name_override": "#native_air_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_above_hunger",
+                            "target_property_name": "#soul_above_hunger",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#native_air_visible and #soul_above_hunger)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "air_riding_normal@hud.bubbles_renderer": {
+                    "anchor_from": "$native_air_anchor",
+                    "anchor_to": "$native_air_anchor",
+                    "offset": "$normal_air_offset",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_riding_bubbles",
+                            "binding_name_override": "#native_air_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_above_hunger",
+                            "target_property_name": "#soul_above_hunger",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#native_air_visible and (not #soul_above_hunger))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "air_riding_raised@hud.bubbles_renderer": {
+                    "anchor_from": "$native_air_anchor",
+                    "anchor_to": "$native_air_anchor",
+                    "offset": "$raised_air_offset",
+                    "bindings": [
+                        {
+                            "binding_name": "#is_riding_bubbles",
+                            "binding_name_override": "#native_air_visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#soul_above_hunger",
+                            "target_property_name": "#soul_above_hunger",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#native_air_visible and #soul_above_hunger)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_0_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [1, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_0 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_0_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [1, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_0 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_1_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-7, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_1 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_1_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-7, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_1 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_2_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-15, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_2 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_2_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-15, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_2 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_3_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-23, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_3 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_3_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-23, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_3 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_4_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-31, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_4 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_4_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-31, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_4 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_5_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-39, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_5 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_5_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-39, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_5 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_6_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-47, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_6 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_6_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-47, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_6 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_7_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-55, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_7 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_7_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-55, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_7 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_8_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-63, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_8 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_8_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-63, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_8 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_9_full@insight_player_vitals.saturation_sprite": {
+                    "uv": [0, 0],
+                    "offset": [-71, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_9 = 'f'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_9_half@insight_player_vitals.saturation_sprite": {
+                    "uv": [9, 0],
+                    "offset": [-71, -1],
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#saturation_overlay and (#saturation_slot_9 = 'h'))",
+                            "target_property_name": "#saturation_slot_visible",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #saturation_slot_visible)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "saturation_number": {
+                    "type": "label",
+                    "text": "#text",
+                    "size": [30, 9],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_right",
+                    "offset": [3, 0],
+                    "shadow": true,
+                    "font_scale_factor": 0.7,
+                    "layer": 3,
+                    "visible": false,
+                    "bindings": [
+                        {
+                            "binding_name": "#show_survival_ui"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#saturation_number",
+                            "target_property_name": "#show_saturation_number",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#saturation_amount",
+                            "target_property_name": "#text",
+                            "source_control_name": "insight_vitals_data",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#show_survival_ui and #show_saturation_number)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "soul_strip": {
+        "type": "image",
+        "size": [81, 9],
+        "uv_size": [81, 9],
+        "texture": "textures/insight/vitals/souls",
+        "anchor_from": "top_right",
+        "anchor_to": "top_right",
+        "offset": "$soul_strip_offset",
+        "layer": 2,
+        "visible": false
+    },
+    "saturation_sprite": {
+        "type": "image",
+        "size": [9, 9],
+        "uv_size": [9, 9],
+        "texture": "textures/gui/saturation",
+        "anchor_from": "top_right",
+        "anchor_to": "top_right",
+        "layer": 3,
+        "visible": false
+    }
+}

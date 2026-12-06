@@ -1,8 +1,10 @@
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { ItemStack, system, world } from "@minecraft/server";
-import { getWailaPositionIndex, PANEL_STYLES, STAT_DISPLAY_STYLES, WAILA_FONT_SCALE_OPTIONS, WAILA_POSITIONS } from "./const.js";
+import { ARMOR_OVERFLOW_STYLES, getWailaPositionIndex, MAX_PROGRESS_BARS, PANEL_STYLES, PROGRESS_BARS, STAT_DISPLAY_STYLES, WAILA_ARMOR_BAR_STYLES, WAILA_FONT_SCALE_OPTIONS, WAILA_HEALTH_BAR_STYLES, WAILA_POSITIONS } from "./const.js";
+import { isProgressBarAvailable } from "./hud/progressBars.js";
 import { getStatsCoreInsightBridgeEnabled, setStatsCoreInsightBridgeEnabled } from "./hud/statsCoreActivity.js";
 import { getCoreSettings, setCoreSettings } from "./globalPlayerInterval.js";
+import { applyHudProfile, DEFAULT_HUD_PROFILE, getHudProfileState, saveHudProfile } from "./hudProfiles.js";
 
 let initialized = false;
 const INSIGHT_SETTINGS_ITEM = "dorios:insight_settings";
@@ -11,15 +13,40 @@ const INSIGHT_SETTINGS_GRANTED_TAG = "dorios:insight_settings_granted";
 const UI = {
   info: "§8",
   muted: "§7",
+  addon: "§g",
+  success: "§a",
+  error: "§c",
   reset: "§r",
 };
 
-function infoLabel(text) {
-  return `${UI.info}${text}${UI.reset}`;
+function tr(key, args) {
+  return args ? { translate: `ui.dorios.insight.core.${key}`, with: args }
+    : { translate: `ui.dorios.insight.core.${key}` };
 }
 
-function mutedText(text) {
-  return `${UI.muted}${text}${UI.reset}`;
+function colored(color, message) {
+  return { rawtext: [{ text: color }, message, { text: UI.reset }] };
+}
+
+function infoLabel(key) {
+  return colored(UI.info, tr(key));
+}
+
+function mutedText(key) {
+  return colored(UI.muted, tr(key));
+}
+
+function addonLabel(key) {
+  return colored(UI.addon, tr(key));
+}
+
+function menuButton(label, detail) {
+  return { rawtext: [tr(label), { text: "\n" }, infoLabel(detail)] };
+}
+
+function optionLabel({ label }) {
+  const key = label.toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, "_");
+  return tr(key);
 }
 
 function sendMessage(player, message) {
@@ -64,27 +91,22 @@ function getDisplayStyleIndex(styleId) {
   return Math.max(0, index);
 }
 
-function getPanelStyleLabel(styleId) {
-  return PANEL_STYLES[getPanelStyleIndex(styleId)].label;
-}
-
 async function openMainSettingsMenu(player) {
   const settings = getCoreSettings(player);
   const mainSettings = settings.main;
   const form = new ModalFormData()
-    .title(`${UI.info}Main Settings${UI.reset}`)
-    .toggle(mutedText("Enabled"), {
+    .title(infoLabel("main_settings"))
+    .toggle(mutedText("enabled"), {
       defaultValue: mainSettings.enabled,
-      tooltip: "Turns Dorios Insight target labels on or off for you.",
+      tooltip: tr("tip.enabled"),
     })
-    .slider(mutedText("Update Interval"), 1, 40, {
+    .slider(mutedText("update_interval"), 1, 40, {
       defaultValue: mainSettings.updateIntervalTicks,
-      tooltip: "How often Insight refreshes labels, measured in ticks.",
+      tooltip: tr("tip.update_interval"),
     })
-    .slider(mutedText("Max Distance"), 1, 32, {
+    .slider(mutedText("max_distance"), 1, 32, {
       defaultValue: mainSettings.maxDistance,
-      tooltip:
-        "Maximum block distance used to find what the player is looking at.",
+      tooltip: tr("tip.max_distance"),
     });
 
   const result = await form.show(player);
@@ -105,43 +127,52 @@ async function openMainSettingsMenu(player) {
     },
   });
 
-  sendMessage(
-    player,
-    `§aMain settings updated: ${
-      next.main.enabled ? "enabled" : "disabled"
-    }, ${next.main.updateIntervalTicks} ticks, ${next.main.maxDistance} blocks.`,
-  );
+  sendMessage(player, colored(UI.success, tr("main_settings_updated", { rawtext: [
+    tr(next.main.enabled ? "enabled" : "disabled"),
+    { text: String(next.main.updateIntervalTicks) },
+    { text: String(next.main.maxDistance) },
+  ] })));
 }
 
-async function openHudFeaturesMenu(player) {
+async function openHudElementsMenu(player) {
   const mainSettings = getCoreSettings(player).main;
   const form = new ModalFormData()
-    .title(`${UI.info}HUD Features${UI.reset}`)
-    .toggle(mutedText("Mainhand Durability"), {
+    .title(infoLabel("hud_elements"))
+    .toggle(mutedText("mainhand_durability"), {
       defaultValue: mainSettings.mainhandDurability,
-      tooltip: "Shows the selected main hand item durability HUD.",
+      tooltip: tr("tip.mainhand_durability"),
     })
-    .toggle(mutedText("Offhand Durability"), {
+    .toggle(mutedText("offhand_durability"), {
       defaultValue: mainSettings.offhandDurability,
-      tooltip: "Shows the offhand item durability HUD.",
+      tooltip: tr("tip.offhand_durability"),
     })
-    .toggle(mutedText("Armor Durability"), {
+    .toggle(mutedText("armor_durability"), {
       defaultValue: mainSettings.armorDurability,
-      tooltip: "Shows helmet, chestplate, leggings, and boots durability HUD.",
+      tooltip: tr("tip.armor_durability"),
     })
-    .toggle(mutedText("WAILA Mobile Layout"), {
+    .toggle(mutedText("armor_overflow"), {
+      defaultValue: mainSettings.armorOverflow,
+      tooltip: tr("tip.armor_overflow_toggle"),
+    })
+    .toggle(mutedText("saturation"), {
+      defaultValue: mainSettings.saturationHud,
+      tooltip: tr("tip.saturation_toggle"),
+    })
+    .toggle(mutedText("waila_mobile_layout"), {
       defaultValue: mainSettings.wailaMobileLayout,
-      tooltip:
-        "Uses the phone layout for the WAILA panel. New players default to this automatically on Mobile platform.",
+      tooltip: tr("tip.waila_mobile_layout"),
     })
-    .toggle(mutedText("Durability Mobile Layout"), {
+    .toggle(mutedText("durability_mobile_layout"), {
       defaultValue: mainSettings.durabilityMobileLayout,
-      tooltip:
-        "Uses the phone layout for the durability HUD. New players default to this automatically on Mobile platform.",
+      tooltip: tr("tip.durability_mobile_layout"),
     })
-    .toggle(mutedText("Secondary Actionbar"), {
+    .toggle(mutedText("biome_notice"), {
+      defaultValue: mainSettings.biomeNotice,
+      tooltip: tr("tip.biome_notice"),
+    })
+    .toggle(addonLabel("secondary_actionbar"), {
       defaultValue: mainSettings.secondaryActionbar,
-      tooltip: "Shows a separate HUD line for messages from cooperating addons.",
+      tooltip: tr("tip.secondary_actionbar"),
     });
 
   const result = await form.show(player);
@@ -151,8 +182,11 @@ async function openHudFeaturesMenu(player) {
     mainhandDurability,
     offhandDurability,
     armorDurability,
+    armorOverflow,
+    saturationHud,
     wailaMobileLayout,
     durabilityMobileLayout,
+    biomeNotice,
     secondaryActionbar,
   ] = result.formValues;
   setCoreSettings(player, {
@@ -160,203 +194,260 @@ async function openHudFeaturesMenu(player) {
       mainhandDurability: Boolean(mainhandDurability),
       offhandDurability: Boolean(offhandDurability),
       armorDurability: Boolean(armorDurability),
+      armorOverflow: Boolean(armorOverflow),
+      saturationHud: Boolean(saturationHud),
       wailaMobileLayout: Boolean(wailaMobileLayout),
       durabilityMobileLayout: Boolean(durabilityMobileLayout),
+      biomeNotice: Boolean(biomeNotice),
       secondaryActionbar: Boolean(secondaryActionbar),
     },
   });
 
-  sendMessage(player, "§aHUD feature settings updated.");
+  sendMessage(player, colored(UI.success, tr("hud_element_settings_updated")));
 }
 
 async function openStyleSettingsMenu(player) {
-  const settings = getCoreSettings(player);
-  const form = new ModalFormData()
-    .title(`${UI.info}Style Settings${UI.reset}`)
-    .dropdown(
-      mutedText("Panel Style"),
-      PANEL_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getPanelStyleIndex(settings.main.panelStyleId),
-        tooltip: "Visual style used by the WAILA panel.",
-      },
-    )
-    .dropdown(
-      mutedText("Font Size"),
-      WAILA_FONT_SCALE_OPTIONS.map((option) => option.label),
-      {
-        defaultValueIndex: getFontScaleIndex(settings.main.fontScale),
-        tooltip: "Text scale used by block and entity WAILA labels.",
-      },
-    )
-    .dropdown(
-      mutedText("WAILA Position"),
-      WAILA_POSITIONS.map((position) => position.label),
-      {
-        defaultValueIndex: getWailaPositionIndex(settings.main.wailaPosition),
-        tooltip: "Choose where WAILA appears along the edge of the HUD.",
-      },
-    )
-    .dropdown(
-      mutedText("Preferred Tool"),
-      ["Text", "Item Icon"],
-      {
-        defaultValueIndex: settings.block.preferredToolDisplayStyle === "icon" ? 1 : 0,
-        tooltip: "Switch between text and a tool icon in the required tier. Enable Preferred Tool in Block Settings to show it.",
-      },
-    )
-    .dropdown(
-      mutedText("Secondary Bar Position"),
-      ["Above Hotbar", "Below WAILA"],
-      {
-        defaultValueIndex: settings.main.secondaryActionbarAnchor === "waila" ? 1 : 0,
-        tooltip: "Show the secondary bar above the hotbar or directly below WAILA.",
-      },
-    )
-    .dropdown(
-      mutedText("Health and Absorption"),
-      STAT_DISPLAY_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getDisplayStyleIndex(settings.entity.healthDisplayStyle),
-        tooltip: "Choose emoji glyphs, text, or both for health and absorption.",
-      },
-    )
-    .dropdown(
-      mutedText("Hunger and Saturation"),
-      STAT_DISPLAY_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getDisplayStyleIndex(settings.entity.hungerDisplayStyle),
-        tooltip: "Choose emoji glyphs, text, or both for hunger and saturation.",
-      },
-    )
-    .dropdown(
-      mutedText("Armor and Air"),
-      STAT_DISPLAY_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getDisplayStyleIndex(settings.entity.armorAirDisplayStyle),
-        tooltip: "Choose emoji glyphs, text, or both for armor and air supply.",
-      },
-    )
-    .dropdown(
-      mutedText("Effects"),
-      STAT_DISPLAY_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getDisplayStyleIndex(settings.entity.effectsDisplayStyle),
-        tooltip: "Choose emoji glyphs, effect names, or both for mapped effects.",
-      },
-    )
-    .dropdown(
-      mutedText("Attributes and Speed"),
-      STAT_DISPLAY_STYLES.map((style) => style.label),
-      {
-        defaultValueIndex: getDisplayStyleIndex(settings.entity.attributesDisplayStyle),
-        tooltip: "Choose emoji glyphs, values in text, or both for damage and speed.",
-      },
-    );
-
+  const form = new ActionFormData()
+    .title(infoLabel("style_settings"))
+    .button(menuButton("waila_layout", "panel_text_position_and_tool_icons"), "textures/ui/color_picker")
+    .button(menuButton("player_hud", "hearts_armor_saturation_and_the_secondary_bar"), "textures/ui/icon_recipe_item")
+    .button(menuButton("entity_details", "icons_and_text_in_the_target_panel"), "textures/ui/icon_staffpicks")
+    .button(menuButton("bars.title", "bars.detail"), "textures/insight/vitals/xp_bar_icon")
+    .button(tr("back"));
   const result = await form.show(player);
-  if (result.canceled) {
-    return;
-  }
+  if (result.canceled) return;
 
-  const [
-    panelStyleIndex,
-    fontScaleIndex,
-    wailaPositionIndex,
-    preferredToolStyleIndex,
-    secondaryActionbarAnchorIndex,
-    healthDisplayStyleIndex,
-    hungerDisplayStyleIndex,
-    armorAirDisplayStyleIndex,
-    effectsDisplayStyleIndex,
-    attributesDisplayStyleIndex,
-  ] = result.formValues;
-  const panelStyle = PANEL_STYLES[Number(panelStyleIndex)] ?? PANEL_STYLES[0];
-  const fontScale = WAILA_FONT_SCALE_OPTIONS[Number(fontScaleIndex)]?.scale ?? 1;
-  const wailaPosition = WAILA_POSITIONS[Number(wailaPositionIndex)] ?? WAILA_POSITIONS[0];
-  const styleAt = (index) => STAT_DISPLAY_STYLES[Number(index)]?.id ?? "glyphs";
+  const pages = [openWailaStyleMenu, openPlayerHudStyleMenu, openEntityStyleMenu, openBarsMenu, openCoreMenu];
+  await pages[result.selection]?.(player);
+}
 
+async function openWailaStyleMenu(player) {
+  const { main, block } = getCoreSettings(player);
+  const form = new ModalFormData()
+    .title(infoLabel("waila_layout"))
+    .dropdown(mutedText("panel_style"), PANEL_STYLES.map(optionLabel), {
+      defaultValueIndex: getPanelStyleIndex(main.panelStyleId),
+      tooltip: tr("tip.panel_style"),
+    })
+    .dropdown(mutedText("font_size"), WAILA_FONT_SCALE_OPTIONS.map(optionLabel), {
+      defaultValueIndex: getFontScaleIndex(main.fontScale),
+      tooltip: tr("tip.font_size"),
+    })
+    .dropdown(mutedText("waila_position"), WAILA_POSITIONS.map(optionLabel), {
+      defaultValueIndex: getWailaPositionIndex(main.wailaPosition),
+      tooltip: tr("tip.waila_position"),
+    })
+    .dropdown(mutedText("preferred_tool"), [tr("text"), tr("item_icon")], {
+      defaultValueIndex: block.preferredToolDisplayStyle === "icon" ? 1 : 0,
+      tooltip: tr("tip.preferred_tool_style"),
+    });
+  const result = await form.show(player);
+  if (result.canceled) return;
+
+  const [panel, font, position, tool] = result.formValues;
   setCoreSettings(player, {
     main: {
-      panelStyleId: panelStyle.id,
-      fontScale,
-      wailaPosition: wailaPosition.id,
-      secondaryActionbarAnchor: secondaryActionbarAnchorIndex === 1 ? "waila" : "bottom",
+      panelStyleId: PANEL_STYLES[panel]?.id ?? main.panelStyleId,
+      fontScale: WAILA_FONT_SCALE_OPTIONS[font]?.scale ?? main.fontScale,
+      wailaPosition: WAILA_POSITIONS[position]?.id ?? main.wailaPosition,
     },
-    block: {
-      preferredToolDisplayStyle: preferredToolStyleIndex === 1 ? "icon" : "text",
-    },
-    entity: {
-      healthDisplayStyle: styleAt(healthDisplayStyleIndex),
-      hungerDisplayStyle: styleAt(hungerDisplayStyleIndex),
-      armorAirDisplayStyle: styleAt(armorAirDisplayStyleIndex),
-      effectsDisplayStyle: styleAt(effectsDisplayStyleIndex),
-      attributesDisplayStyle: styleAt(attributesDisplayStyleIndex),
+    block: { preferredToolDisplayStyle: tool === 1 ? "icon" : "text" },
+  });
+  sendMessage(player, colored(UI.success, tr("waila_layout_updated")));
+}
+
+async function openPlayerHudStyleMenu(player) {
+  const { main } = getCoreSettings(player);
+  const form = new ModalFormData()
+    .title(infoLabel("player_hud_style"))
+    .dropdown(mutedText("health_and_absorption"), [tr("vanilla"), tr("card_stack")], {
+      defaultValueIndex: main.heartHudStyle === "cards" ? 1 : 0,
+      tooltip: tr("tip.health_and_absorption"),
+    })
+    .dropdown(mutedText("armor_overflow"), ARMOR_OVERFLOW_STYLES.map(optionLabel), {
+      defaultValueIndex: Math.max(0, ARMOR_OVERFLOW_STYLES.findIndex(style => style.id === main.armorOverflowStyle)),
+      tooltip: tr("tip.armor_overflow_style"),
+    })
+    .dropdown(mutedText("saturation"), [tr("hunger_plus_saturation"), tr("number")], {
+      defaultValueIndex: main.saturationDisplayStyle === "value" ? 1 : 0,
+      tooltip: tr("tip.saturation_style"),
+    })
+    .dropdown(addonLabel("secondary_bar_position"), [tr("above_hotbar"), tr("below_waila")], {
+      defaultValueIndex: main.secondaryActionbarAnchor === "waila" ? 1 : 0,
+      tooltip: tr("tip.secondary_bar_position"),
+    });
+  const result = await form.show(player);
+  if (result.canceled) return;
+
+  const [hearts, armor, saturation, secondary] = result.formValues;
+  setCoreSettings(player, {
+    main: {
+      heartHudStyle: hearts === 1 ? "cards" : "vanilla",
+      armorOverflowStyle: ARMOR_OVERFLOW_STYLES[armor]?.id ?? main.armorOverflowStyle,
+      saturationDisplayStyle: saturation === 1 ? "value" : "overlay",
+      secondaryActionbarAnchor: secondary === 1 ? "waila" : "bottom",
     },
   });
+  sendMessage(player, colored(UI.success, tr("player_hud_style_updated")));
+}
 
-  sendMessage(player, `§aStyle settings updated: ${getPanelStyleLabel(panelStyle.id)}. WAILA position: ${wailaPosition.label}.`);
+async function openBarsMenu(player) {
+  const { main } = getCoreSettings(player);
+  const layouts = ["vanilla", "left", "right", "stacked"];
+  const bars = PROGRESS_BARS.filter(isProgressBarAvailable);
+  const hasSouls = bars.includes("souls");
+  let selection = main.progressBarContent.split("_");
+  let plain = main.progressBarStyle === "plain";
+  let layout = layouts.indexOf(main.xpLocatorLayout);
+  let standalone = main.soulGauge;
+  let exceedsLimit = false;
+
+  while (player.isValid) {
+    const form = new ModalFormData().title(infoLabel("bars.title"));
+    for (const bar of bars) {
+      form.toggle(bar === "xp" ? mutedText("bars.xp") : addonLabel("bars." + bar), {
+        defaultValue: selection.includes(bar),
+      });
+    }
+    form.dropdown(mutedText("bars.style"), [tr("bars.icons"), tr("bars.plain")], { defaultValueIndex: Number(plain) })
+      .dropdown(mutedText("xp_and_locator_bar"), [tr("automatic"), tr("progress_on_left"), tr("progress_on_right"), tr("progress_above_locator")], {
+        defaultValueIndex: layout, tooltip: tr("tip.xp_and_locator_bar"),
+      });
+    if (hasSouls) form.toggle(addonLabel("bars.standalone"), { defaultValue: standalone, tooltip: tr("tip.soul_gauge") });
+    form.label(exceedsLimit ? colored(UI.error, tr("bars.limit_error")) : mutedText("bars.limit"));
+
+    const result = await form.show(player);
+    if (result.canceled) return;
+    const values = result.formValues;
+    selection = bars.filter((bar, index) => values[index] === true && isProgressBarAvailable(bar));
+    plain = values[bars.length] === 1;
+    layout = values[bars.length + 1];
+    if (hasSouls) standalone = values[bars.length + 2] === true;
+    exceedsLimit = selection.length > MAX_PROGRESS_BARS;
+    if (!exceedsLimit) {
+      setCoreSettings(player, { main: {
+        progressBarContent: selection.join("_") || "vanilla",
+        progressBarStyle: plain ? "plain" : "icons",
+        xpLocatorLayout: layouts[layout],
+        soulGauge: standalone,
+      } });
+      sendMessage(player, colored(UI.success, tr("bars.saved")));
+      return;
+    }
+    await system.waitTicks(1);
+  }
+}
+
+async function openEntityStyleMenu(player) {
+  const { entity } = getCoreSettings(player);
+  const fields = [
+    ["healthDisplayStyle", "health_and_absorption", "tip.entity_health_and_absorption"],
+    ["hungerDisplayStyle", "hunger_and_saturation", "tip.entity_hunger_and_saturation"],
+    ["armorAirDisplayStyle", "armor_and_air", "tip.entity_armor_and_air"],
+    ["effectsDisplayStyle", "effects", "tip.entity_effects"],
+    ["attributesDisplayStyle", "attributes_and_speed", "tip.entity_attributes_and_speed"],
+  ];
+  const options = STAT_DISPLAY_STYLES.map(optionLabel);
+  const form = new ModalFormData().title(infoLabel("entity_details_style"));
+  for (const [key, label, tooltip] of fields) {
+    const effectField = key === "effectsDisplayStyle";
+    const choices = effectField ? [...options, tr("effect_icons_and_duration")]
+      : key === "attributesDisplayStyle" ? [...options.slice(0, 2), tr("attribute_icons_and_value")] : options;
+    const defaultValueIndex = effectField && entity[key] === "duration" ? options.length : getDisplayStyleIndex(entity[key]);
+    form.dropdown(mutedText(label), choices, { defaultValueIndex, tooltip: tr(tooltip) });
+  }
+  form
+    .dropdown(mutedText("target_health_bars"), WAILA_HEALTH_BAR_STYLES.map(optionLabel), {
+      defaultValueIndex: Math.max(0, WAILA_HEALTH_BAR_STYLES.findIndex(({ id }) => id === entity.healthBarStyle)),
+      tooltip: tr("tip.target_health_bars"),
+    })
+    .dropdown(mutedText("target_armor_bars"), WAILA_ARMOR_BAR_STYLES.map(optionLabel), {
+      defaultValueIndex: Math.max(0, WAILA_ARMOR_BAR_STYLES.findIndex(({ id }) => id === entity.armorBarStyle)),
+      tooltip: tr("tip.target_armor_bars"),
+    })
+    .dropdown(addonLabel("target_souls"), options, {
+      defaultValueIndex: getDisplayStyleIndex(entity.soulDisplayStyle),
+      tooltip: tr("tip.target_souls"),
+    });
+  const result = await form.show(player);
+  if (result.canceled) return;
+
+  const styles = Object.fromEntries(fields.map(([key], index) => [
+    key, key === "effectsDisplayStyle" && result.formValues[index] === options.length
+      ? "duration" : STAT_DISPLAY_STYLES[result.formValues[index]]?.id ?? entity[key],
+  ]));
+  setCoreSettings(player, { entity: {
+    ...styles,
+    healthBarStyle: WAILA_HEALTH_BAR_STYLES[result.formValues[fields.length]]?.id ?? entity.healthBarStyle,
+    armorBarStyle: WAILA_ARMOR_BAR_STYLES[result.formValues[fields.length + 1]]?.id ?? entity.armorBarStyle,
+    soulDisplayStyle: STAT_DISPLAY_STYLES[result.formValues[fields.length + 2]]?.id ?? entity.soulDisplayStyle,
+  } });
+  sendMessage(player, colored(UI.success, tr("entity_details_style_updated")));
 }
 
 async function openBlockSettingsMenu(player) {
   const settings = getCoreSettings(player);
   const form = new ModalFormData()
-    .title(`${UI.info}Block Settings${UI.reset}`)
-    .toggle(mutedText("Energy Containers"), {
+    .title(infoLabel("block_settings"))
+    .toggle(addonLabel("energy_containers"), {
       defaultValue: settings.block.energyContainers,
-      tooltip: "Shows stored energy for blocks tagged dorios:energy."
+      tooltip: tr("tip.energy_containers")
     })
-    .toggle(mutedText("Fluid Containers"), {
+    .toggle(addonLabel("fluid_containers"), {
       defaultValue: settings.block.fluidContainers,
-      tooltip: "Shows stored fluids for blocks tagged dorios:fluid."
+      tooltip: tr("tip.fluid_containers")
     })
-    .toggle(mutedText("Gas Containers"), {
+    .toggle(addonLabel("gas_containers"), {
       defaultValue: settings.block.gasContainers,
-      tooltip: "Shows stored gases for blocks tagged dorios:gas."
+      tooltip: tr("tip.gas_containers")
     })
-    .toggle(mutedText("Overclock Level"), {
+    .toggle(addonLabel("overclock_level"), {
       defaultValue: settings.block.overclockLevel,
-      tooltip: "Shows the UtilityCraft machine overclock level."
+      tooltip: tr("tip.overclock_level")
     })
-    .toggle(mutedText("Machine Status"), {
+    .toggle(addonLabel("machine_status"), {
       defaultValue: settings.block.machineStatus,
-      tooltip: "Shows active UtilityCraft machines and their latest available warnings."
+      tooltip: tr("tip.machine_status")
     })
-    .toggle(mutedText("Container Preview"), {
+    .toggle(mutedText("container_preview"), {
       defaultValue: settings.block.containerPreview,
-      tooltip: "Sneak and keep looking at a supported container briefly to see its contents."
+      tooltip: tr("tip.container_preview")
     })
-    .toggle(mutedText("Block Render"), {
+    .toggle(mutedText("block_render"), {
       defaultValue: settings.block.blockRender,
-      tooltip: "Shows the targeted block item render next to the WAILA text when the block has an item form."
+      tooltip: tr("tip.block_render")
     })
-    .toggle(mutedText("Preferred Tool"), {
+    .toggle(mutedText("lock_block_render_slot"), {
+      defaultValue: settings.block.lockBlockRenderSlot,
+      tooltip: tr("tip.lock_block_render_slot")
+    })
+    .toggle(mutedText("preferred_tool"), {
       defaultValue: settings.block.preferredTool,
-      tooltip: "Shows the recommended tool. Choose text or the tiered item icon in Style Settings."
+      tooltip: tr("tip.preferred_tool_toggle")
     })
-    .toggle(mutedText("Tool Tier"), {
+    .toggle(mutedText("tool_tier"), {
       defaultValue: settings.block.toolTier,
-      tooltip: "Shows the minimum tool tier as text. The preferred-tool item icon includes the tier."
+      tooltip: tr("tip.tool_tier")
     })
-    .toggle(mutedText("Location"), {
+    .toggle(mutedText("location"), {
       defaultValue: settings.block.location,
-      tooltip: "Shows the targeted block coordinates as X Y Z."
+      tooltip: tr("tip.location")
     })
-    .toggle(mutedText("Identifier"), {
+    .toggle(mutedText("identifier"), {
       defaultValue: settings.block.identifier,
-      tooltip: "Shows the full block type identifier."
+      tooltip: tr("tip.identifier_block")
     })
-    .toggle(mutedText("Block Tags"), {
+    .toggle(mutedText("block_tags"), {
       defaultValue: settings.block.blockTags,
-      tooltip: "Shows all tags found on the targeted block."
+      tooltip: tr("tip.block_tags")
     })
-    .toggle(mutedText("States"), {
+    .toggle(mutedText("states"), {
       defaultValue: settings.block.states,
-      tooltip: "Shows every state on the targeted block, one per line."
+      tooltip: tr("tip.states")
     })
-    .toggle(mutedText("Separators"), {
+    .toggle(mutedText("separators"), {
       defaultValue: settings.block.separators,
-      tooltip: "Shows divider lines between WAILA information sections."
+      tooltip: tr("tip.separators")
     });
 
   const result = await form.show(player);
@@ -366,7 +457,7 @@ async function openBlockSettingsMenu(player) {
 
   const [
     energyContainers, fluidContainers, gasContainers, overclockLevel,
-    machineStatus, containerPreview, blockRender, preferredTool, toolTier,
+    machineStatus, containerPreview, blockRender, lockBlockRenderSlot, preferredTool, toolTier,
     location, identifier, blockTags, states, separators,
   ] = result.formValues;
   setCoreSettings(player, {
@@ -378,6 +469,7 @@ async function openBlockSettingsMenu(player) {
       machineStatus: Boolean(machineStatus),
       containerPreview: Boolean(containerPreview),
       blockRender: Boolean(blockRender),
+      lockBlockRenderSlot: Boolean(lockBlockRenderSlot),
       preferredTool: Boolean(preferredTool),
       toolTier: Boolean(toolTier),
       location: Boolean(location),
@@ -388,118 +480,110 @@ async function openBlockSettingsMenu(player) {
     }
   });
 
-  sendMessage(player, "§aBlock settings updated.");
+  sendMessage(player, colored(UI.success, tr("block_settings_updated")));
 }
 
 async function openEntitySettingsMenu(player) {
   const settings = getCoreSettings(player);
   const form = new ModalFormData()
-    .title(`${UI.info}Entity Settings${UI.reset}`)
-    .toggle(infoLabel("Entity Render"), {
+    .title(infoLabel("entity_settings"))
+    .toggle(infoLabel("entity_render"), {
       defaultValue: settings.entity.entityRender,
-      tooltip: "Shows the targeted entity render next to the WAILA text.",
+      tooltip: tr("tip.entity_render"),
     })
-    .toggle(mutedText("Health"), {
+    .toggle(mutedText("health"), {
       defaultValue: settings.entity.health,
-      tooltip:
-        "Shows health with full, half, empty, and condition-aware heart glyphs.",
+      tooltip: tr("tip.health"),
     })
-    .slider(mutedText("Heart Bar Limit"), 20, 200, {
+    .slider(mutedText("heart_bar_limit"), 20, 200, {
       defaultValue: settings.entity.maxHeartDisplayHealth,
       valueStep: 2,
-      tooltip:
-        "Maximum health points rendered as a full heart bar. Above it, Insight uses one heart plus current/max values.",
+      tooltip: tr("tip.heart_bar_limit"),
     })
-    .toggle(mutedText("Effect Hearts"), {
+    .toggle(mutedText("effect_hearts"), {
       defaultValue: settings.entity.effectHearts,
-      tooltip:
-        "Changes hearts for fire, poison, wither, and freezing when the matching state is available.",
+      tooltip: tr("tip.effect_hearts"),
     })
-    .toggle(mutedText("Taming and Owner"), {
+    .toggle(mutedText("taming_and_owner"), {
       defaultValue: settings.entity.tamingInfo,
-      tooltip: "Shows taming status, ownership, and ways to tame wild mobs.",
+      tooltip: tr("tip.taming_and_owner"),
     })
-    .toggle(mutedText("Mount Details"), {
+    .toggle(mutedText("mount_details"), {
       defaultValue: settings.entity.mountDetails,
-      tooltip: "Sneak while looking at a mount to inspect its available attributes and equipment.",
+      tooltip: tr("tip.mount_details"),
     })
-    .toggle(mutedText("Tamed Hearts"), {
+    .toggle(mutedText("tamed_hearts"), {
       defaultValue: settings.entity.tamedHearts,
-      tooltip:
-        "Uses special hearts for entities confirmed as tamed.",
+      tooltip: tr("tip.tamed_hearts"),
     })
-    .toggle(mutedText("Absorption"), {
+    .toggle(mutedText("absorption"), {
       defaultValue: settings.entity.absorption,
-      tooltip:
-        "Shows absorption hearts when the target exposes a positive absorption value.",
+      tooltip: tr("tip.absorption"),
     })
-    .toggle(mutedText("Hunger"), {
+    .toggle(mutedText("hunger"), {
       defaultValue: settings.entity.hunger,
-      tooltip: "Shows the hunger bar for targeted players.",
+      tooltip: tr("tip.hunger"),
     })
-    .toggle(mutedText("Saturation Overlay"), {
+    .toggle(mutedText("saturation_overlay"), {
       defaultValue: settings.entity.saturation,
-      tooltip:
-        "Composes available saturation into the targeted player's hunger glyphs.",
+      tooltip: tr("tip.saturation_overlay"),
     })
-    .toggle(mutedText("Armor"), {
+    .toggle(mutedText("armor"), {
       defaultValue: settings.entity.armor,
-      tooltip:
-        "Shows armor glyphs when the target exposes armor through its equippable or armor component.",
+      tooltip: tr("tip.armor"),
     })
-    .toggle(mutedText("Air Supply"), {
+    .toggle(addonLabel("target_soul_gauge"), {
+      defaultValue: settings.entity.soulGauge,
+      tooltip: tr("tip.target_soul_gauge"),
+    })
+    .toggle(mutedText("air_supply"), {
       defaultValue: settings.entity.air,
-      tooltip:
-        "Shows bubble glyphs while a breathable target has less than its maximum air supply.",
+      tooltip: tr("tip.air_supply"),
     })
-    .toggle(mutedText("Attack Damage"), {
+    .toggle(mutedText("attack_damage"), {
       defaultValue: settings.entity.attackDamage,
-      tooltip:
-        "Shows attack damage when the matching API component and glyph exist.",
+      tooltip: tr("tip.attack_damage"),
     })
-    .toggle(mutedText("Movement Speed"), {
+    .toggle(mutedText("movement_speed"), {
       defaultValue: settings.entity.movementSpeed,
-      tooltip: "Shows walking and swimming speed. Hidden by default.",
+      tooltip: tr("tip.movement_speed"),
     })
-    .toggle(mutedText("Glyph Effects"), {
+    .toggle(mutedText("glyph_effects"), {
       defaultValue: settings.entity.effects,
-      tooltip:
-        "Shows active effects only when emojis.txt defines a matching glyph.",
+      tooltip: tr("tip.glyph_effects"),
     })
-    .slider(mutedText("Visible Effects"), 1, 10, {
+    .slider(mutedText("visible_effects"), 1, 10, {
       defaultValue: settings.entity.maxVisibleEffects,
       valueStep: 1,
-      tooltip: "Maximum number of mapped effect glyphs shown at once.",
+      tooltip: tr("tip.visible_effects"),
     })
-    .toggle(mutedText("Hostile"), {
+    .toggle(mutedText("hostile"), {
       defaultValue: settings.entity.hostile,
-      tooltip:
-        "Shows whether Insight detects the entity as hostile from type families or attack components.",
+      tooltip: tr("tip.hostile"),
     })
-    .toggle(mutedText("Special Info"), {
+    .toggle(mutedText("special_info"), {
       defaultValue: settings.entity.specialInfo,
-      tooltip:
-        "Shows extra data for supported entity types, such as villager jobs.",
+      tooltip: tr("tip.special_info"),
     })
-    .toggle(mutedText("Identifier"), {
+    .toggle(mutedText("identifier"), {
       defaultValue: settings.entity.identifier,
-      tooltip: "Shows the full entity type identifier.",
+      tooltip: tr("tip.identifier_entity"),
     })
-    .toggle(mutedText("Type Families"), {
+    .toggle(mutedText("type_families"), {
       defaultValue: settings.entity.typeFamilies,
-      tooltip: "Shows all type families found on the targeted entity.",
+      tooltip: tr("tip.type_families"),
     })
-    .toggle(mutedText("Tags"), {
+    .toggle(mutedText("tags"), {
       defaultValue: settings.entity.tags,
-      tooltip: "Shows all runtime tags found on the targeted entity.",
+      tooltip: tr("tip.tags"),
     })
-    .toggle(mutedText("Properties"), {
+    .toggle(mutedText("properties"), {
       defaultValue: settings.entity.properties,
-      tooltip: "Shows normal entity properties, not dynamic properties.",
+      tooltip: tr("tip.properties"),
     })
-    .toggle(mutedText("Separators"), {
+    .toggle(mutedText("separators"), {
       defaultValue: settings.entity.separators,
-      tooltip: "Shows divider lines between WAILA information sections.",
+      tooltip: tr("tip.separators"),
     });
 
   const result = await form.show(player);
@@ -519,6 +603,7 @@ async function openEntitySettingsMenu(player) {
     hunger,
     saturation,
     armor,
+    soulGauge,
     air,
     attackDamage,
     movementSpeed,
@@ -545,6 +630,7 @@ async function openEntitySettingsMenu(player) {
       hunger: Boolean(hunger),
       saturation: Boolean(saturation),
       armor: Boolean(armor),
+      soulGauge: Boolean(soulGauge),
       air: Boolean(air),
       attackDamage: Boolean(attackDamage),
       movementSpeed: Boolean(movementSpeed),
@@ -560,32 +646,121 @@ async function openEntitySettingsMenu(player) {
     },
   });
 
-  sendMessage(player, "§aEntity settings updated.");
+  sendMessage(player, colored(UI.success, tr("entity_settings_updated")));
+}
+
+function profileStatus(label, status) {
+  return { rawtext: [label, { text: "\n" }, colored(UI.info, status)] };
+}
+
+function profileName(slots, index) {
+  if (index === DEFAULT_HUD_PROFILE) return tr("profiles.default");
+  return slots[index] ? { text: slots[index].name } : tr("profiles.custom");
+}
+
+function showAppliedProfile(player, index) {
+  const { slots } = getHudProfileState(player);
+  const applied = applyHudProfile(player, index);
+  sendMessage(player, applied
+    ? colored(UI.success, tr("profiles.applied", { rawtext: [profileName(slots, index)] }))
+    : colored(UI.error, tr("profiles.apply_failed")));
+}
+
+async function openHudProfilesMenu(player) {
+  const { slots, active } = getHudProfileState(player);
+  const markActive = (label, index) => active === index
+    ? profileStatus(label, tr("profiles.in_use"))
+    : label;
+  const form = new ActionFormData()
+    .title(tr("profiles.title"))
+    .body(tr("profiles.body"))
+    .button(markActive(tr("profiles.default"), DEFAULT_HUD_PROFILE));
+  for (const [index, slot] of slots.entries()) {
+    const args = slot ? [String(index + 1), slot.name] : [String(index + 1)];
+    form.button(markActive(tr(slot ? "profiles.named_slot" : "profiles.empty_slot", args), index));
+  }
+  form.button(tr("back"));
+
+  const { canceled, selection } = await form.show(player);
+  if (canceled) return;
+  if (selection === 0) {
+    const result = await new ActionFormData()
+      .title(tr("profiles.default"))
+      .body(tr("profiles.default_info"))
+      .button(tr("profiles.apply"))
+      .button(tr("back"))
+      .show(player);
+    if (!result.canceled && result.selection === 0) showAppliedProfile(player, DEFAULT_HUD_PROFILE);
+    if (!result.canceled && result.selection === 1) await openHudProfilesMenu(player);
+  } else if (selection === slots.length + 1) {
+    await openCoreMenu(player);
+  } else if (Number.isInteger(selection) && selection >= 1 && selection <= slots.length) {
+    await openHudProfileSlot(player, selection - 1, slots[selection - 1]);
+  }
+}
+
+async function openHudProfileSlot(player, index, slot) {
+  const args = slot ? [String(index + 1), slot.name] : [String(index + 1)];
+  const form = new ActionFormData()
+    .title(tr(slot ? "profiles.named_slot" : "profiles.empty_slot", args));
+  const actions = slot ? ["apply", "replace", "rename"] : ["save"];
+  for (const action of actions) form.button(tr("profiles." + action));
+  form.button(tr("back"));
+
+  const { canceled, selection } = await form.show(player);
+  if (canceled) return;
+  const action = actions[selection];
+  if (!action) {
+    await openHudProfilesMenu(player);
+    return;
+  }
+  if (action === "apply") {
+    showAppliedProfile(player, index);
+    return;
+  }
+
+  let name = slot?.name;
+  if (action !== "replace") {
+    const result = await new ModalFormData()
+      .title(tr("profiles." + action))
+      .textField(tr("profiles.name"), tr("profiles.name_hint"), { defaultValue: name ?? "" })
+      .show(player);
+    if (result.canceled) return;
+    name = result.formValues?.[0];
+  }
+  const saved = saveHudProfile(player, index, name, action === "rename");
+  const message = saved ? action === "rename" ? "profiles.renamed" : "profiles.saved" : "profiles.failed";
+  sendMessage(player, colored(saved ? UI.success : UI.error, tr(message)));
 }
 
 export async function openCoreMenu(player) {
+  const { slots, active } = getHudProfileState(player);
   const form = new ActionFormData()
-    .title(`${UI.info}Dorios Insight Core${UI.reset}`)
-    .body(mutedText("Choose the personal settings group to edit."))
+    .title(infoLabel("dorios_insight_core"))
+    .body(mutedText("choose_the_personal_settings_group_to_edit"))
     .button(
-      `Main Settings\n${infoLabel("Core behavior and targeting")}`,
+      menuButton("main_settings", "core_behavior_and_targeting"),
       "textures/ui/icon_setting",
     )
     .button(
-      `HUD Features\n${infoLabel("Durability and mobile layouts")}`,
+      menuButton("hud_elements", "durability_armor_souls_and_saturation"),
       "textures/ui/icon_recipe_item",
     )
     .button(
-      `Block Settings\n${infoLabel("Tools, tiers, and tags")}`,
+      menuButton("block_settings", "tools_tiers_and_tags"),
       "textures/ui/category_icon_blocks",
     )
     .button(
-      `Entity Settings\n${infoLabel("Health, families, and tags")}`,
+      menuButton("entity_settings", "health_families_and_tags"),
       "textures/ui/icon_staffpicks",
     )
     .button(
-      `Style Settings\n${infoLabel("Panel style and font size")}`,
+      menuButton("style_settings", "waila_player_hud_and_entity_details"),
       "textures/ui/color_picker",
+    )
+    .button(
+      profileStatus(tr("profiles.title"), tr("profiles.current", { rawtext: [profileName(slots, active)] })),
+      "textures/ui/icon_book_writable",
     );
 
   const result = await form.show(player);
@@ -599,7 +774,7 @@ export async function openCoreMenu(player) {
   }
 
   if (result.selection === 1) {
-    await openHudFeaturesMenu(player);
+    await openHudElementsMenu(player);
     return;
   }
 
@@ -615,6 +790,8 @@ export async function openCoreMenu(player) {
 
   if (result.selection === 4) {
     await openStyleSettingsMenu(player);
+  } else if (result.selection === 5) {
+    await openHudProfilesMenu(player);
   }
 }
 

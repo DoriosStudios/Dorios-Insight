@@ -318,3 +318,17 @@ ui.dorios.insight.container.more=(ещё %1 стоп.)
 ui.dorios.insight.container.empty=Пусто
 item.dorios:insight_settings=§eНастройки Dorios' Insight
 tile.dorios:insight_settings.tooltip=§r§7Используйте, чтобы открыть меню настроек.\n§r§o§9@Dorios' Insight
+
+ui.dorios.insight.core.bars.title=Шкалы
+ui.dorios.insight.core.bars.detail=Опыт, локатор и дополнения
+ui.dorios.insight.core.bars.xp=Опыт
+ui.dorios.insight.core.bars.mana=Мана
+ui.dorios.insight.core.bars.souls=Души
+ui.dorios.insight.core.bars.insanity=Безумие
+ui.dorios.insight.core.bars.style=Стиль шкал
+ui.dorios.insight.core.bars.icons=Со значками
+ui.dorios.insight.core.bars.plain=Без значков
+ui.dorios.insight.core.bars.standalone=Показывать души над сытостью при отключённой шкале
+ui.dorios.insight.core.bars.limit=Выберите до трёх шкал. Без выбранных шкал используется стандартный интерфейс.
+ui.dorios.insight.core.bars.limit_error=Выбраны четыре шкалы. Снимите одну отметку для сохранения.
+ui.dorios.insight.core.bars.saved=Настройки шкал сохранены.
