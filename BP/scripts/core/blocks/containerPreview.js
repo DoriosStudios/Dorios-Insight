@@ -20,20 +20,28 @@ function inspectContainer(block, getContainerEntity) {
     const container = getInventory(block, getContainerEntity);
     if (!container) return [];
 
-    const items = [];
+    const groups = [];
+    const byType = new Map();
     const size = container.size;
-    let occupiedSlots = 0;
     if (container.emptySlotsCount !== size) {
       for (let index = 0; index < size; index++) {
         const item = container.getItem(index);
         if (!item || item.hasTag("utilitycraft:ui_element")) continue;
-        if (items.length < PREVIEW_STACK_LIMIT) items.push(item);
-        occupiedSlots++;
+        const candidates = byType.get(item.typeId) ?? [];
+        const group = candidates.find(entry => entry.item.isStackableWith(item));
+        if (group) group.amount += item.amount;
+        else {
+          const entry = { item, amount: item.amount };
+          candidates.push(entry);
+          byType.set(item.typeId, candidates);
+          groups.push(entry);
+        }
       }
     }
 
     const lines = [{ text: "\n§f" }, { translate: "ui.dorios.insight.container.contents" }];
-    const extra = occupiedSlots - items.length;
+    const items = groups.slice(0, PREVIEW_STACK_LIMIT);
+    const extra = groups.length - items.length;
     if (extra > 0) {
       lines.push({ text: " §7" }, {
         translate: "ui.dorios.insight.container.more",
@@ -43,8 +51,8 @@ function inspectContainer(block, getContainerEntity) {
     if (items.length === 0) {
       lines.push({ text: " §7" }, { translate: "ui.dorios.insight.container.empty" });
     }
-    for (const item of items) {
-      lines.push({ text: `\n§e${item.amount}× §f` }, getItemDisplayName(item));
+    for (const { item, amount } of items) {
+      lines.push({ text: `\n§e${amount}× §f` }, getItemDisplayName(item));
     }
     lines.push({ text: "§r" });
     return lines;

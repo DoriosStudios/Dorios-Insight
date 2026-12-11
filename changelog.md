@@ -1,3 +1,36 @@
+This update makes block inspection more useful while gathering resources, growing crops, and checking storage. It also adds layout recovery and improves WAILA rendering.
+
+## UI/UX
+
+- **WAILA**
+    - Added an indicator beside the recommended tool to show whether the held tool meets the block's collection requirements. Yellow confirmation marks supported hand collection when a different tool is recommended; uncertain cases use a caution icon.
+    - Added a hand icon for blocks without an identified preferred tool.
+    - Added growth percentages and harvest-ready hints for supported vanilla crops.
+    - Added readable information for honey, composting, cauldron contents and fill level, repeater delay, and comparator mode.
+    - Added lighting and power states for campfires, candles, copper bulbs, furnaces, redstone lamps, hoppers, levers, and buttons.
+    - Added redstone signal strength, farmland moisture, bookshelf occupancy, remaining cake slices, respawn anchor charges, and snow layer counts.
+    - Cauldron contents reuse vanilla translations and show water and potions as alternatives when the block state cannot distinguish them.
+    - Container previews combine stackable items and show up to three distinct groups, with a count of additional groups.
+    - Block previews scale with the selected font size and respond slightly to the amount of text, within bounded size ranges.
+- **HUD profiles**
+    - Added an action to undo the last layout application, including settings that were not saved to a profile.
+    - Profiles remain identified as active after manual edits and display a modified status. A separate action reapplies the saved profile.
+    - Shortened menu actions, restored default text colors, and marked active presets in dark green.
+- Added localized settings for held-tool compatibility, crop growth, and readable block states.
+
+## BUG FIXES
+
+- Fixed internal WAILA messages appearing as oversized text in the center of the screen.
+- Fixed saved profiles appearing inactive after settings were normalized or manually adjusted.
+
+## TECHNICAL CHANGES
+
+- Added a package compilation workflow with development and minified build options.
+
+Contributors: @Kauziin
+
+---
+
 # Dorios' Insight v1.2.5
 
 This update expands HUD customization, adds biome notifications and saved HUD profiles, and gives WAILA more controls for block previews and entity details.

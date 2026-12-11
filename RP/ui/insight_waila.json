@@ -244,7 +244,8 @@
                     "property_bag": {
                         "#current_title_text": "",
                         "#entity_id": "",
-                        "#waila_tool_texture": ""
+                        "#waila_tool_texture": "",
+                        "#waila_tool_status": "-"
                     },
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
@@ -267,37 +268,43 @@
                                 "layer": 5,
                                 "controls": [
                                     {
-                                        "block_display_panel": {
-                                            "type": "panel",
-                                            "size": [
-                                                32,
-                                                "100%sm"
-                                            ],
-                                            "max_size": [
-                                                "100%y",
-                                                "100%sm"
-                                            ],
-                                            "controls": [
-                                                {
-                                                    "capture_a@insight_waila.block_slot": {
-                                                        "$capture": "slot:a"
-                                                    }
-                                                },
-                                                {
-                                                    "capture_b@insight_waila.block_slot": {
-                                                        "$capture": "slot:b"
-                                                    }
-                                                }
-                                            ],
-                                            "bindings": [
-                                                {
-                                                    "binding_type": "view",
-                                                    "source_control_name": "display_background",
-                                                    "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
-                                                    "target_property_name": "#visible",
-                                                    "binding_condition": "always"
-                                                }
-                                            ]
+                                        "block_display_50@insight_waila.block_display": {
+                                            "$scale_id": 50,
+                                            "$render_size": ["20%y + 16px", "100%sm"],
+                                            "$render_min_size": [16, 16],
+                                            "$render_max_size": [24, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_75@insight_waila.block_display": {
+                                            "$scale_id": 75,
+                                            "$render_size": ["20%y + 20px", "100%sm"],
+                                            "$render_min_size": [20, 20],
+                                            "$render_max_size": [28, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_100@insight_waila.block_display": {
+                                            "$scale_id": 100,
+                                            "$render_size": ["20%y + 24px", "100%sm"],
+                                            "$render_min_size": [24, 24],
+                                            "$render_max_size": [32, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_125@insight_waila.block_display": {
+                                            "$scale_id": 125,
+                                            "$render_size": ["20%y + 28px", "100%sm"],
+                                            "$render_min_size": [28, 28],
+                                            "$render_max_size": [36, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_150@insight_waila.block_display": {
+                                            "$scale_id": 150,
+                                            "$render_size": ["20%y + 32px", "100%sm"],
+                                            "$render_min_size": [32, 32],
+                                            "$render_max_size": [40, "100%sm"]
                                         }
                                     },
                                     {
@@ -645,7 +652,12 @@
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "(#waila_payload - (%.222s * #waila_payload))",
+                            "source_property_name": "((%.223s * #waila_payload) - (%.222s * #waila_payload))",
+                            "target_property_name": "#waila_tool_status"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#waila_payload - (%.223s * #waila_payload))",
                             "target_property_name": "#waila_text"
                         },
                         {
@@ -688,7 +700,8 @@
                     "property_bag": {
                         "#current_title_text": "",
                         "#entity_id": "",
-                        "#waila_tool_texture": ""
+                        "#waila_tool_texture": "",
+                        "#waila_tool_status": "-"
                     },
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
@@ -711,37 +724,43 @@
                                 "layer": 5,
                                 "controls": [
                                     {
-                                        "block_display_panel": {
-                                            "type": "panel",
-                                            "size": [
-                                                32,
-                                                "100%sm"
-                                            ],
-                                            "max_size": [
-                                                "100%y",
-                                                "100%sm"
-                                            ],
-                                            "controls": [
-                                                {
-                                                    "capture_a@insight_waila.block_slot": {
-                                                        "$capture": "slot:a"
-                                                    }
-                                                },
-                                                {
-                                                    "capture_b@insight_waila.block_slot": {
-                                                        "$capture": "slot:b"
-                                                    }
-                                                }
-                                            ],
-                                            "bindings": [
-                                                {
-                                                    "binding_type": "view",
-                                                    "source_control_name": "display_background",
-                                                    "source_property_name": "((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b'))",
-                                                    "target_property_name": "#visible",
-                                                    "binding_condition": "always"
-                                                }
-                                            ]
+                                        "block_display_50@insight_waila.block_display": {
+                                            "$scale_id": 50,
+                                            "$render_size": ["20%y + 16px", "100%sm"],
+                                            "$render_min_size": [16, 16],
+                                            "$render_max_size": [24, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_75@insight_waila.block_display": {
+                                            "$scale_id": 75,
+                                            "$render_size": ["20%y + 20px", "100%sm"],
+                                            "$render_min_size": [20, 20],
+                                            "$render_max_size": [28, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_100@insight_waila.block_display": {
+                                            "$scale_id": 100,
+                                            "$render_size": ["20%y + 24px", "100%sm"],
+                                            "$render_min_size": [24, 24],
+                                            "$render_max_size": [32, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_125@insight_waila.block_display": {
+                                            "$scale_id": 125,
+                                            "$render_size": ["20%y + 28px", "100%sm"],
+                                            "$render_min_size": [28, 28],
+                                            "$render_max_size": [36, "100%sm"]
+                                        }
+                                    },
+                                    {
+                                        "block_display_150@insight_waila.block_display": {
+                                            "$scale_id": 150,
+                                            "$render_size": ["20%y + 32px", "100%sm"],
+                                            "$render_min_size": [32, 32],
+                                            "$render_max_size": [40, "100%sm"]
                                         }
                                     },
                                     {
@@ -1089,7 +1108,12 @@
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "(#waila_payload - (%.222s * #waila_payload))",
+                            "source_property_name": "((%.223s * #waila_payload) - (%.222s * #waila_payload))",
+                            "target_property_name": "#waila_tool_status"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#waila_payload - (%.223s * #waila_payload))",
                             "target_property_name": "#waila_text"
                         },
                         {
@@ -1116,7 +1140,10 @@
     },
     "preferred_tool_icon": {
         "type": "panel",
-        "size": [16, 12],
+        "size": [
+            30,
+            12
+        ],
         "bindings": [
             {
                 "binding_type": "view",
@@ -1128,9 +1155,121 @@
         ],
         "controls": [
             {
+                "yes": {
+                    "type": "image",
+                    "size": [
+                        10,
+                        10
+                    ],
+                    "offset": [
+                        -15,
+                        1
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "texture": "textures/ui/confirm",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "display_background",
+                            "source_property_name": "(#waila_tool_status = 'y')",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "no": {
+                    "type": "image",
+                    "size": [
+                        10,
+                        10
+                    ],
+                    "offset": [
+                        -15,
+                        1
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "texture": "textures/ui/cancel",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "display_background",
+                            "source_property_name": "(#waila_tool_status = 'n')",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "unknown": {
+                    "type": "image",
+                    "size": [
+                        10,
+                        10
+                    ],
+                    "offset": [
+                        -15,
+                        1
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "texture": "textures/ui/Caution",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "display_background",
+                            "source_property_name": "(#waila_tool_status = 'u')",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "hand": {
+                    "type": "image",
+                    "size": [
+                        10,
+                        10
+                    ],
+                    "offset": [
+                        -15,
+                        1
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "texture": "textures/insight/confirm_recommended",
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "display_background",
+                            "source_property_name": "(#waila_tool_status = 'h')",
+                            "target_property_name": "#visible",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            },
+            {
+                "gap": {
+                    "type": "panel",
+                    "size": [
+                        3,
+                        12
+                    ]
+                }
+            },
+            {
                 "tool": {
                     "type": "image",
-                    "size": [12, 12],
+                    "size": [
+                        12,
+                        12
+                    ],
                     "fill": true,
                     "anchor_from": "top_right",
                     "anchor_to": "top_right",
@@ -1209,12 +1348,38 @@
             }
         ]
     },
+    "block_display": {
+        "type": "panel",
+        "size": "$render_size",
+        "min_size": "$render_min_size",
+        "max_size": "$render_max_size",
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "controls": [
+            {
+                "capture_a@insight_waila.block_slot": {
+                    "$capture": "slot:a"
+                }
+            },
+            {
+                "capture_b@insight_waila.block_slot": {
+                    "$capture": "slot:b"
+                }
+            }
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "display_background",
+                "source_property_name": "(((#waila_meta = 'slot:a') or (#waila_meta = 'slot:b')) and (#waila_font_scale_id = $scale_id))",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ]
+    },
     "block_slot": {
         "type": "collection_panel",
-        "size": [
-            "100% - 4px",
-            "100%x"
-        ],
+        "size": ["100% - 4px", "100%x"],
         "anchor_from": "center",
         "anchor_to": "center",
         "$hotbar_collection_name": "hotbar_items",

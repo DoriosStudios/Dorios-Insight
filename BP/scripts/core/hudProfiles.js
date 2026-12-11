@@ -1,4 +1,4 @@
-import { getCoreSettings, getDefaultCoreSettings, setCoreSettings } from "./globalPlayerInterval.js";
+import { getCoreSettings, getDefaultCoreSettings, setCoreSettings, normalizeSettings } from "./globalPlayerInterval.js";
 
 const PROFILE_PROPERTY = "insight:hud_profiles";
 const HUD_PROFILE_SLOTS = 3;
@@ -22,7 +22,9 @@ function readProfiles(player) {
     return typeof slot?.name === "string" && slot.settings &&
       typeof slot.settings === "object" && !Array.isArray(slot.settings) ? slot : null;
   });
-  return { version: 1, slots, activeSlot: saved.length ? data.activeSlot : undefined };
+  const previous = data?.previous?.settings && typeof data.previous.settings === "object" &&
+    !Array.isArray(data.previous.settings) ? data.previous : undefined;
+  return { version: 1, slots, activeSlot: saved.length ? data.activeSlot : undefined, previous };
 }
 
 function writeProfiles(player, data) {
@@ -34,26 +36,33 @@ function writeProfiles(player, data) {
   }
 }
 
-function matchesProfile(current, snapshot) {
-  // Compare fields that were actually saved, including profiles made before new HUD options existed.
-  const sections = Object.entries(displaySettings(snapshot))
-    .flatMap(([section, values]) => Object.entries(values ?? {}).map(([key, value]) => [section, key, value]));
-  return sections.length > 0 && sections.every(([section, key, value]) => current[section][key] === value);
+function resolvedSettings(player, current, snapshot) {
+  // Apply the same migration/clamping as the live settings. Retired fields must
+  // not make an applied older profile appear different forever.
+  return normalizeSettings({
+    main: { ...current.main, ...snapshot.main },
+    block: { ...current.block, ...snapshot.block },
+    entity: { ...current.entity, ...snapshot.entity },
+  }, player);
+}
+
+function matchesProfile(player, current, snapshot) {
+  const expected = displaySettings(resolvedSettings(player, current, snapshot));
+  return Object.entries(expected).every(([section, values]) =>
+    Object.entries(values).every(([key, value]) => current[section][key] === value));
 }
 
 export function getHudProfileState(player) {
-  const { slots, activeSlot } = readProfiles(player);
+  const { slots, activeSlot, previous } = readProfiles(player);
   const current = getCoreSettings(player);
-  let active;
-  if (Number.isInteger(activeSlot) && slots[activeSlot] && matchesProfile(current, slots[activeSlot].settings)) {
-    active = activeSlot;
-  } else if (matchesProfile(current, getDefaultCoreSettings(player))) {
-    active = DEFAULT_HUD_PROFILE;
-  } else {
-    const matching = slots.findIndex(slot => slot && matchesProfile(current, slot.settings));
+  // Keep the selected profile's identity when the user changes an option.
+  let active = Number.isInteger(activeSlot) && slots[activeSlot] ? activeSlot : DEFAULT_HUD_PROFILE;
+  if (activeSlot === undefined) {
+    const matching = slots.findIndex(slot => slot && matchesProfile(player, current, slot.settings));
     if (matching >= 0) active = matching;
   }
-  return { slots, active };
+  const baseline = active === DEFAULT_HUD_PROFILE ? getDefaultCoreSettings(player) : slots[active].settings;
+  return { slots, active, modified: !matchesProfile(player, current, baseline), canRestore: Boolean(previous) };
 }
 
 export function saveHudProfile(player, index, name, rename = false) {
@@ -71,15 +80,32 @@ export function saveHudProfile(player, index, name, rename = false) {
 
 export function applyHudProfile(player, index) {
   const data = readProfiles(player);
+  let next;
   if (index === DEFAULT_HUD_PROFILE) {
-    setCoreSettings(player, displaySettings(getDefaultCoreSettings(player)));
-    data.activeSlot = undefined;
+    next = displaySettings(getDefaultCoreSettings(player));
   } else {
     const slot = Number.isInteger(index) ? data.slots[index] : undefined;
     if (!slot) return false;
-    setCoreSettings(player, displaySettings(slot.settings));
-    data.activeSlot = index;
+    next = displaySettings(slot.settings);
   }
-  writeProfiles(player, data);
+  const current = getCoreSettings(player);
+  // Applying an already active layout must not discard a useful undo snapshot.
+  if (!matchesProfile(player, current, next)) {
+    data.previous = { settings: displaySettings(current), activeSlot: data.activeSlot };
+  }
+  data.activeSlot = index;
+  if (!writeProfiles(player, data)) return false;
+  setCoreSettings(player, displaySettings(resolvedSettings(player, current, next)));
+  return true;
+}
+
+export function restorePreviousHudProfile(player) {
+  const data = readProfiles(player);
+  if (!data.previous) return false;
+  const previous = data.previous;
+  data.previous = undefined;
+  data.activeSlot = previous.activeSlot;
+  if (!writeProfiles(player, data)) return false;
+  setCoreSettings(player, displaySettings(previous.settings));
   return true;
 }

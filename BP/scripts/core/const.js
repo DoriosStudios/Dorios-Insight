@@ -94,6 +94,9 @@ export const WAILA_ARMOR_BAR_STYLES = [
  * @property {boolean} overclockLevel
  * @property {boolean} machineStatus
  * @property {boolean} containerPreview
+ * @property {boolean} heldTool
+ * @property {boolean} cropGrowth
+ * @property {boolean} contextStates
  * @property {boolean} blockRender
  * @property {boolean} lockBlockRenderSlot
  * @property {boolean} preferredTool
@@ -183,6 +186,9 @@ export const DEFAULT_CORE_SETTINGS = {
     overclockLevel: false,
     machineStatus: true,
     containerPreview: false,
+    heldTool: true,
+    cropGrowth: true,
+    contextStates: true,
     blockRender: true,
     lockBlockRenderSlot: false,
     preferredTool: true,

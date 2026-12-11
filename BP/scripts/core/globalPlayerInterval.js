@@ -164,6 +164,9 @@ function normalizeBlockSettings(settings = {}) {
         overclockLevel: block.overclockLevel === true,
         machineStatus: block.machineStatus !== false,
         containerPreview: block.containerPreview === true,
+        heldTool: block.heldTool !== false,
+        cropGrowth: block.cropGrowth !== false,
+        contextStates: block.contextStates !== false,
         blockRender: block.blockRender !== false,
         lockBlockRenderSlot: block.lockBlockRenderSlot === true,
         preferredTool: typeof block.preferredTool === "boolean" ? block.preferredTool : DEFAULT_CORE_SETTINGS.block.preferredTool,
@@ -256,7 +259,7 @@ function normalizeEntitySettings(settings = {}) {
  * @param {Partial<CoreSettings> | Record<string, unknown>} [settings]
  * @returns {CoreSettings}
  */
-function normalizeSettings(settings = {}, player) {
+export function normalizeSettings(settings = {}, player) {
     return {
         main: normalizeMainSettings(settings, player),
         block: normalizeBlockSettings(settings),
@@ -444,7 +447,7 @@ function normalizeRawtextParts(parts) {
  * @param {Array<object>} parts
  * @param {MainSettings} mainSettings
  */
-function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "") {
+function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "", toolStatus = "-") {
     const rawtext = normalizeRawtextParts(parts);
 
     if (!rawtext.length) {
@@ -457,12 +460,12 @@ function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "") 
     const metaField = String(meta || "default:")
         .slice(0, WAILA_META_FIELD_LENGTH)
         .padEnd(WAILA_META_FIELD_LENGTH, "~");
-    const toolTexture = toolIcon ? `textures/items/${toolIcon}` : "";
+    const toolTexture = toolIcon ? (toolIcon.startsWith("textures/") ? toolIcon : `textures/items/${toolIcon}`) : "";
     const toolField = toolTexture.slice(0, WAILA_TOOL_TEXTURE_FIELD_LENGTH).padEnd(WAILA_TOOL_TEXTURE_FIELD_LENGTH, "~");
 
     return {
         rawtext: [
-            { text: `${buildWailaRoute(mainSettings)}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${metaField}${sourceField}${toolField}` },
+            { text: `${buildWailaRoute(mainSettings)}${buildStyleTextureField(mainSettings)}${buildFontScaleField(mainSettings)}${metaField}${sourceField}${toolField}${toolStatus}` },
             ...rawtext
         ]
     };
@@ -491,9 +494,9 @@ function sendTargetMessage(player, settings, state) {
         const preview = showContainerPreview
             ? { cache: state.containerPreview ??= {}, tick: system.currentTick }
             : undefined;
-        const { rawtext, toolIcon } = composeBlockTarget(target.block, settings.block, preview);
+        const { rawtext, toolIcon, toolStatus } = composeBlockTarget(target.block, settings.block, preview, player);
         const source = resolveNamespaceLabel(target.block.typeId);
-        const message = meta => buildWailaRawMessage(rawtext, settings.main, meta, source, toolIcon);
+        const message = meta => buildWailaRawMessage(rawtext, settings.main, meta, source, toolIcon, toolStatus);
         let pick;
         if (settings.block.blockRender) {
             try { pick = pickBlockItem(target.block, state); } catch { /* The block label is still available. */ }

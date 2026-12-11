@@ -5,7 +5,8 @@ import { getGasLines } from "./gasContainers.js";
 import { getOverclockLine } from "./overclockLevel.js";
 import { getMachineStatusLines } from "./machineStatus.js";
 import { getContainerPreviewLines } from "./containerPreview.js";
-import { getBlockToolRequirements, getPreferredToolIcon } from "./preferredTool.js";
+import { getBlockToolRequirements, getPreferredToolIcon, getHeldToolStatus } from "./preferredTool.js";
+import { getBlockContextLines } from "./contextInfo.js";
 
 /**
  * @typedef {object} RawTextPart
@@ -157,7 +158,7 @@ function findBlockContainerEntity(block) {
  * @param {{cache: {key?: string, nextRefresh?: number, lines?: RawTextPart[]}, tick: number}} [preview]
  * @returns {{rawtext: RawTextPart[], toolIcon: string}}
  */
-export function composeBlockTarget(block, settings = {}, preview) {
+export function composeBlockTarget(block, settings = {}, preview, player) {
   const blockTags = getBlockTags(block);
   const tagSet = new Set(blockTags);
   const rawtext = [{ text: "§f" }, ...getBlockName(block)];
@@ -201,6 +202,7 @@ export function composeBlockTarget(block, settings = {}, preview) {
   }
 
   pushSection(rawtext, containerDetails, settings.separators !== false);
+  pushSection(rawtext, getBlockContextLines(block, settings), settings.separators !== false);
 
   if (preview && settings.containerPreview === true) {
     pushSection(rawtext, getContainerPreviewLines(block, getContainerEntity, preview), settings.separators !== false);
@@ -208,11 +210,13 @@ export function composeBlockTarget(block, settings = {}, preview) {
 
   const details = [];
   let toolIcon = "";
+  let toolStatus = "-";
 
-  if (settings.preferredTool || settings.toolTier) {
+  if (settings.preferredTool || settings.toolTier || settings.heldTool) {
     const requirements = getBlockToolRequirements(block?.typeId, tagSet);
     const { tools, tier } = requirements;
-    if (settings.preferredTool && settings.preferredToolDisplayStyle === "icon") {
+    if (settings.heldTool) toolStatus = getHeldToolStatus(requirements, player);
+    if (settings.heldTool || (settings.preferredTool && settings.preferredToolDisplayStyle === "icon")) {
       toolIcon = getPreferredToolIcon(requirements);
     }
 
@@ -261,5 +265,5 @@ export function composeBlockTarget(block, settings = {}, preview) {
     }
   }
 
-  return { rawtext, toolIcon };
+  return { rawtext, toolIcon, toolStatus };
 }

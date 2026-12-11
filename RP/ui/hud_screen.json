@@ -193,7 +193,10 @@
     "hud_title_text": {
         "type": "stack_panel",
         "orientation": "vertical",
-        "offset": [0, -19],
+        "offset": [
+            0,
+            -19
+        ],
         "layer": 1,
         "alpha": "@hud.anim_title_text_alpha_in",
         "propagate_alpha": true,
@@ -240,14 +243,29 @@
                                 ],
                                 "shadow": "$show_shadow",
                                 "text_alignment": "center",
-                                "offset": [0, 6],
+                                "offset": [
+                                    0,
+                                    6
+                                ],
                                 "bindings": [
                                     {
                                         "binding_name": "#hud_title_text_string",
-                                        "binding_name_override": "#text",
-                                        "binding_type": "global"
+                                        "binding_type": "global",
+                                        "binding_condition": "always",
+                                        "binding_name_override": "#text"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text))",
+                                        "target_property_name": "#visible",
+                                        "binding_condition": "always"
                                     }
-                                ]
+                                ],
+                                "size": [
+                                    "default",
+                                    "default"
+                                ],
+                                "visible": false
                             }
                         }
                     ],
@@ -255,11 +273,12 @@
                     "bindings": [
                         {
                             "binding_name": "#hud_title_text_string",
+                            "binding_type": "global",
                             "binding_condition": "always"
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and (not (('%.14s' * #hud_title_text_string) = 'insight_biome:')))",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
                             "target_property_name": "#visible",
                             "binding_condition": "always"
                         }
@@ -281,7 +300,10 @@
                                     "100%sm + 20px",
                                     "100%sm + 5px"
                                 ],
-                                "offset": [0, 16],
+                                "offset": [
+                                    0,
+                                    16
+                                ],
                                 "texture": "textures/ui/hud_tip_text_background",
                                 "variables": [
                                     {
@@ -328,14 +350,34 @@
                                 "shadow": "$show_shadow",
                                 "alpha": "$anim_type",
                                 "text_alignment": "center",
-                                "offset": [1, 19],
+                                "offset": [
+                                    1,
+                                    19
+                                ],
                                 "bindings": [
                                     {
                                         "binding_name": "#hud_subtitle_text_string",
-                                        "binding_name_override": "#text",
-                                        "binding_type": "global"
+                                        "binding_type": "global",
+                                        "binding_condition": "always",
+                                        "binding_name_override": "#text"
+                                    },
+                                    {
+                                        "binding_name": "#hud_title_text_string",
+                                        "binding_type": "global",
+                                        "binding_condition": "always"
+                                    },
+                                    {
+                                        "binding_type": "view",
+                                        "source_property_name": "(((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string)) and ((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text)))",
+                                        "target_property_name": "#visible",
+                                        "binding_condition": "always"
                                     }
-                                ]
+                                ],
+                                "size": [
+                                    "default",
+                                    "default"
+                                ],
+                                "visible": false
                             }
                         }
                     ],
@@ -343,11 +385,12 @@
                     "bindings": [
                         {
                             "binding_name": "#hud_title_text_string",
+                            "binding_type": "global",
                             "binding_condition": "always"
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and (not (('%.14s' * #hud_title_text_string) = 'insight_biome:')))",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
                             "target_property_name": "#visible",
                             "binding_condition": "always"
                         }
@@ -355,8 +398,20 @@
                 }
             }
         ],
-        "$insight_title_input": "$title_text",
-        "visible": "((not ($insight_title_input = '')) and (($insight_title_input - 'insight_waila:') = $insight_title_input) and (($insight_title_input - 'insight_hud:') = $insight_title_input) and (($insight_title_input - 'ds:insight:statscore:') = $insight_title_input) and (($insight_title_input - 'ds:insight:effects:v1:') = $insight_title_input) and (($insight_title_input - 'ds:insight:deposit:v1:') = $insight_title_input) and (($insight_title_input - 'ds:insight:actionbar_secondary:') = $insight_title_input) and (($insight_title_input - 'insight_vitals:') = $insight_title_input) and (not (('%.14s' * $insight_title_input) = 'insight_biome:')))"
+        "visible": false,
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_type": "global",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
+                "target_property_name": "#visible",
+                "binding_condition": "always"
+            }
+        ]
     },
     "centered_gui_elements_at_bottom_middle/armor_rend": {
         "ignored": true

@@ -23,9 +23,10 @@ let initialized = false;
 
 function normalizeTitle(namespace, payload) {
     if (payload && typeof payload === "object") {
-        return payload;
+        const parts = Array.isArray(payload.rawtext) ? payload.rawtext : [payload];
+        if (typeof parts[0]?.text === "string" && parts[0].text.startsWith(namespace)) return payload;
+        return { rawtext: [{ text: namespace }, ...parts] };
     }
-
     const text = String(payload ?? "");
     return text.startsWith(namespace) ? text : `${namespace}${text}`;
 }
@@ -71,6 +72,7 @@ export function sendLatchedPair(player, namespace, title, subtitle, options = {}
         return;
     }
 
+    title = normalizeTitle(namespace, title);
     const now = system.currentTick;
     const lastForPlayer = lastByPlayer.get(player.id) ?? new Map();
     const nextTitleKey = titleKey(title);
@@ -197,14 +199,12 @@ export function initializeTitleBus() {
             if (!queue.length) {
                 pendingByPlayer.delete(playerId);
             }
-            const options = { ...TITLE_OPTIONS };
-            if (entry.subtitle !== undefined) {
-                options.subtitle = entry.subtitle ?? "";
-            }
+            // Internal channels must not inherit an entity ID or a previous player subtitle.
+            const options = { ...TITLE_OPTIONS, subtitle: entry.subtitle ?? "" };
 
             try {
                 if (entry.prepareTitle) nextSlotCaptureByPlayer.set(playerId, tick + SLOT_CAPTURE_HOLD_TICKS + 1);
-                const title = entry.prepareTitle ? entry.prepareTitle() : entry.title;
+                const title = normalizeTitle(entry.namespace, entry.prepareTitle ? entry.prepareTitle() : entry.title);
                 entry.player.onScreenDisplay.setTitle(title, options);
             } catch {
                 // UI may not be available on this tick.

@@ -4,15 +4,15 @@ import { ARMOR_OVERFLOW_STYLES, getWailaPositionIndex, MAX_PROGRESS_BARS, PANEL_
 import { isProgressBarAvailable } from "./hud/progressBars.js";
 import { getStatsCoreInsightBridgeEnabled, setStatsCoreInsightBridgeEnabled } from "./hud/statsCoreActivity.js";
 import { getCoreSettings, setCoreSettings } from "./globalPlayerInterval.js";
-import { applyHudProfile, DEFAULT_HUD_PROFILE, getHudProfileState, saveHudProfile } from "./hudProfiles.js";
+import { applyHudProfile, DEFAULT_HUD_PROFILE, getHudProfileState, saveHudProfile, restorePreviousHudProfile } from "./hudProfiles.js";
 
 let initialized = false;
 const INSIGHT_SETTINGS_ITEM = "dorios:insight_settings";
 const INSIGHT_SETTINGS_GRANTED_TAG = "dorios:insight_settings_granted";
 
 const UI = {
-  info: "§8",
-  muted: "§7",
+  info: "",
+  muted: "",
   addon: "§g",
   success: "§a",
   error: "§c",
@@ -25,6 +25,7 @@ function tr(key, args) {
 }
 
 function colored(color, message) {
+  if (!color) return message;
   return { rawtext: [{ text: color }, message, { text: UI.reset }] };
 }
 
@@ -412,6 +413,9 @@ async function openBlockSettingsMenu(player) {
       defaultValue: settings.block.toolTier,
       tooltip: tr("tip.tool_tier")
     })
+    .toggle(mutedText("held_tool"), { defaultValue: settings.block.heldTool, tooltip: tr("tip.held_tool") })
+    .toggle(mutedText("crop_growth"), { defaultValue: settings.block.cropGrowth, tooltip: tr("tip.crop_growth") })
+    .toggle(mutedText("context_states"), { defaultValue: settings.block.contextStates, tooltip: tr("tip.context_states") })
     .toggle(mutedText("location"), {
       defaultValue: settings.block.location,
       tooltip: tr("tip.location")
@@ -460,6 +464,7 @@ async function openBlockSettingsMenu(player) {
 
   const [
     containerPreview, blockRender, preferredTool, toolTier,
+    heldTool, cropGrowth, contextStates,
     location, identifier, blockTags, states, separators,
     energyContainers, fluidContainers, gasContainers, overclockLevel, machineStatus,
   ] = result.formValues;
@@ -471,6 +476,9 @@ async function openBlockSettingsMenu(player) {
       overclockLevel: Boolean(overclockLevel),
       machineStatus: Boolean(machineStatus),
       containerPreview: Boolean(containerPreview),
+      heldTool: Boolean(heldTool),
+      cropGrowth: Boolean(cropGrowth),
+      contextStates: Boolean(contextStates),
       blockRender: Boolean(blockRender),
       preferredTool: Boolean(preferredTool),
       toolTier: Boolean(toolTier),
@@ -651,8 +659,8 @@ async function openEntitySettingsMenu(player) {
   sendMessage(player, colored(UI.success, tr("entity_settings_updated")));
 }
 
-function profileStatus(label, status) {
-  return { rawtext: [label, { text: "\n" }, colored(UI.info, status)] };
+function profileStatus(label, status, color = UI.muted) {
+  return { rawtext: [label, { text: "\n" }, colored(color, status)] };
 }
 
 function profileName(slots, index) {
@@ -669,23 +677,37 @@ function showAppliedProfile(player, index) {
 }
 
 async function openHudProfilesMenu(player) {
-  const { slots, active } = getHudProfileState(player);
+  const { slots, active, modified, canRestore } = getHudProfileState(player);
   const markActive = (label, index) => active === index
-    ? profileStatus(label, tr("profiles.in_use"))
-    : label;
-  const form = new ActionFormData()
-    .title(tr("profiles.title"))
-    .body(tr("profiles.body"))
-    .button(markActive(tr("profiles.default"), DEFAULT_HUD_PROFILE));
+    ? profileStatus(colored("§2", label), tr(modified ? "profiles.modified" : "profiles.in_use"), "§2") : label;
+  const form = new ActionFormData().title(tr("profiles.title")).body(tr("profiles.body"));
+  // Put recovery first so it does not disappear below the scroll viewport.
+  const actions = [{ kind: "restore" }];
+  form.button(profileStatus(tr("profiles.restore"),
+    tr(canRestore ? "profiles.restore_available" : "profiles.restore_empty")), "textures/ui/undoArrow");
+  if (modified) {
+    form.button(tr("profiles.revert"), "textures/ui/refresh_light");
+    actions.push({ kind: "revert" });
+  }
+  form.button(markActive(tr("profiles.default"), DEFAULT_HUD_PROFILE));
+  actions.push({ kind: "default" });
   for (const [index, slot] of slots.entries()) {
     const args = slot ? [String(index + 1), slot.name] : [String(index + 1)];
-    form.button(markActive(tr(slot ? "profiles.named_slot" : "profiles.empty_slot", args), index));
+    const label = tr(slot ? "profiles.named_slot" : "profiles.empty_slot", args);
+    form.button(markActive(slot ? label : colored(UI.muted, label), index));
+    actions.push({ kind: "slot", index });
   }
   form.button(tr("back"));
-
+  actions.push({ kind: "back" });
   const { canceled, selection } = await form.show(player);
   if (canceled) return;
-  if (selection === 0) {
+  const action = actions[selection];
+  if (action?.kind === "restore") {
+    const restored = restorePreviousHudProfile(player);
+    sendMessage(player, colored(restored ? UI.success : UI.error, tr(restored ? "profiles.restored" : "profiles.restore_failed")));
+  } else if (action?.kind === "revert") {
+    showAppliedProfile(player, active);
+  } else if (action?.kind === "default") {
     const result = await new ActionFormData()
       .title(tr("profiles.default"))
       .body(tr("profiles.default_info"))
@@ -694,10 +716,10 @@ async function openHudProfilesMenu(player) {
       .show(player);
     if (!result.canceled && result.selection === 0) showAppliedProfile(player, DEFAULT_HUD_PROFILE);
     if (!result.canceled && result.selection === 1) await openHudProfilesMenu(player);
-  } else if (selection === slots.length + 1) {
+  } else if (action?.kind === "back") {
     await openCoreMenu(player);
-  } else if (Number.isInteger(selection) && selection >= 1 && selection <= slots.length) {
-    await openHudProfileSlot(player, selection - 1, slots[selection - 1]);
+  } else if (action?.kind === "slot") {
+    await openHudProfileSlot(player, action.index, slots[action.index]);
   }
 }
 
@@ -736,7 +758,7 @@ async function openHudProfileSlot(player, index, slot) {
 }
 
 export async function openCoreMenu(player) {
-  const { slots, active } = getHudProfileState(player);
+  const { slots, active, modified } = getHudProfileState(player);
   const form = new ActionFormData()
     .title(infoLabel("dorios_insight_core"))
     .body(mutedText("choose_the_personal_settings_group_to_edit"))
@@ -761,7 +783,7 @@ export async function openCoreMenu(player) {
       "textures/ui/color_picker",
     )
     .button(
-      profileStatus(tr("profiles.title"), tr("profiles.current", { rawtext: [profileName(slots, active)] })),
+      profileStatus(tr("profiles.title"), tr(modified ? "profiles.current_modified" : "profiles.current", { rawtext: [profileName(slots, active)] })),
       "textures/ui/icon_book_writable",
     );
 
