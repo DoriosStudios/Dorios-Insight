@@ -47,6 +47,27 @@ function findPreview(container, record) {
     }
 }
 
+// A preview in an otherwise empty slot adds one artificial occupied slot.
+// If it displaced a saved plain stack, that slot was already occupied.
+export function getBlockPreviewExtraSlots(player, container) {
+    const saved = player.getDynamicProperty(MARKER);
+    if (!saved) return 0;
+    const record = JSON.parse(saved);
+    if (!record?.token || (record.type && !record.died)) return 0;
+    return findPreview(container, record) === undefined ? 0 : 1;
+}
+
+// Reconstruct the real inventory while the renderer borrows a slot.
+export function getPreviewReplacement(player, container) {
+    const saved = player.getDynamicProperty(MARKER);
+    if (!saved) return;
+    const record = JSON.parse(saved);
+    if (!record?.token) return;
+    const slot = findPreview(container, record);
+    if (slot === undefined) return;
+    return { slot, item: record.type && !record.died ? new ItemStack(record.type, record.amount) : undefined };
+}
+
 export function restoreBlockSlot(player, expected) {
     const saved = player.getDynamicProperty(MARKER);
     if (!saved || (expected && expected !== saved)) return;

@@ -1,6 +1,7 @@
 import { CHANNEL_HUD } from "../const.js";
+import { updateDurabilityWarnings } from "./durabilityWarning.js";
 import { defineSchema, encodePayload } from "../uiDataEncoder.js";
-import { sendLatchedTitle } from "../titleBus.js";
+import { sendLatchedTitle, sendLatchedPair } from "../titleBus.js";
 import { announceSoulHud, EMPTY_VITALS, encodeVitals, readHeartLayout, VITALS_CHANNEL } from "./playerVitals.js";
 
 const EMPTY_DURABILITY_DATA = {
@@ -193,6 +194,7 @@ function collectDurabilityData(player) {
     const maxParts = splitTwoDigitPairs(max);
 
     return {
+        current, max,
         durPercent: percent,
         durVisible: 1,
         durCurHi: currentParts.hi,
@@ -281,21 +283,24 @@ function readArmorOverflow(equippable) {
     }
 }
 
-function encodeEquipmentData(equippable, settings) {
+function encodeEquipmentData(equippable, settings, captions) {
     return EQUIPMENT_SLOT_CONFIGS.map((config) => {
         const slot = shouldShowEquipmentSlot(config, settings)
             ? collectEquipmentSlotData(equippable, config)
             : HIDDEN_EQUIPMENT_SLOT_DATA;
+        if (config.key === "offhand") captions.push(handCaption(slot.current, slot.max, settings.offhandStyle, settings.handColors));
+        // The native offhand bar has three digits. Its caption retains exact points.
+        const scale = config.key === "offhand" && slot.max > 999 ? 999 / slot.max : 1;
         return [
             config.delimiter,
             encodeFixedNumber(slot.icon, 2),
-            encodeFixedNumber(slot.current, 3),
-            encodeFixedNumber(slot.max, 3)
+            encodeFixedNumber(slot.current * scale, 3),
+            encodeFixedNumber(slot.max * scale, 3)
         ].join("");
     }).join("");
 }
 
-function encodeDurabilityData(data) {
+export function encodeDurabilityData(data) {
     const fullPayload = encodePayload(HUD_SCHEMAS, data, CHANNEL_HUD);
     return fullPayload.slice(0, -CHANNEL_HUD.length);
 }
@@ -304,11 +309,30 @@ function encodeArmorRow(points) {
     return Math.max(0, Math.min(20, points));
 }
 
+// Subtitle: top, bottom and side per hand. Each 12-character ASCII field
+// starts with a color code and ends in padding. The title layout stays fixed.
+export function handCaption(current, max, style, colors) {
+    if (!max) return "~".repeat(36);
+    const ratio = current * 100 / max;
+    const color = !colors ? "f" : ratio >= 60 ? "a" : ratio >= 45 ? "e" :
+        ratio >= 30 ? "6" : ratio >= 15 ? "c" : "4";
+    const percent = (ratio > 0 && ratio < 1 ? "<1" : Math.floor(ratio)) + "%";
+    const value = color + current;
+    const rows = style === "current" ? ["", value, ""] :
+        style === "both" ? [value, color + percent, ""] :
+        style === "percent" ? ["", color + percent, ""] :
+        style === "side" ? [value, "", "f" + max] :
+        style === "inline" && String(max).length <= 5 ? ["", value + "/" + max, ""] :
+        [value, "f" + max, ""];
+    return rows.map(text => text.padEnd(12, "~").slice(0, 12)).join("");
+}
+
 export function updateDurabilityIndicator(player, settings = {}) {
     const showArmorOverflow = settings.enabled !== false && settings.armorOverflow !== false;
     const equippable = settings.enabled !== false || settings.armorDurability !== false || settings.offhandDurability !== false
         ? readEquippable(player)
         : undefined;
+    updateDurabilityWarnings(player, settings, equippable);
     const overflow = showArmorOverflow ? readArmorOverflow(equippable) : 0;
     const tierIcons = settings.armorOverflowStyle === "tiers";
     const cardStack = settings.armorOverflowStyle === "cards";
@@ -329,7 +353,9 @@ export function updateDurabilityIndicator(player, settings = {}) {
 
     // An optional label follows the fixed 128-character payload when the three layers are full.
     const armorCaption = !tierIcons && overflow > 60 ? `r+${overflow}` : "";
-    sendLatchedTitle(player, CHANNEL_HUD, `${encodeDurabilityData(hudData)}${encodeEquipmentData(equippable, settings)}${armorCaption}`);
+    const captions = [handCaption(hudData.current, hudData.max, settings.mainhandStyle, settings.handColors)];
+    const equipment = encodeEquipmentData(equippable, settings, captions);
+    sendLatchedPair(player, CHANNEL_HUD, encodeDurabilityData(hudData) + equipment + armorCaption, CHANNEL_HUD + captions.join(""));
     const vitals = encodeVitals(player, equippable, settings, heartLayout);
     sendLatchedTitle(player, VITALS_CHANNEL, vitals, { keepaliveTicks: vitals === EMPTY_VITALS ? Infinity : 40 });
     announceSoulHud(player, vitals);

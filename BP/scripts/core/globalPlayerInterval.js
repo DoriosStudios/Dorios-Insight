@@ -1,6 +1,9 @@
+import { normalizeDetailModes, getVisibleTargetSettings } from "./detailVisibility.js";
 import { rememberTamedOwnerName } from "./entities/taming.js";
 import { ItemTypes, system, world } from "@minecraft/server";
 import {
+    INVENTORY_CORNERS, INVENTORY_MODES, CHANNEL_INVENTORY, inventoryLayout,
+    HAND_STYLES, HELD_STYLES, EFFECT_STYLES,
     ARMOR_OVERFLOW_STYLES,
     CHANNEL_WAILA,
     CORE_LIMITS,
@@ -21,7 +24,7 @@ import {
     WAILA_TOOL_TEXTURE_FIELD_LENGTH
 } from "./const.js";
 import { resolvePlayerTarget, TargetKinds } from "./target.js";
-import { resolveNamespaceLabel } from "./format.js";
+import { formatWailaSource } from "./format.js";
 import { composeBlockTarget } from "./blocks/general.js";
 import { composeEntityTarget } from "./entities/index.js";
 import { getBlockPreviewMeta, getCachedBlockPreviewMeta, isBlockCaptureDue, onPreviewOwnerDeath, pickBlockItem, restoreBlockSlot } from "./render/blockRender.js";
@@ -29,10 +32,14 @@ import { initializeActionbarQueue, configureSecondaryActionbar } from "./actionb
 import { initializeActionbarQueueBridge } from "./actionbarQueueBridge.js";
 import { initializeCustomEffectsHud } from "./effects/titleHandler.js";
 import { initializeStatsCoreActivityHud } from "./hud/statsCoreActivity.js";
+import { clearSurvival, preparePickup, finishPickup, retryPickup, updatePickups, updateFood } from "./hud/survival.js";
 import { updateDurabilityIndicator } from "./hud/durabilityIndicator.js";
+import { clearDurabilityWarnings, updateDurabilityWarnings } from "./hud/durabilityWarning.js";
+import { HIDDEN_INVENTORY_GRID, readInventoryGrid, shouldShowInventoryGrid } from "./hud/inventoryGrid.js";
+import { clearInventoryCapacity, updateInventoryCapacity } from "./hud/inventoryCapacity.js";
 import { clearBiomeNotice, createBiomeNotice, updateBiomeNotice } from "./hud/biomeNotice.js";
 import { clearSoulHudAnnouncement } from "./hud/playerVitals.js";
-import { initializeTitleBus, sendLatchedPair } from "./titleBus.js";
+import { initializeTitleBus, sendLatchedPair, sendLatchedTitle } from "./titleBus.js";
 
 const MIN_DURABILITY_INTERVAL_TICKS = 8;
 const SETTINGS_VERSION = 1;
@@ -105,6 +112,8 @@ function normalizeMainSettings(settings = {}, player) {
         : undefined;
 
     return {
+        ...normalizeDetailModes(main),
+        includeLiquidBlocks: main?.includeLiquidBlocks !== false,
         biomeNotice: typeof main.biomeNotice === "boolean" ? main.biomeNotice : DEFAULT_CORE_SETTINGS.main.biomeNotice,
         secondaryActionbar: main.secondaryActionbar !== false,
         secondaryActionbarAnchor: main.secondaryActionbarAnchor === "bottom" ? "bottom" : DEFAULT_CORE_SETTINGS.main.secondaryActionbarAnchor,
@@ -132,6 +141,22 @@ function normalizeMainSettings(settings = {}, player) {
         mainhandDurability: main.mainhandDurability !== false,
         offhandDurability: main.offhandDurability !== false,
         armorDurability: main.armorDurability !== false,
+        mainhandStyle: HAND_STYLES.includes(main.mainhandStyle) ? main.mainhandStyle : HAND_STYLES[0],
+        offhandStyle: HAND_STYLES.includes(main.offhandStyle) ? main.offhandStyle : HAND_STYLES[0],
+        handColors: main.handColors === true,
+        effectStyle: EFFECT_STYLES.includes(main.effectStyle) ? main.effectStyle : EFFECT_STYLES[0],
+        pickupHud: main?.pickupHud === true,
+        foodPreview: main?.foodPreview === true,
+        heldCount: main.heldCount === true,
+        heldCountStyle: HELD_STYLES.includes(main.heldCountStyle) ? main.heldCountStyle : HELD_STYLES[0],
+        durabilityWarning: main.durabilityWarning === true,
+        durabilityWarningStyle: ["remaining", "remaining_max"].includes(main.durabilityWarningStyle) ? main.durabilityWarningStyle : "percent",
+        inventoryOrientation: main.inventoryOrientation === "vertical" ? "vertical" : "horizontal",
+        inventoryGrid: INVENTORY_MODES.includes(main.inventoryGrid) ? main.inventoryGrid : "off",
+        inventoryCorner: INVENTORY_CORNERS.includes(main.inventoryCorner) ? main.inventoryCorner : "bottom_right",
+        inventoryCapacityStyle: ["free", "free_max", "used"].includes(main.inventoryCapacityStyle) ? main.inventoryCapacityStyle : "used_max",
+        inventoryCapacity: ["always", "low"].includes(main.inventoryCapacity) ? main.inventoryCapacity : "off",
+        durabilityWarningThreshold: clampNumber(main.durabilityWarningThreshold, 1, 50, 10),
         armorOverflow: typeof main.armorOverflow === "boolean"
             ? main.armorOverflow : DEFAULT_CORE_SETTINGS.main.armorOverflow,
         heartHudStyle: main.heartHudStyle === "cards" ? "cards" : "vanilla",
@@ -199,6 +224,8 @@ function normalizeEntitySettings(settings = {}) {
     ),
     effectHearts: entity?.effectHearts !== false,
     tamingInfo: entity?.tamingInfo !== false,
+    compareEquipment: entity?.compareEquipment === true,
+    foodCompatibility: entity?.foodCompatibility !== false,
     mountDetails: entity?.mountDetails !== false,
     tamedHearts: typeof entity?.tamedHearts === "boolean"
       ? entity.tamedHearts
@@ -443,11 +470,26 @@ function normalizeRawtextParts(parts) {
     });
 }
 
+// JSON UI's %.Ns slices use UTF-8 bytes. Keep the tool status at byte 223
+// even when the source contains a section sign or a localized addon name.
+function buildWailaSourceField(source) {
+    let remaining = WAILA_SOURCE_FIELD_LENGTH;
+    let field = "";
+    for (const char of source) {
+        const code = char.codePointAt(0);
+        const bytes = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+        if (bytes > remaining) break;
+        field += char;
+        remaining -= bytes;
+    }
+    return field + "~".repeat(remaining);
+}
+
 /**
  * @param {Array<object>} parts
  * @param {MainSettings} mainSettings
  */
-function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "", toolStatus = "-") {
+export function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "", toolStatus = "-") {
     const rawtext = normalizeRawtextParts(parts);
 
     if (!rawtext.length) {
@@ -456,7 +498,7 @@ function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "", 
         };
     }
 
-    const sourceField = source.slice(0, WAILA_SOURCE_FIELD_LENGTH).padEnd(WAILA_SOURCE_FIELD_LENGTH, "~");
+    const sourceField = buildWailaSourceField(source);
     const metaField = String(meta || "default:")
         .slice(0, WAILA_META_FIELD_LENGTH)
         .padEnd(WAILA_META_FIELD_LENGTH, "~");
@@ -473,6 +515,7 @@ function buildWailaRawMessage(parts, mainSettings, meta, source, toolIcon = "", 
 
 /** @param {CoreSettings} settings */
 function sendTargetMessage(player, settings, state) {
+    settings = getVisibleTargetSettings(settings, player.isSneaking);
     const target = resolvePlayerTarget(player, settings.main);
     const showContainerPreview = target.kind === TargetKinds.Block && settings.block.containerPreview && player.isSneaking;
     if (!showContainerPreview) state.containerPreview = undefined;
@@ -495,7 +538,7 @@ function sendTargetMessage(player, settings, state) {
             ? { cache: state.containerPreview ??= {}, tick: system.currentTick }
             : undefined;
         const { rawtext, toolIcon, toolStatus } = composeBlockTarget(target.block, settings.block, preview, player);
-        const source = resolveNamespaceLabel(target.block.typeId);
+        const source = formatWailaSource(target.block.typeId);
         const message = meta => buildWailaRawMessage(rawtext, settings.main, meta, source, toolIcon, toolStatus);
         let pick;
         if (settings.block.blockRender) {
@@ -530,17 +573,30 @@ function stopPlayerUpdates(playerId) {
         return;
     }
 
+    if (state.pickupJob !== undefined) system.clearRun(state.pickupJob);
     system.clearRun(state.job);
     playerUpdates.delete(playerId);
+}
+
+function hideInventoryGrid(player) {
+    sendLatchedTitle(player, CHANNEL_INVENTORY, HIDDEN_INVENTORY_GRID, { priority: true, keepaliveTicks: 0 });
 }
 
 function startPlayerUpdates(player, settingsChanged = false) {
     const previousState = playerUpdates.get(player.id);
     if (previousState && !settingsChanged) return;
-    if (previousState) stopPlayerUpdates(player.id);
+    if (previousState) {
+        clearSurvival(player, previousState);
+        stopPlayerUpdates(player.id);
+    }
 
     const settings = getCoreSettings(player);
     const biomeEnabled = settings.main.enabled && settings.main.biomeNotice;
+    // A script reload loses the server cache while the client can retain its HUD.
+    const showGrid = shouldShowInventoryGrid(player, settings.main);
+    if (!showGrid) hideInventoryGrid(player);
+    const capacityEnabled = settings.main.enabled && settings.main.inventoryCapacity !== "off";
+    if (!capacityEnabled && previousState?.capacity) clearInventoryCapacity(player);
     if (!biomeEnabled && previousState?.biome) clearBiomeNotice(player);
     if (!settings.main.enabled) {
         hideWaila(player, settings.main);
@@ -566,12 +622,42 @@ function startPlayerUpdates(player, settingsChanged = false) {
     const state = {
         nextWaila: system.currentTick + delay,
         nextDurability: system.currentTick + delay,
+        gridLayout: showGrid ? previousState?.gridLayout ?? "" : "",
+        gridResetAt: !showGrid && settingsChanged ? system.currentTick + 10 : undefined,
+        capacity: capacityEnabled ? { nextSample: system.currentTick + delay, visible: previousState?.capacity?.visible === true } : undefined,
         blockCaptureTick: previousState?.blockCaptureTick,
         iconPhase: previousState?.iconPhase,
         biome: biomeEnabled ? previousState?.biome ?? createBiomeNotice(system.currentTick + delay) : undefined,
         job: system.runTimeout(() => updatePlayer(player, state), delay)
     };
     playerUpdates.set(player.id, state);
+}
+
+// Native hotbar_items supplies the icons. Sample counts on changes and
+// periodically resync, keeping all 27 slots on the same latched channel.
+function updateInventoryGrid(player, state, main, now) {
+    const sneakOnly = main.inventoryGrid === "sneak";
+    if (!shouldShowInventoryGrid(player, main)) {
+        // Reassert once after the settings form closes. A newer settings
+        // change replaces this state and cancels the pending reset.
+        if (state.gridLayout || now >= (state.gridResetAt ?? Infinity)) {
+            hideInventoryGrid(player);
+            state.gridResetAt = undefined;
+        }
+        state.gridLayout = "";
+        return Math.min(state.gridResetAt ?? Infinity, sneakOnly ? now + 2 : Infinity);
+    }
+    state.gridResetAt = undefined;
+    const layout = inventoryLayout(main);
+    if (layout !== state.gridLayout || state.gridDirty || now >= (state.nextGridRefresh ?? 0)) {
+        const payload = readInventoryGrid(player, layout);
+        if (payload === undefined) return now + 2;
+        sendLatchedTitle(player, CHANNEL_INVENTORY, payload);
+        state.gridLayout = layout;
+        state.gridDirty = false;
+        state.nextGridRefresh = now + (world.afterEvents.playerInventoryItemChange ? 40 : 8);
+    }
+    return Math.min(state.nextGridRefresh, now + (sneakOnly ? 2 : 4));
 }
 
 function updatePlayer(player, state) {
@@ -599,11 +685,24 @@ function updatePlayer(player, state) {
         } catch {
             // Try again on the next durability update if the player's UI is unavailable.
         }
+        updateFood(player, state, settings.main.foodPreview);
     }
 
     const nextBiome = state.biome ? updateBiomeNotice(player, state.biome, now) : Infinity;
-    const nextUpdate = Math.min(state.nextWaila, state.nextDurability, nextBiome);
+    const nextCapacity = state.capacity ? updateInventoryCapacity(player, state.capacity, settings.main.inventoryCapacity, now, settings.main.inventoryCapacityStyle) : Infinity;
+    const nextGrid = updateInventoryGrid(player, state, settings.main, now);
+    const nextUpdate = Math.min(state.nextWaila, state.nextDurability, nextBiome, nextCapacity, nextGrid);
     state.job = system.runTimeout(() => updatePlayer(player, state), nextUpdate - now);
+}
+
+// Keep the countdown independent of the configurable target scan interval.
+function refreshPickups(player, state, scale) {
+    const delay = updatePickups(player, state, system.currentTick, scale);
+    if (!delay || state.pickupJob !== undefined) return;
+    state.pickupJob = system.runTimeout(() => {
+        state.pickupJob = undefined;
+        if (player.isValid && playerUpdates.get(player.id) === state) refreshPickups(player, state, scale);
+    }, delay);
 }
 
 export function initializeGlobalPlayerInterval() {
@@ -617,7 +716,41 @@ export function initializeGlobalPlayerInterval() {
     initializeActionbarQueue();
     initializeActionbarQueueBridge();
     initializeStatsCoreActivityHud();
-    initializeCustomEffectsHud();
+    initializeCustomEffectsHud(player => getCoreSettings(player).main.effectStyle);
+    world.afterEvents.playerInventoryItemChange?.subscribe(({ player, inventoryType }) => {
+        if (inventoryType === "Hotbar") return;
+        const state = playerUpdates.get(player.id);
+        if (state?.gridLayout) state.gridDirty = true;
+    });
+    world.beforeEvents.entityItemPickup?.subscribe(({ entity, item }) => {
+        if (entity.typeId !== "minecraft:player") return;
+        const state = playerUpdates.get(entity.id);
+        if (state && getCoreSettings(entity).main.pickupHud) preparePickup(entity, state, item, system.currentTick);
+    });
+    world.afterEvents.entityItemPickup?.subscribe(event => {
+        const { entity } = event;
+        if (entity.typeId !== "minecraft:player") return;
+        const state = playerUpdates.get(entity.id);
+        if (!state) return;
+        const main = getCoreSettings(entity).main;
+        if (!main.pickupHud) return;
+        if (finishPickup(entity, state, event, system.currentTick)) {
+            system.runTimeout(() => {
+                if (!entity.isValid || playerUpdates.get(entity.id) !== state) return;
+                retryPickup(entity, state);
+                refreshPickups(entity, state, main.fontScale);
+            }, 1);
+        }
+        refreshPickups(entity, state, main.fontScale);
+    });
+    world.afterEvents.playerBreakBlock.subscribe(({ player }) => {
+        system.run(() => {
+            if (!player.isValid) return;
+            const main = getCoreSettings(player).main;
+            if (!main.enabled || (!main.durabilityWarning && !main.heldCount)) return;
+            try { updateDurabilityWarnings(player, main, player.getComponent("minecraft:equippable")); } catch {}
+        });
+    });
     world.afterEvents.playerSpawn.subscribe(({ player }) => {
         rememberTamedOwnerName(player);
         restoreBlockSlot(player);
@@ -636,6 +769,7 @@ export function initializeGlobalPlayerInterval() {
         }
     });
     world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+        clearDurabilityWarnings(playerId);
         clearSoulHudAnnouncement(playerId);
         stopPlayerUpdates(playerId);
         playerSettingsCache.delete(playerId);

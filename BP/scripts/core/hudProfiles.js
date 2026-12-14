@@ -1,3 +1,4 @@
+import { DETAIL_GROUPS } from "./detailVisibility.js";
 import { getCoreSettings, getDefaultCoreSettings, setCoreSettings, normalizeSettings } from "./globalPlayerInterval.js";
 
 const PROFILE_PROPERTY = "insight:hud_profiles";
@@ -107,5 +108,32 @@ export function restorePreviousHudProfile(player) {
   data.activeSlot = previous.activeSlot;
   if (!writeProfiles(player, data)) return false;
   setCoreSettings(player, displaySettings(previous.settings));
+  return true;
+}
+
+// Explicit groups keep a section reset from changing unrelated HUD preferences.
+const RESET_MAIN_FIELDS = {
+  waila: ["panelStyleId", "fontScale", "wailaMobileLayout", "wailaPosition", "includeLiquidBlocks", ...DETAIL_GROUPS.map(group => group.key)],
+  bars: ["progressBarContent", "progressBarStyle", "xpLocatorLayout", "soulGauge"],
+  durability: ["mainhandStyle", "offhandStyle", "handColors", "mainhandDurability", "offhandDurability", "armorDurability", "durabilityMobileLayout", "durabilityWarning", "durabilityWarningThreshold", "durabilityWarningStyle"],
+};
+
+export function resetHudSection(player, section) {
+  const fields = RESET_MAIN_FIELDS[section];
+  if (!fields) return false;
+  const current = getCoreSettings(player);
+  const defaults = getDefaultCoreSettings(player);
+  const main = { ...current.main };
+  for (const key of fields) main[key] = defaults.main[key];
+  const next = {
+    main,
+    block: section === "waila" ? defaults.block : current.block,
+    entity: section === "waila" ? defaults.entity : current.entity,
+  };
+  if (matchesProfile(player, current, next)) return true;
+  const data = readProfiles(player);
+  data.previous = { settings: displaySettings(current), activeSlot: data.activeSlot };
+  if (!writeProfiles(player, data)) return false;
+  setCoreSettings(player, displaySettings(next));
   return true;
 }

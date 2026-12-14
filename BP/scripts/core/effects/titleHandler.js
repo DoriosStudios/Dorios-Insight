@@ -38,6 +38,7 @@ const READY_PAYLOAD = JSON.stringify({
 });
 
 const effectsByPlayer = new Map();
+let readEffectStyle = () => "compact";
 let insertionSequence = 0;
 let initialized = false;
 
@@ -201,6 +202,10 @@ function normalizeEffect(effect, namespace, existing) {
       "\uF5FF",
     ),
     expiresAt,
+    // An upstream refresh can resend remaining ticks for the same expiry.
+    // Preserve the start until the effect is renewed or its previous timer ends.
+    startedAt: existing && existing.expiresAt > system.currentTick && expiresAt <= existing.expiresAt + 1
+      ? existing.startedAt : system.currentTick,
     displayMode,
     currentCharges,
     maxCharges: showsCharges ? maxCharges : 0,
@@ -266,11 +271,15 @@ export function replaceCustomEffects(player, effects, namespace = DEFAULT_NAMESP
   if (!state) return false;
 
   const normalizedNamespace = normalizeNamespace(namespace);
+  const previous = new Map();
   for (const [key, effect] of state.effects) {
-    if (effect.namespace === normalizedNamespace) state.effects.delete(key);
+    if (effect.namespace !== normalizedNamespace) continue;
+    previous.set(key, effect);
+    state.effects.delete(key);
   }
   for (const effect of Array.isArray(effects) ? effects : []) {
-    const normalized = normalizeEffect(effect, normalizedNamespace);
+    const id = normalizeInsightEffectId(effect?.id ?? effect?.key ?? effect?.kind);
+    const normalized = normalizeEffect(effect, normalizedNamespace, previous.get(normalizedNamespace + ":" + id));
     if (normalized) state.effects.set(normalized.key, normalized);
   }
 
@@ -334,7 +343,28 @@ function formatEffectValueForTitle(effect) {
   return `§z${sanitizeText(formatEffectValue(effect), 12)}`;
 }
 
-function buildEffectsFrame(state) {
+export const EFFECT_LAYOUT = CHANNEL_EFFECTS + "layout:";
+
+// Minimal mode sends one clip value per icon in a single update. Prefix
+// each percentage with a hundreds digit to keep all slices three bytes long.
+export function effectLayout(style, effects, tick) {
+  if (style !== "minimal") return style === "full" ? "f" : "c";
+  let layout = "m";
+  for (let i = 0; i < EFFECTS_MAX_VISIBLE; i++) {
+    const effect = effects[i];
+    let fraction = 0;
+    if (effect) {
+      const timed = Number.isFinite(effect.expiresAt);
+      const charges = effect.displayMode === "charges" || (!timed && effect.maxCharges > 0);
+      fraction = charges ? effect.currentCharges / effect.maxCharges
+        : timed ? (effect.expiresAt - tick) / Math.max(1, effect.expiresAt - effect.startedAt) : 1;
+    }
+    layout += String(200 - Math.ceil(Math.max(0, Math.min(1, fraction)) * 100));
+  }
+  return layout;
+}
+
+function buildEffectsFrame(state, style) {
   removeExpiredEffects(state);
   const visible = [...state.effects.values()]
     .sort((left, right) =>
@@ -343,16 +373,17 @@ function buildEffectsFrame(state) {
       left.name.localeCompare(right.name)
     )
     .slice(0, EFFECTS_MAX_VISIBLE);
-  return Array.from({ length: EFFECTS_MAX_VISIBLE }, (_, index) => {
+  const frame = Array.from({ length: EFFECTS_MAX_VISIBLE }, (_, index) => {
     const effect = visible[index];
     return effect
       ? {
-        duration: formatEffectValueForTitle(effect),
+        duration: style === "minimal" ? "" : formatEffectValueForTitle(effect),
         name: effect.name,
         glyph: effect.glyph,
       }
       : { duration: "", name: "", glyph: "" };
   });
+  return { frame, layout: effectLayout(style, visible, system.currentTick) };
 }
 
 function getEffectFieldChannel(slot, field) {
@@ -369,9 +400,13 @@ function composeEffectsTitle(channel, payload) {
 }
 
 function renderPlayerEffects(state, force = false) {
-  const frame = buildEffectsFrame(state);
+  const { frame, layout } = buildEffectsFrame(state, readEffectStyle(state.player));
   const now = system.currentTick;
   const refreshNames = now >= state.nextNameRefreshTick;
+  if (force || refreshNames || layout !== state.layout) {
+    sendLatchedTitle(state.player, EFFECT_LAYOUT, layout, { keepaliveTicks: 0 });
+    state.layout = layout;
+  }
   state.publishedSlots = Math.max(state.publishedSlots, frame.filter((slot) => slot.name).length);
 
   for (let slot = 0; slot < (force ? EFFECTS_MAX_VISIBLE : state.publishedSlots); slot++) {
@@ -450,8 +485,9 @@ function receiveEffects(message) {
   }
 }
 
-export function initializeCustomEffectsHud() {
+export function initializeCustomEffectsHud(getStyle = readEffectStyle) {
   if (initialized) return;
+  readEffectStyle = getStyle;
   initialized = true;
 
   system.afterEvents.scriptEventReceive.subscribe((event) => {

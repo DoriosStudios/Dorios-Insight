@@ -1,10 +1,15 @@
+import { DETAIL_GROUPS, DETAIL_MODES } from "./detailVisibility.js";
+import { recipeTarget, requestRecipes } from "./recipeViewer.js";
+import { showSettingsSearch } from "./settingsSearchForm.js";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
-import { ItemStack, system, world } from "@minecraft/server";
-import { ARMOR_OVERFLOW_STYLES, getWailaPositionIndex, MAX_PROGRESS_BARS, PANEL_STYLES, PROGRESS_BARS, STAT_DISPLAY_STYLES, WAILA_ARMOR_BAR_STYLES, WAILA_FONT_SCALE_OPTIONS, WAILA_HEALTH_BAR_STYLES, WAILA_POSITIONS } from "./const.js";
+import { getNamespaceNames, isMarketplace, worldAliases } from "./namespaceRegistry.js";
+import { saveWorldAlias } from "./namespaceCommands.js";
+import { ItemStack, PlayerPermissionLevel, system, world } from "@minecraft/server";
+import { INVENTORY_MODES, INVENTORY_CORNERS, HAND_STYLES, HELD_STYLES, EFFECT_STYLES, ARMOR_OVERFLOW_STYLES, getWailaPositionIndex, MAX_PROGRESS_BARS, PANEL_STYLES, PROGRESS_BARS, STAT_DISPLAY_STYLES, WAILA_ARMOR_BAR_STYLES, WAILA_FONT_SCALE_OPTIONS, WAILA_HEALTH_BAR_STYLES, WAILA_POSITIONS } from "./const.js";
 import { isProgressBarAvailable } from "./hud/progressBars.js";
 import { getStatsCoreInsightBridgeEnabled, setStatsCoreInsightBridgeEnabled } from "./hud/statsCoreActivity.js";
 import { getCoreSettings, setCoreSettings } from "./globalPlayerInterval.js";
-import { applyHudProfile, DEFAULT_HUD_PROFILE, getHudProfileState, saveHudProfile, restorePreviousHudProfile } from "./hudProfiles.js";
+import { applyHudProfile, DEFAULT_HUD_PROFILE, getHudProfileState, saveHudProfile, restorePreviousHudProfile, resetHudSection } from "./hudProfiles.js";
 
 let initialized = false;
 const INSIGHT_SETTINGS_ITEM = "dorios:insight_settings";
@@ -109,6 +114,10 @@ async function openMainSettingsMenu(player) {
       defaultValue: mainSettings.maxDistance,
       tooltip: tr("tip.max_distance"),
     })
+    .dropdown(tr("liquids.title"), [tr("liquids.surface"), tr("liquids.behind")], {
+      defaultValueIndex: mainSettings.includeLiquidBlocks ? 0 : 1,
+      tooltip: tr("liquids.tip"),
+    })
     .toggle(mutedText("lock_block_render_slot"), {
       defaultValue: settings.block.lockBlockRenderSlot,
       tooltip: tr("tip.lock_block_render_slot"),
@@ -123,6 +132,7 @@ async function openMainSettingsMenu(player) {
     enabled,
     updateIntervalTicks,
     maxDistance,
+    liquidMode,
     lockBlockRenderSlot,
   ] = result.formValues;
   const next = setCoreSettings(player, {
@@ -130,6 +140,7 @@ async function openMainSettingsMenu(player) {
       enabled: Boolean(enabled),
       updateIntervalTicks: Number(updateIntervalTicks),
       maxDistance: Number(maxDistance),
+      includeLiquidBlocks: liquidMode === 0,
     },
     block: { lockBlockRenderSlot: Boolean(lockBlockRenderSlot) },
   });
@@ -157,6 +168,16 @@ async function openHudElementsMenu(player) {
       defaultValue: mainSettings.armorDurability,
       tooltip: tr("tip.armor_durability"),
     })
+    .toggle(tr("pickup.title"), { defaultValue: mainSettings.pickupHud })
+    .toggle(tr("food_preview.title"), { defaultValue: mainSettings.foodPreview })
+    .toggle(tr("held_count.title"), { defaultValue: mainSettings.heldCount })
+    .toggle(tr("durability_warning.title"), {
+      defaultValue: mainSettings.durabilityWarning,
+      tooltip: tr("durability_warning.tip"),
+    })
+    .slider(tr("durability_warning.threshold"), 1, 50, {
+      defaultValue: mainSettings.durabilityWarningThreshold,
+    })
     .toggle(mutedText("armor_overflow"), {
       defaultValue: mainSettings.armorOverflow,
       tooltip: tr("tip.armor_overflow_toggle"),
@@ -180,6 +201,14 @@ async function openHudElementsMenu(player) {
     .toggle(addonLabel("secondary_actionbar"), {
       defaultValue: mainSettings.secondaryActionbar,
       tooltip: tr("tip.secondary_actionbar"),
+    })
+    .dropdown(tr("inventory_capacity.title"), [tr("inventory_capacity.off"), tr("inventory_capacity.always"), tr("inventory_capacity.low")], {
+      defaultValueIndex: Math.max(0, ["off", "always", "low"].indexOf(mainSettings.inventoryCapacity)),
+      tooltip: tr("inventory_capacity.tip"),
+    })
+    .dropdown(tr("inventory_grid.title"), [tr("inventory_capacity.off"), tr("inventory_capacity.always"), tr("details.sneaking")], {
+      defaultValueIndex: Math.max(0, INVENTORY_MODES.indexOf(mainSettings.inventoryGrid)),
+      tooltip: tr("inventory_grid.tip"),
     });
 
   const result = await form.show(player);
@@ -189,24 +218,38 @@ async function openHudElementsMenu(player) {
     mainhandDurability,
     offhandDurability,
     armorDurability,
+    pickupHud,
+    foodPreview,
+    heldCount,
+    durabilityWarning,
+    durabilityWarningThreshold,
     armorOverflow,
     saturationHud,
     wailaMobileLayout,
     durabilityMobileLayout,
     biomeNotice,
     secondaryActionbar,
+    inventoryCapacity,
+    inventoryGrid,
   ] = result.formValues;
   setCoreSettings(player, {
     main: {
       mainhandDurability: Boolean(mainhandDurability),
       offhandDurability: Boolean(offhandDurability),
       armorDurability: Boolean(armorDurability),
+      pickupHud: Boolean(pickupHud),
+      foodPreview: Boolean(foodPreview),
+      heldCount: Boolean(heldCount),
+      durabilityWarning: Boolean(durabilityWarning),
+      durabilityWarningThreshold: Number(durabilityWarningThreshold),
       armorOverflow: Boolean(armorOverflow),
       saturationHud: Boolean(saturationHud),
       wailaMobileLayout: Boolean(wailaMobileLayout),
       durabilityMobileLayout: Boolean(durabilityMobileLayout),
       biomeNotice: Boolean(biomeNotice),
       secondaryActionbar: Boolean(secondaryActionbar),
+      inventoryGrid: INVENTORY_MODES[inventoryGrid] ?? "off",
+      inventoryCapacity: ["off", "always", "low"][inventoryCapacity] ?? "off",
     },
   });
 
@@ -219,7 +262,7 @@ async function openStyleSettingsMenu(player) {
     .button(menuButton("waila_layout", "panel_text_position_and_tool_icons"), "textures/ui/color_picker")
     .button(menuButton("player_hud", "hearts_armor_saturation_and_the_secondary_bar"), "textures/ui/icon_recipe_item")
     .button(menuButton("entity_details", "icons_and_text_in_the_target_panel"), "textures/ui/icon_staffpicks")
-    .button(menuButton("bars.title", "bars.detail"), "textures/insight/vitals/xp_bar_icon")
+    .button(menuButton("bars.title", "bars.detail"), "textures/insight/menu/bars")
     .button(tr("back"));
   const result = await form.show(player);
   if (result.canceled) return;
@@ -232,7 +275,7 @@ async function openWailaStyleMenu(player) {
   const { main, block } = getCoreSettings(player);
   const form = new ModalFormData()
     .title(infoLabel("waila_layout"))
-    .dropdown(mutedText("panel_style"), PANEL_STYLES.map(optionLabel), {
+    .dropdown(mutedText("panel_style"), PANEL_STYLES.map(style => colored(style.menuAccent ?? style.accent, optionLabel(style))), {
       defaultValueIndex: getPanelStyleIndex(main.panelStyleId),
       tooltip: tr("tip.panel_style"),
     })
@@ -279,6 +322,31 @@ async function openPlayerHudStyleMenu(player) {
       defaultValueIndex: main.saturationDisplayStyle === "value" ? 1 : 0,
       tooltip: tr("tip.saturation_style"),
     })
+    .dropdown(tr("hand.main"), HAND_STYLES.map(id => tr("hand." + id)), {
+      defaultValueIndex: Math.max(0, HAND_STYLES.indexOf(main.mainhandStyle)),
+    })
+    .dropdown(tr("hand.off"), HAND_STYLES.map(id => tr("hand." + id)), {
+      defaultValueIndex: Math.max(0, HAND_STYLES.indexOf(main.offhandStyle)),
+    })
+    .toggle(tr("hand.colors"), { defaultValue: main.handColors })
+    .dropdown(tr("durability_warning.style"), [tr("compact.percent"), tr("compact.remaining"), tr("compact.remaining_max")], {
+      defaultValueIndex: Math.max(0, ["percent", "remaining", "remaining_max"].indexOf(main.durabilityWarningStyle)),
+    })
+    .dropdown(tr("held_count.style"), ["16 (80)", "16 / 80", "80", "16", "16 (+64)"], {
+      defaultValueIndex: Math.max(0, HELD_STYLES.indexOf(main.heldCountStyle)),
+    })
+    .dropdown(tr("inventory_capacity.style"), [tr("compact.used_max"), tr("compact.free"), tr("compact.free_max"), tr("compact.used")], {
+      defaultValueIndex: Math.max(0, ["used_max", "free", "free_max", "used"].indexOf(main.inventoryCapacityStyle)),
+    })
+    .dropdown(tr("effects.style"), EFFECT_STYLES.map(id => tr("effects." + id)), {
+      defaultValueIndex: Math.max(0, EFFECT_STYLES.indexOf(main.effectStyle)),
+    })
+    .dropdown(tr("inventory_grid.orientation"), [tr("inventory_grid.horizontal"), tr("inventory_grid.vertical")], {
+      defaultValueIndex: main.inventoryOrientation === "vertical" ? 1 : 0,
+    })
+    .dropdown(tr("inventory_grid.corner"), INVENTORY_CORNERS.map(corner => tr(corner)), {
+      defaultValueIndex: Math.max(0, INVENTORY_CORNERS.indexOf(main.inventoryCorner)),
+    })
     .dropdown(addonLabel("secondary_bar_position"), [tr("above_hotbar"), tr("below_waila")], {
       defaultValueIndex: main.secondaryActionbarAnchor === "waila" ? 1 : 0,
       tooltip: tr("tip.secondary_bar_position"),
@@ -286,12 +354,21 @@ async function openPlayerHudStyleMenu(player) {
   const result = await form.show(player);
   if (result.canceled) return;
 
-  const [hearts, armor, saturation, secondary] = result.formValues;
+  const [hearts, armor, saturation, primaryStyle, secondaryStyle, handColors, durabilityWarningStyle, heldCountStyle, inventoryCapacityStyle, effects, inventoryOrientation, inventoryCorner, secondary] = result.formValues;
   setCoreSettings(player, {
     main: {
+      mainhandStyle: HAND_STYLES[primaryStyle] ?? HAND_STYLES[0],
+      offhandStyle: HAND_STYLES[secondaryStyle] ?? HAND_STYLES[0],
+      handColors: Boolean(handColors),
+      durabilityWarningStyle: ["percent", "remaining", "remaining_max"][durabilityWarningStyle] ?? "percent",
+      heldCountStyle: HELD_STYLES[heldCountStyle] ?? HELD_STYLES[0],
+      inventoryOrientation: inventoryOrientation === 1 ? "vertical" : "horizontal",
+      inventoryCorner: INVENTORY_CORNERS[inventoryCorner] ?? "bottom_right",
+      inventoryCapacityStyle: ["used_max", "free", "free_max", "used"][inventoryCapacityStyle] ?? "used_max",
       heartHudStyle: hearts === 1 ? "cards" : "vanilla",
       armorOverflowStyle: ARMOR_OVERFLOW_STYLES[armor]?.id ?? main.armorOverflowStyle,
       saturationDisplayStyle: saturation === 1 ? "value" : "overlay",
+      effectStyle: EFFECT_STYLES[effects] ?? main.effectStyle,
       secondaryActionbarAnchor: secondary === 1 ? "waila" : "bottom",
     },
   });
@@ -518,6 +595,11 @@ async function openEntitySettingsMenu(player) {
       defaultValue: settings.entity.tamingInfo,
       tooltip: tr("tip.taming_and_owner"),
     })
+    .toggle(tr("compare.title"), { defaultValue: settings.entity.compareEquipment })
+    .toggle(tr("food.title"), {
+      defaultValue: settings.entity.foodCompatibility,
+      tooltip: tr("food.tip"),
+    })
     .toggle(mutedText("mount_details"), {
       defaultValue: settings.entity.mountDetails,
       tooltip: tr("tip.mount_details"),
@@ -607,6 +689,8 @@ async function openEntitySettingsMenu(player) {
     maxHeartDisplayHealth,
     effectHearts,
     tamingInfo,
+    compareEquipment,
+    foodCompatibility,
     mountDetails,
     tamedHearts,
     absorption,
@@ -634,6 +718,8 @@ async function openEntitySettingsMenu(player) {
       maxHeartDisplayHealth: Number(maxHeartDisplayHealth),
       effectHearts: Boolean(effectHearts),
       tamingInfo: Boolean(tamingInfo),
+      compareEquipment: Boolean(compareEquipment),
+      foodCompatibility: Boolean(foodCompatibility),
       mountDetails: Boolean(mountDetails),
       tamedHearts: Boolean(tamedHearts),
       absorption: Boolean(absorption),
@@ -743,6 +829,15 @@ async function openHudProfileSlot(player, index, slot) {
     return;
   }
 
+  if (action === "replace") {
+    const confirmation = await new ActionFormData()
+      .title(tr("profiles.replace"))
+      .body(tr("profiles.replace_confirm", [slot.name]))
+      .button(tr("back"))
+      .button(tr("profiles.replace"))
+      .show(player);
+    if (confirmation.canceled || confirmation.selection !== 1) return;
+  }
   let name = slot?.name;
   if (action !== "replace") {
     const result = await new ModalFormData()
@@ -757,66 +852,149 @@ async function openHudProfileSlot(player, index, slot) {
   sendMessage(player, colored(saved ? UI.success : UI.error, tr(message)));
 }
 
+async function openResetSectionMenu(player) {
+  const sections = ["waila", "bars", "durability"];
+  const form = new ActionFormData().title(tr("reset.title")).body(tr("reset.body"));
+  for (const section of sections) form.button(tr("reset." + section));
+  form.button(tr("back"));
+  const result = await form.show(player);
+  if (result.canceled) return;
+  const section = sections[result.selection];
+  if (!section) return openCoreMenu(player);
+  const confirmation = await new ActionFormData()
+    .title(tr("reset." + section))
+    .body(tr("reset.confirm_" + section))
+    .button(tr("back"))
+    .button(tr("reset.apply"))
+    .show(player);
+  if (confirmation.canceled || confirmation.selection !== 1) return;
+  const restored = resetHudSection(player, section);
+  sendMessage(player, colored(restored ? UI.success : UI.error, tr(restored ? "reset.done" : "profiles.apply_failed")));
+}
+
+async function openDetailVisibilityMenu(player) {
+  const { main } = getCoreSettings(player);
+  const form = new ModalFormData().title(tr("details.title"));
+  for (const group of DETAIL_GROUPS) form.dropdown(tr(group.label), DETAIL_MODES.map(mode => tr("details." + mode)), {
+    defaultValueIndex: Math.max(0, DETAIL_MODES.indexOf(main[group.key])),
+    tooltip: tr("details.help"),
+  });
+  const result = await form.show(player);
+  if (result.canceled) return;
+  setCoreSettings(player, { main: Object.fromEntries(DETAIL_GROUPS.map((group, index) =>
+    [group.key, DETAIL_MODES[result.formValues[index]] ?? "always"])) });
+  sendMessage(player, tr("details.saved"));
+}
+
+async function openSettingsSearchMenu(player) {
+  const routes = {
+    main: openMainSettingsMenu, hud: openHudElementsMenu, block: openBlockSettingsMenu,
+    entity: openEntitySettingsMenu, waila: openWailaStyleMenu, playerHud: openPlayerHudStyleMenu,
+    bars: openBarsMenu, entityStyle: openEntityStyleMenu, profiles: openHudProfilesMenu,
+    reset: openResetSectionMenu, details: openDetailVisibilityMenu,
+  };
+  let query = "";
+  while (player.isValid) {
+    let choice;
+    try { choice = await showSettingsSearch(player, query); }
+    catch (error) {
+      console.warn(`[Insight search] ${error}`);
+      sendMessage(player, tr("search.failed"));
+      return;
+    }
+    if (!choice) return;
+    if (choice.route === "back") return openCoreMenu(player);
+    query = choice.query;
+    await routes[choice.route](player);
+  }
+}
+
+function canEditAliases(player) {
+  return player.playerPermissionLevel === PlayerPermissionLevel.Operator;
+}
+
+async function editNamespace(player, key, currentName) {
+  const saved = worldAliases.get(key);
+  const form = new ModalFormData().title(key || tr("aliases.add"));
+  if (!key) form.textField(tr("aliases.namespace"), "example");
+  form.textField(tr("aliases.name"), "My Add-On", { defaultValue: currentName ?? "" })
+    .dropdown(tr("aliases.color"), [tr("default"), colored("§9", tr("aliases.blue")), "§gMarketplace"], {
+      defaultValueIndex: key ? (isMarketplace(key) ? 2 : 1) : 0,
+    });
+  if (saved) form.toggle(tr("aliases.remove"));
+  const result = await form.submitButton(tr("profiles.save")).show(player);
+  if (result.canceled || !canEditAliases(player)) return;
+  const values = [...result.formValues];
+  const namespace = key || values.shift().trim().toLowerCase().split(":")[0];
+  const [name, color, remove] = values;
+  const kind = [undefined, "standard", "marketplace"][color];
+  if (worldAliases.get(namespace) !== saved ||
+      !saveWorldAlias(namespace, remove ? undefined : name.trim(), kind)) {
+    sendMessage(player, colored(UI.error, tr("aliases.failed")));
+  }
+}
+
+async function openNamespacesMenu(player) {
+  while (player.isValid) {
+    const edit = canEditAliases(player);
+    const form = new ActionFormData().title(tr("aliases.title"))
+      .body(tr(edit ? "aliases.help" : "aliases.readonly"));
+    if (edit) form.button(tr("aliases.add"), "textures/insight/menu/identifiers");
+    const entries = Object.entries(getNamespaceNames())
+      .filter(([key]) => key !== "minecraft")
+      .sort(([a], [b]) => Number(worldAliases.has(b)) - Number(worldAliases.has(a)) || (a < b ? -1 : a > b ? 1 : 0));
+    for (const [key, name] of entries) {
+      form.button((isMarketplace(key) ? "§g" : "§9") + name + "§r\n" + key);
+    }
+    form.button(tr("back"), "textures/ui/icon_import");
+    const { canceled, selection } = await form.show(player);
+    if (canceled) return;
+    const index = selection - Number(edit);
+    if (index === entries.length) return openCoreMenu(player);
+    if (edit && canEditAliases(player)) await editNamespace(player, ...(entries[index] ?? []));
+  }
+}
+
 export async function openCoreMenu(player) {
   const { slots, active, modified } = getHudProfileState(player);
-  const form = new ActionFormData()
-    .title(infoLabel("dorios_insight_core"))
-    .body(mutedText("choose_the_personal_settings_group_to_edit"))
-    .button(
-      menuButton("main_settings", "core_behavior_and_targeting"),
-      "textures/ui/icon_setting",
-    )
-    .button(
-      menuButton("hud_elements", "durability_armor_souls_and_saturation"),
-      "textures/ui/icon_recipe_item",
-    )
-    .button(
-      menuButton("block_settings", "tools_tiers_and_tags"),
-      "textures/ui/category_icon_blocks",
-    )
-    .button(
-      menuButton("entity_settings", "health_families_and_tags"),
-      "textures/ui/icon_staffpicks",
-    )
-    .button(
-      menuButton("style_settings", "waila_player_hud_and_entity_details"),
-      "textures/ui/color_picker",
-    )
-    .button(
-      profileStatus(tr("profiles.title"), tr(modified ? "profiles.current_modified" : "profiles.current", { rawtext: [profileName(slots, active)] })),
-      "textures/ui/icon_book_writable",
-    );
-
+  const current = tr(modified ? "profiles.current_modified" : "profiles.current", { rawtext: [profileName(slots, active)] });
+  const groups = [
+    [
+      [tr("search.title"), "ui/magnifying_glass", openSettingsSearchMenu],
+      [menuButton("main_settings", "core_behavior_and_targeting"), "ui/gear", openMainSettingsMenu],
+    ],
+    [
+      [menuButton("block_settings", "tools_tiers_and_tags"), "ui/category_icon_blocks", openBlockSettingsMenu],
+      [menuButton("entity_settings", "health_families_and_tags"), "ui/icon_staffpicks", openEntitySettingsMenu],
+      [menuButton("hud_elements", "durability_armor_souls_and_saturation"), "ui/icon_recipe_item", openHudElementsMenu],
+      [menuButton("style_settings", "waila_player_hud_and_entity_details"), "ui/color_picker", openStyleSettingsMenu],
+      [tr("details.title"), "ui/settings_pause_menu_icon", openDetailVisibilityMenu],
+    ],
+    [
+      [profileStatus(tr("profiles.title"), current), "insight/menu/profiles", openHudProfilesMenu],
+      [tr("reset.title"), "ui/refresh_light", openResetSectionMenu],
+    ],
+    [
+      [menuButton("aliases.title", "aliases.detail"), "insight/menu/identifiers", openNamespacesMenu],
+    ],
+  ];
+  const target = recipeTarget(player, getCoreSettings(player).main);
+  if (target) groups[0].push(
+    [tr("viewer.recipes"), "ui/icon_recipe_item", () => requestRecipes(player, target, "recipes")],
+    [tr("viewer.uses"), "ui/icon_recipe_item", () => requestRecipes(player, target, "uses")],
+  );
+  const form = new ActionFormData().title(infoLabel("dorios_insight_core"))
+    .body(mutedText("choose_the_personal_settings_group_to_edit"));
+  const actions = [];
+  for (const group of groups) {
+    if (actions.length) form.divider();
+    for (const [label, icon, action] of group) {
+      form.button(label, "textures/" + icon);
+      actions.push(action);
+    }
+  }
   const result = await form.show(player);
-  if (result.canceled) {
-    return;
-  }
-
-  if (result.selection === 0) {
-    await openMainSettingsMenu(player);
-    return;
-  }
-
-  if (result.selection === 1) {
-    await openHudElementsMenu(player);
-    return;
-  }
-
-  if (result.selection === 2) {
-    await openBlockSettingsMenu(player);
-    return;
-  }
-
-  if (result.selection === 3) {
-    await openEntitySettingsMenu(player);
-    return;
-  }
-
-  if (result.selection === 4) {
-    await openStyleSettingsMenu(player);
-  } else if (result.selection === 5) {
-    await openHudProfilesMenu(player);
-  }
+  if (!result.canceled) await actions[result.selection]?.(player);
 }
 
 function registerCommand(definition) {

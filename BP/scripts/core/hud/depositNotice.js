@@ -7,12 +7,18 @@ const DISCOVER = "insight:deposit_notice_discover_v1";
 const READY = "insight:deposit_notice_ready_v1";
 const NOTICE = "insight:deposit_notice_v1";
 const DISPLAY_TICKS = 70;
-const MAX_ROWS = 5;
+const MAX_ROWS = 2;
 const players = new Map();
 
+// The six-byte layout field keeps the capture phase at the original offset.
+// The first visible slot, two ranks and three bytes for the overflow counter.
 function layout(state) {
-    const ranks = "ABCDE".slice(0, state.rows.length).padEnd(MAX_ROWS, "-");
-    return `${state.rows[0]?.slot ?? 0}${ranks}`;
+    const visible = state.rows.slice(-MAX_ROWS);
+    const ranks = "AB".slice(0, visible.length).padEnd(MAX_ROWS, "-");
+    const total = state.rows.reduce((sum, row) => sum + row.count, 0);
+    const hidden = total - visible.length;
+    const count = hidden > 0 ? String(Math.min(hidden, 999)) : "";
+    return String(visible[0]?.slot ?? 0) + ranks + count.padEnd(3, "-");
 }
 
 function scheduleFrame(player, state) {
@@ -30,8 +36,9 @@ function scheduleFrame(player, state) {
 
             const slot = state.nextSlot;
             state.nextSlot = (slot + 1) % MAX_ROWS;
-            if (state.rows.length === MAX_ROWS) state.rows.shift();
-            const row = { slot, expiresAt: now + DISPLAY_TICKS };
+            // Older entries only retain an expiry and contribute to +N.
+            const row = { slot, expiresAt: now + DISPLAY_TICKS, count: 1 + state.skipped };
+            state.skipped = 0;
             state.rows.push(row);
             let phase = "n";
             try {
@@ -68,10 +75,14 @@ function enqueue(event) {
     if (player?.typeId !== "minecraft:player") return;
     let state = players.get(playerId);
     if (!state) {
-        state = { pending: [], rows: [], phases: [], nextSlot: 0, scheduled: false };
+        state = { pending: [], skipped: 0, rows: [], phases: [], nextSlot: 0, scheduled: false };
         players.set(playerId, state);
     }
-    if (state.pending.length === MAX_ROWS) state.pending.shift();
+    // A burst needs only the two most recent icon captures.
+    if (state.pending.length === MAX_ROWS) {
+        state.pending.shift();
+        state.skipped++;
+    }
     state.pending.push({ type, name, translate, amount });
     scheduleFrame(player, state);
 }

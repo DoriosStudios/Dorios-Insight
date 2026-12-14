@@ -20,6 +20,15 @@
                 "array_name": "controls",
                 "operation": "insert_back",
                 "value": {
+                    "insight_food_data@insight_custom_effects.effect_field_data": {
+                        "$update_string": "insight_food:"
+                    }
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
                     "insight_xp_locator_data@insight_progress_bars.data": {}
                 }
             },
@@ -42,6 +51,13 @@
                 "operation": "insert_back",
                 "value": {
                     "insight_biome_notice@insight_biome.root": {}
+                }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_back",
+                "value": {
+                    "insight_compact@insight_compact.root": {}
                 }
             },
             {
@@ -256,7 +272,7 @@
                                     },
                                     {
                                         "binding_type": "view",
-                                        "source_property_name": "((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text))",
+                                        "source_property_name": "((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text) and ((#text - 'insight_capacity:') = #text) and ((#text - 'insight_bag:') = #text) and ((#text - 'insight_goals:') = #text) and ((#text - 'insight_food:') = #text) and ((#text - 'insight_pickups:') = #text) and ((#text - 'insight_held:') = #text) and ((#text - 'insight_warning:') = #text))",
                                         "target_property_name": "#visible",
                                         "binding_condition": "always"
                                     }
@@ -278,7 +294,7 @@
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_capacity:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_bag:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_goals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_food:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_pickups:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_held:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_warning:') = #hud_title_text_string))",
                             "target_property_name": "#visible",
                             "binding_condition": "always"
                         }
@@ -368,7 +384,7 @@
                                     },
                                     {
                                         "binding_type": "view",
-                                        "source_property_name": "(((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string)) and ((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text)))",
+                                        "source_property_name": "(((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_capacity:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_bag:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_goals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_food:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_pickups:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_held:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_warning:') = #hud_title_text_string)) and ((not (#text = '')) and ((#text - 'insight_waila:') = #text) and ((#text - 'insight_hud:') = #text) and ((#text - 'ds:insight:statscore:') = #text) and ((#text - 'ds:insight:effects:v1:') = #text) and ((#text - 'ds:insight:deposit:v1:') = #text) and ((#text - 'ds:insight:actionbar_secondary:') = #text) and ((#text - 'insight_vitals:') = #text) and ((#text - 'insight_biome:') = #text) and ((#text - 'insight_capacity:') = #text) and ((#text - 'insight_bag:') = #text) and ((#text - 'insight_goals:') = #text) and ((#text - 'insight_food:') = #text) and ((#text - 'insight_pickups:') = #text) and ((#text - 'insight_held:') = #text) and ((#text - 'insight_warning:') = #text)))",
                                         "target_property_name": "#visible",
                                         "binding_condition": "always"
                                     }
@@ -390,7 +406,7 @@
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
+                            "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_capacity:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_bag:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_goals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_food:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_pickups:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_held:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_warning:') = #hud_title_text_string))",
                             "target_property_name": "#visible",
                             "binding_condition": "always"
                         }
@@ -407,7 +423,7 @@
             },
             {
                 "binding_type": "view",
-                "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string))",
+                "source_property_name": "((not (#hud_title_text_string = '')) and ((#hud_title_text_string - 'insight_waila:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_hud:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:statscore:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:effects:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:deposit:v1:') = #hud_title_text_string) and ((#hud_title_text_string - 'ds:insight:actionbar_secondary:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_vitals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_biome:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_capacity:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_bag:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_goals:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_food:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_pickups:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_held:') = #hud_title_text_string) and ((#hud_title_text_string - 'insight_warning:') = #hud_title_text_string))",
                 "target_property_name": "#visible",
                 "binding_condition": "always"
             }

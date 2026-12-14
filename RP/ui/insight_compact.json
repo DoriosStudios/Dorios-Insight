@@ -1,0 +1,1055 @@
+{
+    "namespace": "insight_compact",
+    "root": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "capacity_data@insight_compact.capacity_data": {}
+            },
+            {
+                "capacity@insight_compact.capacity": {}
+            },
+            { "inventory_corner@insight_custom_effects.effect_field_data": {"$update_string": "insight_bag:"} },
+            { "bag_br@insight_inventory.grid": {"$corner": "bottom_right", "$layout": "bottom_right", "offset": [-6, -29]} },
+            { "bag_bl@insight_inventory.grid": {"$corner": "bottom_left", "$layout": "bottom_left", "offset": [6, -4]} },
+            { "bag_tr@insight_inventory.grid": {"$corner": "top_right", "$layout": "top_right", "offset": [-6, 3]} },
+            { "bag_tl@insight_inventory.grid": {"$corner": "top_left", "$layout": "top_left", "offset": [6, 3]} },
+            { "bag_vertical_br@insight_inventory.vertical": {"$corner": "bottom_right", "$layout": "v_bottom_right", "offset": [-40, -45]} },
+            { "bag_vertical_bl@insight_inventory.vertical": {"$corner": "bottom_left", "$layout": "v_bottom_left", "offset": [6, -30]} },
+            { "bag_vertical_tr@insight_inventory.vertical": {"$corner": "top_right", "$layout": "v_top_right", "offset": [-40, 3]} },
+            { "bag_vertical_tl@insight_inventory.vertical": {"$corner": "top_left", "$layout": "v_top_left", "offset": [6, 65]} },
+            { "warning_data@insight_compact.warning_data": {} },
+            { "held_data@insight_compact.held_data": {} },
+            { "crosshair_A@insight_compact.crosshair": {"$font_code": "A", "$font_scale": 0.65, "$start": [0, 7], "$warning_size": [160, 9]} },
+            { "crosshair_B@insight_compact.crosshair": {"$font_code": "B", "$font_scale": 0.8, "$start": [0, 9], "$warning_size": [160, 10]} },
+            { "crosshair_C@insight_compact.crosshair": {"$font_code": "C", "$font_scale": 1, "$start": [0, 11], "$warning_size": [160, 12]} },
+            { "crosshair_D@insight_compact.crosshair": {"$font_code": "D", "$font_scale": 1.1, "$start": [0, 12], "$warning_size": [160, 13]} },
+            { "crosshair_E@insight_compact.crosshair": {"$font_code": "E", "$font_scale": 1.2, "$start": [0, 13], "$warning_size": [160, 14]} },
+            {
+                "pickup_data_0@insight_compact.pickup_data_0": {}
+            },
+            {
+                "pickup_meta_0@insight_compact.pickup_meta": {
+                    "$pickup_channel": "insight_pickups:0"
+                }
+            },
+            {
+                "pickup_data_1@insight_compact.pickup_data_1": {}
+            },
+            {
+                "pickup_meta_1@insight_compact.pickup_meta": {
+                    "$pickup_channel": "insight_pickups:1"
+                }
+            },
+            {
+                "pickup_data_2@insight_compact.pickup_data_2": {}
+            },
+            {
+                "pickup_meta_2@insight_compact.pickup_meta": {
+                    "$pickup_channel": "insight_pickups:2"
+                }
+            },
+            {
+                "pickup_data_3@insight_compact.pickup_data_3": {}
+            },
+            {
+                "pickup_meta_3@insight_compact.pickup_meta": {
+                    "$pickup_channel": "insight_pickups:3"
+                }
+            },
+            {
+                "pickup_data_4@insight_compact.pickup_data_4": {}
+            },
+            {
+                "pickup_meta_4@insight_compact.pickup_meta": {
+                    "$pickup_channel": "insight_pickups:4"
+                }
+            },
+            {
+                "pickup_clock@insight_compact.pickup_clock": {}
+            },
+            {
+                "pickup_lane": {
+                    "type": "stack_panel",
+                    "orientation": "horizontal",
+                    "size": [202, "100%"],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "controls": [
+                        {
+                            "clearance@insight_inventory.side_clearance": {
+                                "$inventory_source": "inventory_corner",
+                                "$show_clearance": "(((#stored_field_text - ('%.120s' * #stored_field_text)) = 'v_bottom_left') or ((#stored_field_text - ('%.120s' * #stored_field_text)) = 'v_top_left'))"
+                            }
+                        },
+                        {
+                            "pickup_content": {
+                                "type": "panel",
+                                "size": [154, "100%"],
+                                "controls": [
+                                    {
+                                        "recent_pickups": {
+                                            "type": "stack_panel",
+                                            "orientation": "vertical",
+                                            "size": [
+                                                148,
+                                                "100%c"
+                                            ],
+                                            "anchor_from": "bottom_left",
+                                            "anchor_to": "bottom_left",
+                                            "offset": [
+                                                6,
+                                                -48
+                                            ],
+                                            "controls": [
+                                                {
+                                                    "pickup_4@insight_compact.pickup_content": {
+                                                        "$pickup_text_control": "pickup_data_4",
+                                                        "$pickup_meta_control": "pickup_meta_4",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name": "#hud_visible"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "#pickup_text_4",
+                                                                "target_property_name": "#pickup_text_4",
+                                                                "source_control_name": "pickup_data_4"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "(#hud_visible and not ((#pickup_text_4 - 'insight_pickups:4') = ''))",
+                                                                "target_property_name": "#visible"
+                                                            }
+                                                        ],
+                                                        "$age_source": "#age_4"
+                                                    }
+                                                },
+                                                {
+                                                    "pickup_3@insight_compact.pickup_content": {
+                                                        "$pickup_text_control": "pickup_data_3",
+                                                        "$pickup_meta_control": "pickup_meta_3",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name": "#hud_visible"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "#pickup_text_3",
+                                                                "target_property_name": "#pickup_text_3",
+                                                                "source_control_name": "pickup_data_3"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "(#hud_visible and not ((#pickup_text_3 - 'insight_pickups:3') = ''))",
+                                                                "target_property_name": "#visible"
+                                                            }
+                                                        ],
+                                                        "$age_source": "#age_3"
+                                                    }
+                                                },
+                                                {
+                                                    "pickup_2@insight_compact.pickup_content": {
+                                                        "$pickup_text_control": "pickup_data_2",
+                                                        "$pickup_meta_control": "pickup_meta_2",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name": "#hud_visible"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "#pickup_text_2",
+                                                                "target_property_name": "#pickup_text_2",
+                                                                "source_control_name": "pickup_data_2"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "(#hud_visible and not ((#pickup_text_2 - 'insight_pickups:2') = ''))",
+                                                                "target_property_name": "#visible"
+                                                            }
+                                                        ],
+                                                        "$age_source": "#age_2"
+                                                    }
+                                                },
+                                                {
+                                                    "pickup_1@insight_compact.pickup_content": {
+                                                        "$pickup_text_control": "pickup_data_1",
+                                                        "$pickup_meta_control": "pickup_meta_1",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name": "#hud_visible"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "#pickup_text_1",
+                                                                "target_property_name": "#pickup_text_1",
+                                                                "source_control_name": "pickup_data_1"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "(#hud_visible and not ((#pickup_text_1 - 'insight_pickups:1') = ''))",
+                                                                "target_property_name": "#visible"
+                                                            }
+                                                        ],
+                                                        "$age_source": "#age_1"
+                                                    }
+                                                },
+                                                {
+                                                    "pickup_0@insight_compact.pickup_content": {
+                                                        "$pickup_text_control": "pickup_data_0",
+                                                        "$pickup_meta_control": "pickup_meta_0",
+                                                        "bindings": [
+                                                            {
+                                                                "binding_name": "#hud_visible"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "#pickup_text_0",
+                                                                "target_property_name": "#pickup_text_0",
+                                                                "source_control_name": "pickup_data_0"
+                                                            },
+                                                            {
+                                                                "binding_type": "view",
+                                                                "source_property_name": "(#hud_visible and not ((#pickup_text_0 - 'insight_pickups:0') = ''))",
+                                                                "target_property_name": "#visible"
+                                                            }
+                                                        ],
+                                                        "$age_source": "#age_0"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "capacity_data": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#capacity_text": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#capacity_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #capacity_text) and (('%.17s' * #hud_title_text_string) = 'insight_capacity:'))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "capacity": {
+        "type": "stack_panel",
+        "size": [
+            "100%c",
+            18
+        ],
+        "anchor_from": "bottom_right",
+        "anchor_to": "bottom_right",
+        "offset": [
+            -8,
+            -8
+        ],
+        "layer": 30,
+        "bindings": [
+            {
+                "binding_name": "#hud_visible"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "capacity_data",
+                "source_property_name": "#capacity_text",
+                "target_property_name": "#capacity_text"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#hud_visible and not ((#capacity_text - 'insight_capacity:') = ''))",
+                "target_property_name": "#visible"
+            }
+        ],
+        "controls": [
+            {
+                "icon": {
+                    "type": "image",
+                    "texture": "textures/insight/inventory",
+                    "size": [
+                        16,
+                        16
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
+                }
+            },
+            {
+                "gap": {
+                    "type": "panel",
+                    "size": [
+                        3,
+                        18
+                    ]
+                }
+            },
+            {
+                "value": {
+                    "type": "label",
+                    "size": [
+                        "default",
+                        12
+                    ],
+                    "text": "#text",
+                    "shadow": true,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "capacity_data",
+                            "source_property_name": "(#capacity_text - 'insight_capacity:')",
+                            "target_property_name": "#text"
+                        }
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "text_alignment": "left",
+                    "localize": false
+                }
+            }
+        ],
+        "orientation": "horizontal"
+    },
+    "warning_data": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#warning_text": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#warning_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #warning_text) and (('%.16s' * #hud_title_text_string) = 'insight_warning:'))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "crosshair": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": [160, 28],
+        "anchor_from": "center",
+        "anchor_to": "top_middle",
+        "offset": "$start",
+        "$font_code|default": "C",
+        "$font_scale|default": 1,
+        "$start|default": [0, 11],
+        "$warning_size|default": [160, 12],
+        "controls": [
+            { "warning@insight_compact.warning": {} },
+            { "held@insight_compact.held_line": {} }
+        ]
+    },
+    "warning": {
+        "type": "panel",
+        "size": "$warning_size",
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "layer": 30,
+        "bindings": [
+            {
+                "binding_name": "#hud_visible"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "warning_data",
+                "source_property_name": "#warning_text",
+                "target_property_name": "#warning_text"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#hud_visible and (not (#warning_text = 'insight_warning:')) and ((('%.18s' * #warning_text) - ('%.17s' * #warning_text)) = $font_code))",
+                "target_property_name": "#visible"
+            }
+        ],
+        "controls": [
+            {
+                "centered_value": {
+                    "type": "stack_panel",
+                    "orientation": "horizontal",
+                    "size": ["100%c", "100%"],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "controls": [
+                        {
+                            "value": {
+                                "type": "label",
+                                "size": ["default", "100%"],
+                                "text": "#text",
+                                "shadow": true,
+                                "bindings": [
+                                    {
+                                        "binding_type": "view",
+                                        "source_control_name": "warning_data",
+                                        "source_property_name": "(#warning_text - ('%.18s' * #warning_text))",
+                                        "target_property_name": "#text"
+                                    }
+                                ],
+                                "anchor_from": "left_middle",
+                                "anchor_to": "left_middle",
+                                "text_alignment": "left",
+                                "localize": false,
+                                "font_scale_factor": "$font_scale"
+                            }
+                        },
+                        {
+                            "percent": {
+                                "type": "label",
+                                "size": ["default", "100%"],
+                                "anchor_from": "left_middle",
+                                "anchor_to": "left_middle",
+                                "text": "%",
+                                "color": [
+                                    1,
+                                    1,
+                                    0.333
+                                ],
+                                "shadow": true,
+                                "localize": false,
+                                "text_alignment": "left",
+                                "bindings": [
+                                    {
+                                        "binding_type": "view",
+                                        "source_control_name": "warning_data",
+                                        "source_property_name": "(('%.17s' * #warning_text) = 'insight_warning:p')",
+                                        "target_property_name": "#visible"
+                                    }
+                                ],
+                                "font_scale_factor": "$font_scale"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "held_data": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#held_text": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#held_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #held_text) and (('%.13s' * #hud_title_text_string) = 'insight_held:'))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "held_line": {
+        "type": "panel",
+        "size": [
+            160,
+            14
+        ],
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "layer": 30,
+        "bindings": [
+            {
+                "binding_name": "#hud_visible"
+            },
+            {
+                "binding_type": "view",
+                "source_control_name": "held_data",
+                "source_property_name": "#held_text",
+                "target_property_name": "#held_text"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#hud_visible and (not (#held_text = 'insight_held:')) and ((('%.15s' * #held_text) - ('%.14s' * #held_text)) = $font_code))",
+                "target_property_name": "#visible"
+            }
+        ],
+        "controls": [
+            {
+                "value": {
+                    "type": "label",
+                    "size": [
+                        "default",
+                        14
+                    ],
+                    "text": "#text",
+                    "shadow": true,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "held_data",
+                            "source_property_name": "(#held_text - ('%.15s' * #held_text))",
+                            "target_property_name": "#text"
+                        }
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "text_alignment": "center",
+                    "localize": false,
+                    "font_scale_factor": "$font_scale"
+                }
+            }
+        ]
+    },
+    "pickup_slot": {
+        "type": "collection_panel",
+        "size": [
+            14,
+            14
+        ],
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "layer": 3,
+        "$hotbar_collection_name": "hotbar_items",
+        "collection_name": "$hotbar_collection_name",
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_control_name": "$pickup_meta_control",
+                "source_property_name": "(#pickup_index = $pickup_slot_index)",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "pickup_item@hud.hotbar_hud_item_icon": {
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "bindings": [
+            {
+                "binding_name": "#item_id_aux"
+            },
+            {
+                "binding_type": "collection",
+                "binding_collection_name": "$hotbar_collection_name",
+                "binding_name": "#item_id_aux",
+                "binding_condition": "visibility_changed"
+            }
+        ]
+    },
+    "pickup_icon": {
+        "type": "panel",
+        "size": [
+            20,
+            22
+        ],
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "offset": [
+            0,
+            0
+        ],
+        "controls": [
+            {
+                "hexagon": {
+                    "type": "image",
+                    "texture": "textures/insight/pickup_hex",
+                    "size": [
+                        20,
+                        22
+                    ],
+                    "layer": 1
+                }
+            },
+            {"slot0@insight_compact.pickup_slot": {"$pickup_slot_index": 0, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 0}}]}},
+            {"slot1@insight_compact.pickup_slot": {"$pickup_slot_index": 1, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 1}}]}},
+            {"slot2@insight_compact.pickup_slot": {"$pickup_slot_index": 2, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 2}}]}},
+            {"slot3@insight_compact.pickup_slot": {"$pickup_slot_index": 3, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 3}}]}},
+            {"slot4@insight_compact.pickup_slot": {"$pickup_slot_index": 4, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 4}}]}},
+            {"slot5@insight_compact.pickup_slot": {"$pickup_slot_index": 5, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 5}}]}},
+            {"slot6@insight_compact.pickup_slot": {"$pickup_slot_index": 6, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 6}}]}},
+            {"slot7@insight_compact.pickup_slot": {"$pickup_slot_index": 7, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 7}}]}},
+            {"slot8@insight_compact.pickup_slot": {"$pickup_slot_index": 8, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 8}}]}},
+            {"slot9@insight_compact.pickup_slot": {"$pickup_slot_index": 9, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 9}}]}},
+            {"slot10@insight_compact.pickup_slot": {"$pickup_slot_index": 10, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 10}}]}},
+            {"slot11@insight_compact.pickup_slot": {"$pickup_slot_index": 11, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 11}}]}},
+            {"slot12@insight_compact.pickup_slot": {"$pickup_slot_index": 12, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 12}}]}},
+            {"slot13@insight_compact.pickup_slot": {"$pickup_slot_index": 13, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 13}}]}},
+            {"slot14@insight_compact.pickup_slot": {"$pickup_slot_index": 14, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 14}}]}},
+            {"slot15@insight_compact.pickup_slot": {"$pickup_slot_index": 15, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 15}}]}},
+            {"slot16@insight_compact.pickup_slot": {"$pickup_slot_index": 16, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 16}}]}},
+            {"slot17@insight_compact.pickup_slot": {"$pickup_slot_index": 17, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 17}}]}},
+            {"slot18@insight_compact.pickup_slot": {"$pickup_slot_index": 18, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 18}}]}},
+            {"slot19@insight_compact.pickup_slot": {"$pickup_slot_index": 19, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 19}}]}},
+            {"slot20@insight_compact.pickup_slot": {"$pickup_slot_index": 20, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 20}}]}},
+            {"slot21@insight_compact.pickup_slot": {"$pickup_slot_index": 21, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 21}}]}},
+            {"slot22@insight_compact.pickup_slot": {"$pickup_slot_index": 22, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 22}}]}},
+            {"slot23@insight_compact.pickup_slot": {"$pickup_slot_index": 23, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 23}}]}},
+            {"slot24@insight_compact.pickup_slot": {"$pickup_slot_index": 24, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 24}}]}},
+            {"slot25@insight_compact.pickup_slot": {"$pickup_slot_index": 25, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 25}}]}},
+            {"slot26@insight_compact.pickup_slot": {"$pickup_slot_index": 26, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 26}}]}},
+            {"slot27@insight_compact.pickup_slot": {"$pickup_slot_index": 27, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 27}}]}},
+            {"slot28@insight_compact.pickup_slot": {"$pickup_slot_index": 28, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 28}}]}},
+            {"slot29@insight_compact.pickup_slot": {"$pickup_slot_index": 29, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 29}}]}},
+            {"slot30@insight_compact.pickup_slot": {"$pickup_slot_index": 30, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 30}}]}},
+            {"slot31@insight_compact.pickup_slot": {"$pickup_slot_index": 31, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 31}}]}},
+            {"slot32@insight_compact.pickup_slot": {"$pickup_slot_index": 32, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 32}}]}},
+            {"slot33@insight_compact.pickup_slot": {"$pickup_slot_index": 33, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 33}}]}},
+            {"slot34@insight_compact.pickup_slot": {"$pickup_slot_index": 34, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 34}}]}},
+            {"slot35@insight_compact.pickup_slot": {"$pickup_slot_index": 35, "controls": [{"item@insight_compact.pickup_item": {"collection_index": 35}}]}}
+        ],
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#pickup_meta = '') and (#pickup_index < 36))",
+                "target_property_name": "#visible",
+                "source_control_name": "$pickup_meta_control"
+            }
+        ]
+    },
+    "pickup_meta": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "$pickup_channel|default": "insight_pickups:0",
+        "property_bag": {
+            "#pickup_subtitle": "",
+            "#pickup_font": "C",
+            "#pickup_index": 99
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_subtitle_text_string"
+            },
+            {
+                "binding_name": "#hud_subtitle_text_string",
+                "binding_name_override": "#pickup_subtitle",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_subtitle - $pickup_channel)",
+                "target_property_name": "#pickup_meta"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "('%.1s' * #pickup_meta)",
+                "target_property_name": "#pickup_font"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((#pickup_meta - #pickup_font) - 0)",
+                "target_property_name": "#pickup_index"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#pickup_subtitle = #hud_subtitle_text_string) and (('%.17s' * #hud_title_text_string) = $pickup_channel) and (('%.17s' * #hud_subtitle_text_string) = $pickup_channel))",
+                "target_property_name": "#visible"
+            }
+        ]
+    },
+    "pickup_label": {
+        "type": "label",
+        "size": [
+            122,
+            "default"
+        ],
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "text_alignment": "left",
+        "text": "#text",
+        "localize": false,
+        "shadow": true,
+        "font_scale_factor": 0.8,
+        "bindings": [
+            {
+                "binding_type": "view",
+                "source_property_name": "#pickup_label",
+                "target_property_name": "#text",
+                "source_control_name": "$pickup_text_control"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_font = $font_code)",
+                "target_property_name": "#visible",
+                "source_control_name": "$pickup_meta_control"
+            }
+        ],
+        "offset": [
+            25,
+            0
+        ],
+        "$font_code|default": "C"
+    },
+    "pickup_content": {
+        "type": "panel",
+        "size": [
+            148,
+            "100%cm + 2px"
+        ],
+        "anchor_from": "bottom_left",
+        "anchor_to": "bottom_left",
+        "layer": 30,
+        "$pickup_text_control|default": "pickup_data_0",
+        "$pickup_meta_control|default": "pickup_meta_0",
+        "controls": [
+            {
+                "text_A@insight_compact.pickup_label": {
+                    "$font_code": "A",
+                    "font_scale_factor": 0.65
+                }
+            },
+            {
+                "text_B@insight_compact.pickup_label": {
+                    "$font_code": "B",
+                    "font_scale_factor": 0.75
+                }
+            },
+            {
+                "text_C@insight_compact.pickup_label": {
+                    "$font_code": "C",
+                    "font_scale_factor": 0.85,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "#pickup_label",
+                            "target_property_name": "#text",
+                            "source_control_name": "$pickup_text_control"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not ((#pickup_font = 'A') or (#pickup_font = 'B') or (#pickup_font = 'D') or (#pickup_font = 'E')))",
+                            "target_property_name": "#visible",
+                            "source_control_name": "$pickup_meta_control"
+                        }
+                    ]
+                }
+            },
+            {
+                "text_D@insight_compact.pickup_label": {
+                    "$font_code": "D",
+                    "font_scale_factor": 0.95
+                }
+            },
+            {
+                "text_E@insight_compact.pickup_label": {
+                    "$font_code": "E",
+                    "font_scale_factor": 1.05
+                }
+            },
+            {
+                "icon@insight_compact.pickup_icon": {}
+            },
+            {
+                "regular_spacing": {
+                    "type": "panel",
+                    "size": [1, 25],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "pickup_data_4",
+                            "source_property_name": "((#pickup_text_4 - 'insight_pickups:4') = '')",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "remaining": {
+                    "type": "image",
+                    "texture": "textures/insight/pickup_time",
+                    "size": [
+                        80,
+                        1
+                    ],
+                    "anchor_from": "bottom_left",
+                    "anchor_to": "bottom_left",
+                    "offset": [
+                        25,
+                        -1
+                    ],
+                    "layer": 4,
+                    "clip_direction": "left",
+                    "clip_pixelperfect": false,
+                    "keep_ratio": false,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "$age_source",
+                            "target_property_name": "#age",
+                            "source_control_name": "pickup_clock",
+                            "binding_condition": "always"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#age * .0125)",
+                            "target_property_name": "#clip_ratio",
+                            "binding_condition": "always"
+                        }
+                    ]
+                }
+            }
+        ],
+        "$age_source|default": "#age_0"
+    },
+    "pickup_data_0": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#pickup_text_0": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#pickup_text_0",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #pickup_text_0) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:0'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_text_0 - 'insight_pickups:0')",
+                "target_property_name": "#pickup_label",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "pickup_data_1": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#pickup_text_1": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#pickup_text_1",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #pickup_text_1) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:1'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_text_1 - 'insight_pickups:1')",
+                "target_property_name": "#pickup_label",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "pickup_data_2": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#pickup_text_2": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#pickup_text_2",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #pickup_text_2) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:2'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_text_2 - 'insight_pickups:2')",
+                "target_property_name": "#pickup_label",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "pickup_data_3": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#pickup_text_3": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#pickup_text_3",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #pickup_text_3) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:3'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_text_3 - 'insight_pickups:3')",
+                "target_property_name": "#pickup_label",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "pickup_data_4": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#pickup_text_4": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#pickup_text_4",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #pickup_text_4) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:4'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#pickup_text_4 - 'insight_pickups:4')",
+                "target_property_name": "#pickup_label",
+                "binding_condition": "always"
+            }
+        ]
+    },
+    "pickup_clock": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#clock_text": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_condition": "always"
+            },
+            {
+                "binding_name": "#hud_title_text_string",
+                "binding_name_override": "#clock_text",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hud_title_text_string = #clock_text) and (('%.17s' * #hud_title_text_string) = 'insight_pickups:t'))",
+                "target_property_name": "#visible"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#clock_text - 'insight_pickups:t')",
+                "target_property_name": "#ages",
+                "binding_condition": "always"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "((('%.3s' * #ages) - 'A') - 0)",
+                "target_property_name": "#age_0"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(((('%.6s' * #ages) - ('%.3s' * #ages)) - 'B') - 0)",
+                "target_property_name": "#age_1"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(((('%.9s' * #ages) - ('%.6s' * #ages)) - 'C') - 0)",
+                "target_property_name": "#age_2"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(((('%.12s' * #ages) - ('%.9s' * #ages)) - 'D') - 0)",
+                "target_property_name": "#age_3"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(((('%.15s' * #ages) - ('%.12s' * #ages)) - 'E') - 0)",
+                "target_property_name": "#age_4"
+            }
+        ]
+    }
+}

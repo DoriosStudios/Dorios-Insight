@@ -62,7 +62,7 @@ function resolveEntityHit(entity) {
         }
         return;
     }
-    if (!family?.hasTypeFamily("inanimate")) return { kind: TargetKinds.Entity, entity };
+    if (entity.typeId === "minecraft:item" || !family?.hasTypeFamily("inanimate")) return { kind: TargetKinds.Entity, entity };
 }
 
 /**
@@ -72,7 +72,7 @@ function resolveEntityHit(entity) {
 export function resolvePlayerTarget(player, settings) {
     const options = {
         maxDistance: Math.max(1, Number(settings?.maxDistance) || 8),
-        includeLiquidBlocks: true,
+        includeLiquidBlocks: settings?.includeLiquidBlocks !== false,
         includePassableBlocks: true
     };
     let target = { kind: TargetKinds.None };

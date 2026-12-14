@@ -12,8 +12,8 @@
 		"description": "v1.3.0 §6Dorios Studios",
 		"min_engine_version": [
 			1,
-			21,
-			120
+			26,
+			30
 		],
 		"uuid": "411955f3-73f5-424a-b23d-01d040de6340",
 		"version": [

@@ -9,6 +9,9 @@
         "layer": 18,
         "controls": [
             {
+                "hand_data@insight_hud_durability.hand_data": {}
+            },
+            {
                 "section_e@insight_hud_durability.section_e": {}
             },
             {
@@ -473,10 +476,13 @@
         "$item_collection_name|default": "hotbar_items",
         "type": "panel",
         "size": [
-            "100%c",
-            "100%c"
+            16,
+            16
         ],
-        "offset": [0, -3],
+        "offset": [
+            0,
+            0
+        ],
         "controls": [
             {
                 "content": {
@@ -492,7 +498,7 @@
                                 "type": "panel",
                                 "offset": [
                                     0,
-                                    2
+                                    0
                                 ],
                                 "size": [
                                     16,
@@ -639,115 +645,6 @@
                                     }
                                 ]
                             }
-                        },
-                        {
-                            "values_positioner": {
-                                "type": "panel",
-                                "size": [
-                                    16,
-                                    "100%cm"
-                                ],
-                                "controls": [
-                                    {
-                                        "values_row": {
-                                            "type": "stack_panel",
-                                            "orientation": "horizontal",
-                                            "anchor_from": "top_middle",
-                                            "anchor_to": "top_middle",
-                                            "size": [
-                                                64,
-                                                "100%cm"
-                                            ],
-                                            "controls": [
-                                                {
-                                                    "current": {
-                                                        "type": "label",
-                                                        "text": "#text",
-                                                        "shadow": true,
-                                                        "font_scale_factor": 0.55,
-                                                        "size": [
-                                                            30,
-                                                            "default"
-                                                        ],
-                                                        "text_alignment": "right",
-                                                        "color": [
-                                                            0.92,
-                                                            0.92,
-                                                            0.92
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "section_f",
-                                                                "source_property_name": "#dur_current",
-                                                                "target_property_name": "#dur_current_value",
-                                                                "binding_condition": "always"
-                                                            },
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_property_name": "('§z' + #dur_current_value)",
-                                                                "target_property_name": "#text",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "slash": {
-                                                        "type": "label",
-                                                        "text": "/",
-                                                        "shadow": true,
-                                                        "font_scale_factor": 0.55,
-                                                        "size": [
-                                                            4,
-                                                            "default"
-                                                        ],
-                                                        "text_alignment": "center",
-                                                        "color": [
-                                                            0.55,
-                                                            0.55,
-                                                            0.55
-                                                        ]
-                                                    }
-                                                },
-                                                {
-                                                    "max": {
-                                                        "type": "label",
-                                                        "text": "#text",
-                                                        "shadow": true,
-                                                        "font_scale_factor": 0.55,
-                                                        "size": [
-                                                            30,
-                                                            "default"
-                                                        ],
-                                                        "text_alignment": "left",
-                                                        "color": [
-                                                            0.92,
-                                                            0.92,
-                                                            0.92
-                                                        ],
-                                                        "bindings": [
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_control_name": "section_f",
-                                                                "source_property_name": "#dur_max",
-                                                                "target_property_name": "#dur_max_value",
-                                                                "binding_condition": "always"
-                                                            },
-                                                            {
-                                                                "binding_type": "view",
-                                                                "source_property_name": "('§z' + #dur_max_value)",
-                                                                "target_property_name": "#text",
-                                                                "binding_condition": "always"
-                                                            }
-                                                        ]
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    }
-                                ]
-                            }
                         }
                     ]
                 }
@@ -830,17 +727,199 @@
         "anchor_from": "bottom_middle",
         "anchor_to": "bottom_middle",
         "offset": [
-            124,
-            "-1.75%"
+            114,
+            -3
         ],
         "layer": 28,
         "size": [
-            "100%cm",
-            "100%cm"
+            32,
+            34
         ],
         "controls": [
             {
                 "content@insight_hud_durability.durability_indicator": {}
+            },
+            {
+                "top": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
+                    ],
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "left",
+                    "anchor_from": "center",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        12,
+                        -5
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(('%.12s' * #hands) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "bottom": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
+                    ],
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "left",
+                    "anchor_from": "center",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        12,
+                        5
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.24s' * #hands) - ('%.12s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#caption = '') and ((#caption - '/') = #caption))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "side": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
+                    ],
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "left",
+                    "anchor_from": "center",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        12,
+                        5
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.36s' * #hands) - ('%.24s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "inline": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        38,
+                        10
+                    ],
+                    "font_scale_factor": 0.65,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "center",
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [
+                        0,
+                        13
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.24s' * #hands) - ('%.12s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not ((#caption - '/') = #caption))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "separator": {
+                    "type": "image",
+                    "texture": "textures/ui/white",
+                    "size": [
+                        19,
+                        1
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                        12,
+                        0
+                    ],
+                    "layer": 4,
+                    "alpha": 0.85,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "side",
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
             }
         ],
         "bindings": [
@@ -873,6 +952,7 @@
         "$icon_texture_9|default": "textures/ui/empty_armor_slot_shield",
         "$icon_texture_10|default": "textures/ui/empty_armor_slot_helmet",
         "$bar_bindings|default": [],
+        "$hide_slot_values|default": false,
         "$values_visible_bindings|default": [],
         "$current_text_bindings|default": [],
         "$max_text_bindings|default": [],
@@ -968,7 +1048,11 @@
                             "icon_9@insight_hud_durability.equipment_icon_variant": {
                                 "$data_control": "$data_control",
                                 "$icon_texture": "$icon_texture_9",
-                                "$icon_code": 9
+                                "$icon_code": 9,
+                                "$variant_offset": [
+                                    0,
+                                    -1
+                                ]
                             }
                         },
                         {
@@ -1009,6 +1093,7 @@
             {
                 "values_positioner": {
                     "type": "panel",
+                    "ignored": "$hide_slot_values",
                     "size": [
                         18,
                         "100%cm"
@@ -1112,7 +1197,12 @@
                 "target_property_name": "#visible",
                 "binding_condition": "always"
             }
-        ]
+        ],
+        "$variant_offset|default": [
+            0,
+            0
+        ],
+        "offset": "$variant_offset"
     },
     "equipment_spacer": {
         "type": "panel",
@@ -1959,13 +2049,13 @@
         "anchor_from": "bottom_middle",
         "anchor_to": "bottom_middle",
         "offset": [
-            -108,
-            1.0
+            -114,
+            -3
         ],
         "layer": 28,
         "size": [
             32,
-            27
+            34
         ],
         "controls": [
             {
@@ -2012,43 +2102,191 @@
                             "binding_condition": "always"
                         }
                     ],
-                    "$values_visible_bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "equipment_offhand_data",
-                            "source_property_name": "(#equip_visible > 0)",
-                            "target_property_name": "#visible",
-                            "binding_condition": "always"
-                        }
+                    "$hide_slot_values": true,
+                    "size": [
+                        32,
+                        18
+                    ]
+                }
+            },
+            {
+                "top": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
                     ],
-                    "$current_text_bindings": [
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "right",
+                    "anchor_from": "center",
+                    "anchor_to": "right_middle",
+                    "offset": [
+                        -12,
+                        -5
+                    ],
+                    "bindings": [
                         {
                             "binding_type": "view",
-                            "source_control_name": "equipment_offhand_data",
-                            "source_property_name": "#equip_current",
-                            "target_property_name": "#equip_current_value",
-                            "binding_condition": "always"
+                            "source_property_name": "((('%.48s' * #hands) - ('%.36s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "('§z' + #equip_current_value)",
-                            "target_property_name": "#text",
-                            "binding_condition": "always"
-                        }
-                    ],
-                    "$max_text_bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "equipment_offhand_data",
-                            "source_property_name": "#equip_max",
-                            "target_property_name": "#equip_max_value",
-                            "binding_condition": "always"
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
                         },
                         {
                             "binding_type": "view",
-                            "source_property_name": "('§z' + #equip_max_value)",
-                            "target_property_name": "#text",
-                            "binding_condition": "always"
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "bottom": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
+                    ],
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "right",
+                    "anchor_from": "center",
+                    "anchor_to": "right_middle",
+                    "offset": [
+                        -12,
+                        5
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.60s' * #hands) - ('%.48s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#caption = '') and ((#caption - '/') = #caption))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "side": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        "default",
+                        "default"
+                    ],
+                    "font_scale_factor": 0.8,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "right",
+                    "anchor_from": "center",
+                    "anchor_to": "right_middle",
+                    "offset": [
+                        -12,
+                        5
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.72s' * #hands) - ('%.60s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "inline": {
+                    "type": "label",
+                    "localize": false,
+                    "text": "#text",
+                    "size": [
+                        38,
+                        10
+                    ],
+                    "font_scale_factor": 0.65,
+                    "shadow": true,
+                    "layer": 4,
+                    "text_alignment": "center",
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [
+                        0,
+                        13
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((('%.60s' * #hands) - ('%.48s' * #hands)) - '~')",
+                            "target_property_name": "#caption",
+                            "source_control_name": "hand_data"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not ((#caption - '/') = #caption))",
+                            "target_property_name": "#visible"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "('§' + #caption)",
+                            "target_property_name": "#text"
+                        }
+                    ]
+                }
+            },
+            {
+                "separator": {
+                    "type": "image",
+                    "texture": "textures/ui/white",
+                    "size": [
+                        19,
+                        1
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "right_middle",
+                    "offset": [
+                        -12,
+                        0
+                    ],
+                    "layer": 4,
+                    "alpha": 0.85,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "side",
+                            "source_property_name": "(not (#caption = ''))",
+                            "target_property_name": "#visible"
                         }
                     ]
                 }
@@ -2068,14 +2306,23 @@
                         {
                             "durability": {
                                 "type": "panel",
-                                "size": ["100%", 1],
+                                "size": [
+                                    "100%",
+                                    1
+                                ],
                                 "controls": [
-                                    {"right_hotbar@insight_hud_durability.durability_position_right_hotbar": {}},
-                                    {"left_hotbar_offhand@insight_hud_durability.equipment_offhand_position_left_hotbar": {}}
+                                    {
+                                        "right_hotbar@insight_hud_durability.durability_position_right_hotbar": {}
+                                    },
+                                    {
+                                        "left_hotbar_offhand@insight_hud_durability.equipment_offhand_position_left_hotbar": {}
+                                    }
                                 ]
                             }
                         },
-                        {"xp_clearance@insight_progress_bars.clearance": {}}
+                        {
+                            "xp_clearance@insight_progress_bars.clearance": {}
+                        }
                     ]
                 }
             },
@@ -2096,6 +2343,39 @@
                 "source_property_name": "#show_survival_ui",
                 "target_property_name": "#visible",
                 "binding_condition": "always"
+            }
+        ]
+    },
+    "hand_data": {
+        "type": "panel",
+        "size": [
+            0,
+            0
+        ],
+        "property_bag": {
+            "#hand_subtitle": ""
+        },
+        "bindings": [
+            {
+                "binding_name": "#hud_title_text_string"
+            },
+            {
+                "binding_name": "#hud_subtitle_text_string"
+            },
+            {
+                "binding_name": "#hud_subtitle_text_string",
+                "binding_name_override": "#hand_subtitle",
+                "binding_condition": "visibility_changed"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(#hand_subtitle - 'insight_hud:')",
+                "target_property_name": "#hands"
+            },
+            {
+                "binding_type": "view",
+                "source_property_name": "(not (#hand_subtitle = #hud_subtitle_text_string) and (('%.12s' * #hud_title_text_string) = 'insight_hud:') and (('%.12s' * #hud_subtitle_text_string) = 'insight_hud:'))",
+                "target_property_name": "#visible"
             }
         ]
     }

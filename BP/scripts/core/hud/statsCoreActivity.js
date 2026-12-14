@@ -19,14 +19,24 @@ function sanitizeText(value, maxLength) {
     .slice(0, maxLength);
 }
 
-function encodeActivity(primary, attributes, levelUps) {
-  return `${sanitizeText(primary, PRIMARY_FIELD_LENGTH).padEnd(
-    PRIMARY_FIELD_LENGTH,
-    "~",
-  )}${sanitizeText(attributes, ATTRIBUTES_FIELD_LENGTH).padEnd(
-    ATTRIBUTES_FIELD_LENGTH,
-    "~",
-  )}${sanitizeText(levelUps, 256)}`;
+// JSON UI slices fixed fields in UTF-8 bytes. Color codes and translated
+// names must not shift the next line into the preceding one.
+function activityField(value, width) {
+  let text = "";
+  for (const character of sanitizeText(value, width)) {
+    const code = character.codePointAt(0);
+    const bytes = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+    if (width < bytes) break;
+    text += character;
+    width -= bytes;
+  }
+  return text + "~".repeat(width);
+}
+
+export function encodeActivity(primary, attributes, levelUps) {
+  return activityField(primary, PRIMARY_FIELD_LENGTH)
+    + activityField(attributes, ATTRIBUTES_FIELD_LENGTH)
+    + sanitizeText(levelUps, 256);
 }
 
 function getPlayerById(playerId) {

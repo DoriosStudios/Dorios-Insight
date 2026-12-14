@@ -5,47 +5,161 @@
     "size": ["100%", "100%"],
     "layer": 19,
     "controls": [
-      { "deposit_data@insight_deposit.data": {} },
-      { "effect_0_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:duration:" } },
-      { "effect_0_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:name:" } },
-      { "effect_0_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:0:glyph:" } },
-      { "effect_1_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:1:duration:" } },
-      { "effect_1_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:1:name:" } },
-      { "effect_1_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:1:glyph:" } },
-      { "effect_2_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:2:duration:" } },
-      { "effect_2_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:2:name:" } },
-      { "effect_2_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:2:glyph:" } },
-      { "effect_3_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:3:duration:" } },
-      { "effect_3_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:3:name:" } },
-      { "effect_3_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:3:glyph:" } },
-      { "effect_4_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:4:duration:" } },
-      { "effect_4_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:4:name:" } },
-      { "effect_4_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:4:glyph:" } },
-      { "effect_5_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:5:duration:" } },
-      { "effect_5_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:5:name:" } },
-      { "effect_5_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:5:glyph:" } },
-      { "effect_6_duration_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:6:duration:" } },
-      { "effect_6_name_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:6:name:" } },
-      { "effect_6_glyph_data@insight_custom_effects.effect_field_data": { "$update_string": "ds:insight:effects:v1:6:glyph:" } },
+      {"deposit_data@insight_deposit.data": {}},
       {
-        "effects_stack": {
+        "effect_0_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:0:duration:"}
+      },
+      {
+        "effect_0_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:0:name:"}
+      },
+      {
+        "effect_0_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:0:glyph:"}
+      },
+      {
+        "effect_1_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:1:duration:"}
+      },
+      {
+        "effect_1_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:1:name:"}
+      },
+      {
+        "effect_1_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:1:glyph:"}
+      },
+      {
+        "effect_2_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:2:duration:"}
+      },
+      {
+        "effect_2_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:2:name:"}
+      },
+      {
+        "effect_2_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:2:glyph:"}
+      },
+      {
+        "effect_3_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:3:duration:"}
+      },
+      {
+        "effect_3_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:3:name:"}
+      },
+      {
+        "effect_3_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:3:glyph:"}
+      },
+      {
+        "effect_4_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:4:duration:"}
+      },
+      {
+        "effect_4_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:4:name:"}
+      },
+      {
+        "effect_4_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:4:glyph:"}
+      },
+      {
+        "effect_5_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:5:duration:"}
+      },
+      {
+        "effect_5_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:5:name:"}
+      },
+      {
+        "effect_5_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:5:glyph:"}
+      },
+      {
+        "effect_6_duration_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:6:duration:"}
+      },
+      {
+        "effect_6_name_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:6:name:"}
+      },
+      {
+        "effect_6_glyph_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:6:glyph:"}
+      },
+      {
+        "effect_layout_data@insight_custom_effects.effect_field_data": {"$update_string": "ds:insight:effects:v1:layout:"}
+      },
+      {"effects_bag@insight_custom_effects.effect_field_data": {"$update_string": "insight_bag:"}},
+      {
+        "effects_lane": {
           "type": "stack_panel",
-          "orientation": "vertical",
-          "anchor_from": "top_right",
-          "anchor_to": "top_right",
-          "offset": [-34, 26],
-          "size": [178, "100%c"],
-          "bindings": [{ "binding_name": "#hud_visible", "binding_name_override": "#visible" }],
-          "layer": 20,
+          "orientation": "horizontal",
+          "size": [226, "100%"],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
           "controls": [
-            { "effect_0@insight_custom_effects.effect_row": { "$duration_control": "effect_0_duration_data", "$duration_update": "ds:insight:effects:v1:0:duration:", "$name_control": "effect_0_name_data", "$name_update": "ds:insight:effects:v1:0:name:", "$glyph_control": "effect_0_glyph_data", "$glyph_update": "ds:insight:effects:v1:0:glyph:" } },
-            { "effect_1@insight_custom_effects.effect_row": { "$duration_control": "effect_1_duration_data", "$duration_update": "ds:insight:effects:v1:1:duration:", "$name_control": "effect_1_name_data", "$name_update": "ds:insight:effects:v1:1:name:", "$glyph_control": "effect_1_glyph_data", "$glyph_update": "ds:insight:effects:v1:1:glyph:" } },
-            { "effect_2@insight_custom_effects.effect_row": { "$duration_control": "effect_2_duration_data", "$duration_update": "ds:insight:effects:v1:2:duration:", "$name_control": "effect_2_name_data", "$name_update": "ds:insight:effects:v1:2:name:", "$glyph_control": "effect_2_glyph_data", "$glyph_update": "ds:insight:effects:v1:2:glyph:" } },
-            { "effect_3@insight_custom_effects.effect_row": { "$duration_control": "effect_3_duration_data", "$duration_update": "ds:insight:effects:v1:3:duration:", "$name_control": "effect_3_name_data", "$name_update": "ds:insight:effects:v1:3:name:", "$glyph_control": "effect_3_glyph_data", "$glyph_update": "ds:insight:effects:v1:3:glyph:" } },
-            { "effect_4@insight_custom_effects.effect_row": { "$duration_control": "effect_4_duration_data", "$duration_update": "ds:insight:effects:v1:4:duration:", "$name_control": "effect_4_name_data", "$name_update": "ds:insight:effects:v1:4:name:", "$glyph_control": "effect_4_glyph_data", "$glyph_update": "ds:insight:effects:v1:4:glyph:" } },
-            { "effect_5@insight_custom_effects.effect_row": { "$duration_control": "effect_5_duration_data", "$duration_update": "ds:insight:effects:v1:5:duration:", "$name_control": "effect_5_name_data", "$name_update": "ds:insight:effects:v1:5:name:", "$glyph_control": "effect_5_glyph_data", "$glyph_update": "ds:insight:effects:v1:5:glyph:" } },
-            { "effect_6@insight_custom_effects.effect_row": { "$duration_control": "effect_6_duration_data", "$duration_update": "ds:insight:effects:v1:6:duration:", "$name_control": "effect_6_name_data", "$name_update": "ds:insight:effects:v1:6:name:", "$glyph_control": "effect_6_glyph_data", "$glyph_update": "ds:insight:effects:v1:6:glyph:" } },
-            { "deposit_notices@insight_deposit.root": {} }
+            {
+              "clearance@insight_inventory.side_clearance": {
+                "$inventory_source": "effects_bag",
+                "$show_clearance": "(not (((#stored_field_text - ('%.120s' * #stored_field_text)) = 'v_bottom_right') or ((#stored_field_text - ('%.120s' * #stored_field_text)) = 'v_top_right')))"
+              }
+            },
+            {
+              "effects_content": {
+                "type": "panel",
+                "size": [178, "100%"],
+                "controls": [
+                  {
+                    "deposit_notices@insight_deposit.root": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [-36, 145],
+                      "size": [142, 44],
+                      "layer": 20,
+                      "bindings": [{"binding_name": "#hud_visible", "binding_name_override": "#visible"}]
+                    }
+                  },
+                  {
+                    "effects_stack": {
+                      "type": "panel",
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [-36, 47],
+                      "size": [142, 98],
+                      "bindings": [{"binding_name": "#hud_visible", "binding_name_override": "#visible"}],
+                      "layer": 20,
+                      "controls": [
+                        {
+                          "effect_0@insight_custom_effects.effect_row": {"$duration_control": "effect_0_duration_data", "$duration_update": "ds:insight:effects:v1:0:duration:", "$name_control": "effect_0_name_data", "$name_update": "ds:insight:effects:v1:0:name:", "$glyph_control": "effect_0_glyph_data", "$glyph_update": "ds:insight:effects:v1:0:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 0]}
+                        },
+                        {
+                          "effect_1@insight_custom_effects.effect_row": {"$duration_control": "effect_1_duration_data", "$duration_update": "ds:insight:effects:v1:1:duration:", "$name_control": "effect_1_name_data", "$name_update": "ds:insight:effects:v1:1:name:", "$glyph_control": "effect_1_glyph_data", "$glyph_update": "ds:insight:effects:v1:1:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 14]}
+                        },
+                        {
+                          "effect_2@insight_custom_effects.effect_row": {"$duration_control": "effect_2_duration_data", "$duration_update": "ds:insight:effects:v1:2:duration:", "$name_control": "effect_2_name_data", "$name_update": "ds:insight:effects:v1:2:name:", "$glyph_control": "effect_2_glyph_data", "$glyph_update": "ds:insight:effects:v1:2:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 28]}
+                        },
+                        {
+                          "effect_3@insight_custom_effects.effect_row": {"$duration_control": "effect_3_duration_data", "$duration_update": "ds:insight:effects:v1:3:duration:", "$name_control": "effect_3_name_data", "$name_update": "ds:insight:effects:v1:3:name:", "$glyph_control": "effect_3_glyph_data", "$glyph_update": "ds:insight:effects:v1:3:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 42]}
+                        },
+                        {
+                          "effect_4@insight_custom_effects.effect_row": {"$duration_control": "effect_4_duration_data", "$duration_update": "ds:insight:effects:v1:4:duration:", "$name_control": "effect_4_name_data", "$name_update": "ds:insight:effects:v1:4:name:", "$glyph_control": "effect_4_glyph_data", "$glyph_update": "ds:insight:effects:v1:4:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 56]}
+                        },
+                        {
+                          "effect_5@insight_custom_effects.effect_row": {"$duration_control": "effect_5_duration_data", "$duration_update": "ds:insight:effects:v1:5:duration:", "$name_control": "effect_5_name_data", "$name_update": "ds:insight:effects:v1:5:name:", "$glyph_control": "effect_5_glyph_data", "$glyph_update": "ds:insight:effects:v1:5:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 70]}
+                        },
+                        {
+                          "effect_6@insight_custom_effects.effect_row": {"$duration_control": "effect_6_duration_data", "$duration_update": "ds:insight:effects:v1:6:duration:", "$name_control": "effect_6_name_data", "$name_update": "ds:insight:effects:v1:6:name:", "$glyph_control": "effect_6_glyph_data", "$glyph_update": "ds:insight:effects:v1:6:glyph:", "anchor_from": "top_right", "anchor_to": "top_right", "offset": [0, 84]}
+                        },
+                        {
+                          "icon_0@insight_custom_effects.mini_effect": {"$name_control": "effect_0_name_data", "$name_update": "ds:insight:effects:v1:0:name:", "$glyph_control": "effect_0_glyph_data", "$glyph_update": "ds:insight:effects:v1:0:glyph:", "$clip_source": "(((('%.4s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.1s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [0, 0], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_1@insight_custom_effects.mini_effect": {"$name_control": "effect_1_name_data", "$name_update": "ds:insight:effects:v1:1:name:", "$glyph_control": "effect_1_glyph_data", "$glyph_update": "ds:insight:effects:v1:1:glyph:", "$clip_source": "(((('%.7s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.4s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [-17, 0], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_2@insight_custom_effects.mini_effect": {"$name_control": "effect_2_name_data", "$name_update": "ds:insight:effects:v1:2:name:", "$glyph_control": "effect_2_glyph_data", "$glyph_update": "ds:insight:effects:v1:2:glyph:", "$clip_source": "(((('%.10s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.7s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [-34, 0], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_3@insight_custom_effects.mini_effect": {"$name_control": "effect_3_name_data", "$name_update": "ds:insight:effects:v1:3:name:", "$glyph_control": "effect_3_glyph_data", "$glyph_update": "ds:insight:effects:v1:3:glyph:", "$clip_source": "(((('%.13s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.10s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [-51, 0], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_4@insight_custom_effects.mini_effect": {"$name_control": "effect_4_name_data", "$name_update": "ds:insight:effects:v1:4:name:", "$glyph_control": "effect_4_glyph_data", "$glyph_update": "ds:insight:effects:v1:4:glyph:", "$clip_source": "(((('%.16s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.13s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [0, 17], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_5@insight_custom_effects.mini_effect": {"$name_control": "effect_5_name_data", "$name_update": "ds:insight:effects:v1:5:name:", "$glyph_control": "effect_5_glyph_data", "$glyph_update": "ds:insight:effects:v1:5:glyph:", "$clip_source": "(((('%.19s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.16s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [-17, 17], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        },
+                        {
+                          "icon_6@insight_custom_effects.mini_effect": {"$name_control": "effect_6_name_data", "$name_update": "ds:insight:effects:v1:6:name:", "$glyph_control": "effect_6_glyph_data", "$glyph_update": "ds:insight:effects:v1:6:glyph:", "$clip_source": "(((('%.22s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) - ('%.19s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))) * 1) - 100)", "offset": [-34, 17], "anchor_from": "top_right", "anchor_to": "top_right"}
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           ]
         }
       }
@@ -55,22 +169,49 @@
     "$update_string|default": "ds:insight:effects:v1:unused:",
     "type": "panel",
     "size": [0, 0],
-    "property_bag": {
-      "#stored_field_text": ""
-    },
+    "property_bag": {"#stored_field_text": ""},
     "bindings": [
-      {
-        "binding_name": "#hud_title_text_string"
-      },
+      {"binding_name": "#hud_title_text_string"},
       {
         "binding_name": "#hud_title_text_string",
         "binding_name_override": "#stored_field_text",
         "binding_condition": "visibility_changed"
       },
+      {"binding_type": "view", "source_property_name": "(not (#hud_title_text_string = #stored_field_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))", "target_property_name": "#visible"}
+    ]
+  },
+  "effect_sprite": {
+    "type": "image",
+    "size": ["100%", "100%"],
+    "bindings": [
+      {"binding_type": "view", "source_control_name": "$glyph_control", "source_property_name": "((#stored_field_text - $glyph_update) = $code)", "target_property_name": "#visible"}
+    ]
+  },
+  "effect_icon": {
+    "type": "panel",
+    "size": [14, 14],
+    "layer": 1,
+    "controls": [
+      {"marked@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/marked", "$code": "\uF530"}},
+      {"bleeding@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/bleeding", "$code": "\uF56C"}},
+      {"blessed@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/blessed", "$code": "\uF599"}},
+      {"cursed@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/cursed", "$code": "\uF520"}},
+      {"berserk@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/berserk", "$code": "\uF510"}},
+      {"adaptive_resilience@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/adaptive_resilience", "$code": "\uF5B9"}},
+      {"soul_collector@insight_custom_effects.effect_sprite": {"texture": "textures/insight/effects/soul_collector", "$code": "\uF532"}},
       {
-        "binding_type": "view",
-        "source_property_name": "(not (#hud_title_text_string = #stored_field_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))",
-        "target_property_name": "#visible"
+        "custom_glyph": {
+          "type": "label",
+          "size": ["default", "default"],
+          "text": "#text",
+          "localize": false,
+          "shadow": true,
+          "font_scale_factor": 0.89,
+          "bindings": [
+            {"binding_type": "view", "source_control_name": "$glyph_control", "source_property_name": "(#stored_field_text - $glyph_update)", "target_property_name": "#text"},
+            {"binding_type": "view", "source_property_name": "((not (#text = '\uF530')) and (not (#text = '\uF56C')) and (not (#text = '\uF599')) and (not (#text = '\uF520')) and (not (#text = '\uF510')) and (not (#text = '\uF5B9')) and (not (#text = '\uF532')))", "target_property_name": "#visible"}
+          ]
+        }
       }
     ]
   },
@@ -81,58 +222,111 @@
     "$name_update|default": "ds:insight:effects:v1:0:name:",
     "$glyph_control|default": "effect_0_glyph_data",
     "$glyph_update|default": "ds:insight:effects:v1:0:glyph:",
-    "type": "stack_panel",
-    "orientation": "horizontal",
-    "size": [178, 19],
+    "type": "panel",
+    "size": [142, 14],
     "controls": [
       {
-        "duration": {
-          "type": "label",
-          "size": [66, 18],
-          "text": "#text",
-          "localize": false,
-          "shadow": true,
-          "font_scale_factor": 0.85,
-          "text_alignment": "right",
-          "color": [0.78, 0.78, 0.78],
-          "bindings": [
-            { "binding_type": "view", "source_control_name": "$duration_control", "source_property_name": "(#stored_field_text - $duration_update)", "target_property_name": "#text" }
+        "caption": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%c", 14],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [-16, 2],
+          "controls": [
+            {
+              "name": {
+                "type": "label",
+                "size": ["default", "default"],
+                "text": "#text",
+                "localize": false,
+                "shadow": true,
+                "font_scale_factor": 0.68,
+                "color": "$tool_tip_text",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [-3, 0],
+                "bindings": [
+                  {"binding_type": "view", "source_control_name": "$name_control", "source_property_name": "(#stored_field_text - $name_update)", "target_property_name": "#text"},
+                  {"binding_type": "view", "source_control_name": "effect_layout_data", "source_property_name": "(('%.1s' * (#stored_field_text - 'ds:insight:effects:v1:layout:')) = 'f')", "target_property_name": "#visible"}
+                ]
+              }
+            },
+            {
+              "timer": {
+                "type": "image",
+                "texture": "textures/ui/Black",
+                "alpha": 0.42,
+                "propagate_alpha": false,
+                "size": ["100%c + 4px", 10],
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "controls": [
+                  {
+                    "duration": {
+                      "type": "label",
+                      "size": ["default", "default"],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "layer": 1,
+                      "text": "#text",
+                      "localize": false,
+                      "shadow": true,
+                      "font_scale_factor": 0.68,
+                      "color": [0.9, 0.9, 0.9],
+                      "bindings": [
+                        {"binding_type": "view", "source_control_name": "$duration_control", "source_property_name": "(#stored_field_text - $duration_update)", "target_property_name": "#text"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           ]
         }
       },
+      {"icon@insight_custom_effects.effect_icon": {"anchor_from": "right_middle", "anchor_to": "right_middle"}}
+    ],
+    "bindings": [
+      {"binding_type": "view", "source_control_name": "effect_layout_data", "source_property_name": "('%.1s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))", "target_property_name": "#insight_effect_mode", "binding_condition": "always"},
+      {"binding_type": "view", "source_control_name": "$name_control", "source_property_name": "(#stored_field_text - $name_update)", "target_property_name": "#row_name", "binding_condition": "always"},
+      {"binding_type": "view", "source_control_name": "$glyph_control", "source_property_name": "(#stored_field_text - $glyph_update)", "target_property_name": "#row_glyph", "binding_condition": "always"},
+      {"binding_type": "view", "source_property_name": "((not (#insight_effect_mode = 'm')) and (not (#row_name = '') or not (#row_glyph = '')))", "target_property_name": "#visible", "binding_condition": "always"}
+    ],
+    "property_bag": {"#insight_effect_mode": "c", "#row_name": "", "#row_glyph": ""}
+  },
+  "mini_effect": {
+    "type": "panel",
+    "size": [17, 17],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "bindings": [
+      {"binding_type": "view", "source_control_name": "effect_layout_data", "source_property_name": "('%.1s' * (#stored_field_text - 'ds:insight:effects:v1:layout:'))", "target_property_name": "#insight_effect_mode", "binding_condition": "always"},
+      {"binding_type": "view", "source_control_name": "$name_control", "source_property_name": "(#stored_field_text - $name_update)", "target_property_name": "#row_name", "binding_condition": "always"},
+      {"binding_type": "view", "source_control_name": "$glyph_control", "source_property_name": "(#stored_field_text - $glyph_update)", "target_property_name": "#row_glyph", "binding_condition": "always"},
+      {"binding_type": "view", "source_property_name": "((#insight_effect_mode = 'm') and (not (#row_name = '') or not (#row_glyph = '')))", "target_property_name": "#visible", "binding_condition": "always"}
+    ],
+    "controls": [
+      {"icon@insight_custom_effects.effect_icon": {"anchor_from": "top_middle", "anchor_to": "top_middle"}},
       {
-        "name": {
-          "type": "label",
-          "size": [88, 18],
-          "text": "#text",
-          "localize": false,
-          "shadow": true,
-          "font_scale_factor": 0.85,
-          "text_alignment": "right",
-          "color": "$tool_tip_text",
+        "time_left": {
+          "type": "image",
+          "layer": 1,
+          "texture": "textures/insight/pickup_time",
+          "size": [13, 1],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -1],
+          "clip_direction": "left",
+          "clip_pixelperfect": false,
+          "keep_ratio": false,
           "bindings": [
-            { "binding_type": "view", "source_control_name": "$name_control", "source_property_name": "(#stored_field_text - $name_update)", "target_property_name": "#text" }
-          ]
-        }
-      },
-      {
-        "glyph": {
-          "type": "label",
-          "size": [24, 18],
-          "text": "#text",
-          "localize": false,
-          "shadow": true,
-          "font_scale_factor": 1.05,
-          "text_alignment": "center",
-          "color": "$tool_tip_text",
-          "bindings": [
-            { "binding_type": "view", "source_control_name": "$glyph_control", "source_property_name": "(#stored_field_text - $glyph_update)", "target_property_name": "#text" }
+            {"binding_type": "view", "source_control_name": "effect_layout_data", "source_property_name": "$clip_source", "target_property_name": "#spent"},
+            {"binding_type": "view", "source_property_name": "(#spent * .01)", "target_property_name": "#clip_ratio"}
           ]
         }
       }
     ],
-    "bindings": [
-      { "binding_type": "view", "source_control_name": "$name_control", "source_property_name": "(not ((#stored_field_text - $name_update) = ''))", "target_property_name": "#visible" }
-    ]
+    "property_bag": {"#insight_effect_mode": "c", "#row_name": "", "#row_glyph": ""}
   }
 }

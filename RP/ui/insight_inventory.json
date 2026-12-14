@@ -1,0 +1,226 @@
+{
+  "namespace": "insight_inventory",
+  "side_clearance": {
+    "type": "panel",
+    "size": [48, 1],
+    "bindings": [
+      {"binding_type": "view", "source_control_name": "$inventory_source", "source_property_name": "$show_clearance", "target_property_name": "#visible", "binding_condition": "always"}
+    ]
+  },
+  "grid_base": {
+    "$corner|default": "bottom_right",
+    "$hotbar_collection_name": "hotbar_items",
+    "type": "panel",
+    "anchor_from": "$corner",
+    "anchor_to": "$corner",
+    "layer": 20,
+    "property_bag": { "#bag_position": "" },
+    "bindings": [
+      {"binding_name": "#hud_visible"},
+      {"binding_type": "view", "source_control_name": "inventory_corner", "source_property_name": "(#stored_field_text - ('%.120s' * #stored_field_text))", "target_property_name": "#bag_position"},
+      {"binding_type": "view", "source_property_name": "(#hud_visible and (#bag_position = $layout))", "target_property_name": "#visible"}
+    ]
+  },
+  "grid@insight_inventory.grid_base": {
+    "size": [126, 42],
+    "controls": [
+      {
+        "icons": {
+          "type": "collection_panel",
+          "collection_name": "$hotbar_collection_name",
+          "size": ["100%", "100%"],
+          "controls": [
+          {"slot_9@insight_inventory.slot": {"collection_index": 9, "offset": [0, 0]}},
+          {"slot_10@insight_inventory.slot": {"collection_index": 10, "offset": [14, 0]}},
+          {"slot_11@insight_inventory.slot": {"collection_index": 11, "offset": [28, 0]}},
+          {"slot_12@insight_inventory.slot": {"collection_index": 12, "offset": [42, 0]}},
+          {"slot_13@insight_inventory.slot": {"collection_index": 13, "offset": [56, 0]}},
+          {"slot_14@insight_inventory.slot": {"collection_index": 14, "offset": [70, 0]}},
+          {"slot_15@insight_inventory.slot": {"collection_index": 15, "offset": [84, 0]}},
+          {"slot_16@insight_inventory.slot": {"collection_index": 16, "offset": [98, 0]}},
+          {"slot_17@insight_inventory.slot": {"collection_index": 17, "offset": [112, 0]}},
+          {"slot_18@insight_inventory.slot": {"collection_index": 18, "offset": [0, 14]}},
+          {"slot_19@insight_inventory.slot": {"collection_index": 19, "offset": [14, 14]}},
+          {"slot_20@insight_inventory.slot": {"collection_index": 20, "offset": [28, 14]}},
+          {"slot_21@insight_inventory.slot": {"collection_index": 21, "offset": [42, 14]}},
+          {"slot_22@insight_inventory.slot": {"collection_index": 22, "offset": [56, 14]}},
+          {"slot_23@insight_inventory.slot": {"collection_index": 23, "offset": [70, 14]}},
+          {"slot_24@insight_inventory.slot": {"collection_index": 24, "offset": [84, 14]}},
+          {"slot_25@insight_inventory.slot": {"collection_index": 25, "offset": [98, 14]}},
+          {"slot_26@insight_inventory.slot": {"collection_index": 26, "offset": [112, 14]}},
+          {"slot_27@insight_inventory.slot": {"collection_index": 27, "offset": [0, 28]}},
+          {"slot_28@insight_inventory.slot": {"collection_index": 28, "offset": [14, 28]}},
+          {"slot_29@insight_inventory.slot": {"collection_index": 29, "offset": [28, 28]}},
+          {"slot_30@insight_inventory.slot": {"collection_index": 30, "offset": [42, 28]}},
+          {"slot_31@insight_inventory.slot": {"collection_index": 31, "offset": [56, 28]}},
+          {"slot_32@insight_inventory.slot": {"collection_index": 32, "offset": [70, 28]}},
+          {"slot_33@insight_inventory.slot": {"collection_index": 33, "offset": [84, 28]}},
+          {"slot_34@insight_inventory.slot": {"collection_index": 34, "offset": [98, 28]}},
+          {"slot_35@insight_inventory.slot": {"collection_index": 35, "offset": [112, 28]}}
+          ]
+        }
+      },
+      {"amount_9@insight_inventory.count_9": {"offset": [14, 14]}},
+      {"amount_10@insight_inventory.count_10": {"offset": [28, 14]}},
+      {"amount_11@insight_inventory.count_11": {"offset": [42, 14]}},
+      {"amount_12@insight_inventory.count_12": {"offset": [56, 14]}},
+      {"amount_13@insight_inventory.count_13": {"offset": [70, 14]}},
+      {"amount_14@insight_inventory.count_14": {"offset": [84, 14]}},
+      {"amount_15@insight_inventory.count_15": {"offset": [98, 14]}},
+      {"amount_16@insight_inventory.count_16": {"offset": [112, 14]}},
+      {"amount_17@insight_inventory.count_17": {"offset": [126, 14]}},
+      {"amount_18@insight_inventory.count_18": {"offset": [14, 28]}},
+      {"amount_19@insight_inventory.count_19": {"offset": [28, 28]}},
+      {"amount_20@insight_inventory.count_20": {"offset": [42, 28]}},
+      {"amount_21@insight_inventory.count_21": {"offset": [56, 28]}},
+      {"amount_22@insight_inventory.count_22": {"offset": [70, 28]}},
+      {"amount_23@insight_inventory.count_23": {"offset": [84, 28]}},
+      {"amount_24@insight_inventory.count_24": {"offset": [98, 28]}},
+      {"amount_25@insight_inventory.count_25": {"offset": [112, 28]}},
+      {"amount_26@insight_inventory.count_26": {"offset": [126, 28]}},
+      {"amount_27@insight_inventory.count_27": {"offset": [14, 42]}},
+      {"amount_28@insight_inventory.count_28": {"offset": [28, 42]}},
+      {"amount_29@insight_inventory.count_29": {"offset": [42, 42]}},
+      {"amount_30@insight_inventory.count_30": {"offset": [56, 42]}},
+      {"amount_31@insight_inventory.count_31": {"offset": [70, 42]}},
+      {"amount_32@insight_inventory.count_32": {"offset": [84, 42]}},
+      {"amount_33@insight_inventory.count_33": {"offset": [98, 42]}},
+      {"amount_34@insight_inventory.count_34": {"offset": [112, 42]}},
+      {"amount_35@insight_inventory.count_35": {"offset": [126, 42]}}
+    ]
+  },
+  "vertical@insight_inventory.grid_base": {
+    "size": [42, 126],
+    "controls": [
+      {
+        "icons": {
+          "type": "collection_panel",
+          "collection_name": "$hotbar_collection_name",
+          "size": ["100%", "100%"],
+          "controls": [
+          {"slot_9@insight_inventory.slot": {"collection_index": 9, "offset": [0, 0]}},
+          {"slot_10@insight_inventory.slot": {"collection_index": 10, "offset": [0, 14]}},
+          {"slot_11@insight_inventory.slot": {"collection_index": 11, "offset": [0, 28]}},
+          {"slot_12@insight_inventory.slot": {"collection_index": 12, "offset": [0, 42]}},
+          {"slot_13@insight_inventory.slot": {"collection_index": 13, "offset": [0, 56]}},
+          {"slot_14@insight_inventory.slot": {"collection_index": 14, "offset": [0, 70]}},
+          {"slot_15@insight_inventory.slot": {"collection_index": 15, "offset": [0, 84]}},
+          {"slot_16@insight_inventory.slot": {"collection_index": 16, "offset": [0, 98]}},
+          {"slot_17@insight_inventory.slot": {"collection_index": 17, "offset": [0, 112]}},
+          {"slot_18@insight_inventory.slot": {"collection_index": 18, "offset": [14, 0]}},
+          {"slot_19@insight_inventory.slot": {"collection_index": 19, "offset": [14, 14]}},
+          {"slot_20@insight_inventory.slot": {"collection_index": 20, "offset": [14, 28]}},
+          {"slot_21@insight_inventory.slot": {"collection_index": 21, "offset": [14, 42]}},
+          {"slot_22@insight_inventory.slot": {"collection_index": 22, "offset": [14, 56]}},
+          {"slot_23@insight_inventory.slot": {"collection_index": 23, "offset": [14, 70]}},
+          {"slot_24@insight_inventory.slot": {"collection_index": 24, "offset": [14, 84]}},
+          {"slot_25@insight_inventory.slot": {"collection_index": 25, "offset": [14, 98]}},
+          {"slot_26@insight_inventory.slot": {"collection_index": 26, "offset": [14, 112]}},
+          {"slot_27@insight_inventory.slot": {"collection_index": 27, "offset": [28, 0]}},
+          {"slot_28@insight_inventory.slot": {"collection_index": 28, "offset": [28, 14]}},
+          {"slot_29@insight_inventory.slot": {"collection_index": 29, "offset": [28, 28]}},
+          {"slot_30@insight_inventory.slot": {"collection_index": 30, "offset": [28, 42]}},
+          {"slot_31@insight_inventory.slot": {"collection_index": 31, "offset": [28, 56]}},
+          {"slot_32@insight_inventory.slot": {"collection_index": 32, "offset": [28, 70]}},
+          {"slot_33@insight_inventory.slot": {"collection_index": 33, "offset": [28, 84]}},
+          {"slot_34@insight_inventory.slot": {"collection_index": 34, "offset": [28, 98]}},
+          {"slot_35@insight_inventory.slot": {"collection_index": 35, "offset": [28, 112]}}
+          ]
+        }
+      },
+      {"amount_9@insight_inventory.count_9": {"offset": [14, 14]}},
+      {"amount_10@insight_inventory.count_10": {"offset": [14, 28]}},
+      {"amount_11@insight_inventory.count_11": {"offset": [14, 42]}},
+      {"amount_12@insight_inventory.count_12": {"offset": [14, 56]}},
+      {"amount_13@insight_inventory.count_13": {"offset": [14, 70]}},
+      {"amount_14@insight_inventory.count_14": {"offset": [14, 84]}},
+      {"amount_15@insight_inventory.count_15": {"offset": [14, 98]}},
+      {"amount_16@insight_inventory.count_16": {"offset": [14, 112]}},
+      {"amount_17@insight_inventory.count_17": {"offset": [14, 126]}},
+      {"amount_18@insight_inventory.count_18": {"offset": [28, 14]}},
+      {"amount_19@insight_inventory.count_19": {"offset": [28, 28]}},
+      {"amount_20@insight_inventory.count_20": {"offset": [28, 42]}},
+      {"amount_21@insight_inventory.count_21": {"offset": [28, 56]}},
+      {"amount_22@insight_inventory.count_22": {"offset": [28, 70]}},
+      {"amount_23@insight_inventory.count_23": {"offset": [28, 84]}},
+      {"amount_24@insight_inventory.count_24": {"offset": [28, 98]}},
+      {"amount_25@insight_inventory.count_25": {"offset": [28, 112]}},
+      {"amount_26@insight_inventory.count_26": {"offset": [28, 126]}},
+      {"amount_27@insight_inventory.count_27": {"offset": [42, 14]}},
+      {"amount_28@insight_inventory.count_28": {"offset": [42, 28]}},
+      {"amount_29@insight_inventory.count_29": {"offset": [42, 42]}},
+      {"amount_30@insight_inventory.count_30": {"offset": [42, 56]}},
+      {"amount_31@insight_inventory.count_31": {"offset": [42, 70]}},
+      {"amount_32@insight_inventory.count_32": {"offset": [42, 84]}},
+      {"amount_33@insight_inventory.count_33": {"offset": [42, 98]}},
+      {"amount_34@insight_inventory.count_34": {"offset": [42, 112]}},
+      {"amount_35@insight_inventory.count_35": {"offset": [42, 126]}}
+    ]
+  },
+  "quantity": {
+    "type": "label",
+    "localize": false,
+    "text": "#text",
+    "size": ["default", "default"],
+    "anchor_from": "top_left",
+    "anchor_to": "bottom_right",
+    "text_alignment": "right",
+    "font_scale_factor": 0.7,
+    "shadow": true,
+    "layer": 12,
+    "bindings": [
+      {"binding_type": "view", "source_control_name": "inventory_corner", "source_property_name": "$caption_source", "target_property_name": "#caption", "binding_condition": "always"},
+      {"binding_type": "view", "source_property_name": "(not (#caption = ''))", "target_property_name": "#visible"},
+      {"binding_type": "view", "source_property_name": "('§' + #caption)", "target_property_name": "#text"}
+    ]
+  },
+  "count_9@insight_inventory.quantity": {"$caption_source": "((('%.16s' * #stored_field_text) - ('%.12s' * #stored_field_text)) - '~')"},
+  "count_10@insight_inventory.quantity": {"$caption_source": "((('%.20s' * #stored_field_text) - ('%.16s' * #stored_field_text)) - '~')"},
+  "count_11@insight_inventory.quantity": {"$caption_source": "((('%.24s' * #stored_field_text) - ('%.20s' * #stored_field_text)) - '~')"},
+  "count_12@insight_inventory.quantity": {"$caption_source": "((('%.28s' * #stored_field_text) - ('%.24s' * #stored_field_text)) - '~')"},
+  "count_13@insight_inventory.quantity": {"$caption_source": "((('%.32s' * #stored_field_text) - ('%.28s' * #stored_field_text)) - '~')"},
+  "count_14@insight_inventory.quantity": {"$caption_source": "((('%.36s' * #stored_field_text) - ('%.32s' * #stored_field_text)) - '~')"},
+  "count_15@insight_inventory.quantity": {"$caption_source": "((('%.40s' * #stored_field_text) - ('%.36s' * #stored_field_text)) - '~')"},
+  "count_16@insight_inventory.quantity": {"$caption_source": "((('%.44s' * #stored_field_text) - ('%.40s' * #stored_field_text)) - '~')"},
+  "count_17@insight_inventory.quantity": {"$caption_source": "((('%.48s' * #stored_field_text) - ('%.44s' * #stored_field_text)) - '~')"},
+  "count_18@insight_inventory.quantity": {"$caption_source": "((('%.52s' * #stored_field_text) - ('%.48s' * #stored_field_text)) - '~')"},
+  "count_19@insight_inventory.quantity": {"$caption_source": "((('%.56s' * #stored_field_text) - ('%.52s' * #stored_field_text)) - '~')"},
+  "count_20@insight_inventory.quantity": {"$caption_source": "((('%.60s' * #stored_field_text) - ('%.56s' * #stored_field_text)) - '~')"},
+  "count_21@insight_inventory.quantity": {"$caption_source": "((('%.64s' * #stored_field_text) - ('%.60s' * #stored_field_text)) - '~')"},
+  "count_22@insight_inventory.quantity": {"$caption_source": "((('%.68s' * #stored_field_text) - ('%.64s' * #stored_field_text)) - '~')"},
+  "count_23@insight_inventory.quantity": {"$caption_source": "((('%.72s' * #stored_field_text) - ('%.68s' * #stored_field_text)) - '~')"},
+  "count_24@insight_inventory.quantity": {"$caption_source": "((('%.76s' * #stored_field_text) - ('%.72s' * #stored_field_text)) - '~')"},
+  "count_25@insight_inventory.quantity": {"$caption_source": "((('%.80s' * #stored_field_text) - ('%.76s' * #stored_field_text)) - '~')"},
+  "count_26@insight_inventory.quantity": {"$caption_source": "((('%.84s' * #stored_field_text) - ('%.80s' * #stored_field_text)) - '~')"},
+  "count_27@insight_inventory.quantity": {"$caption_source": "((('%.88s' * #stored_field_text) - ('%.84s' * #stored_field_text)) - '~')"},
+  "count_28@insight_inventory.quantity": {"$caption_source": "((('%.92s' * #stored_field_text) - ('%.88s' * #stored_field_text)) - '~')"},
+  "count_29@insight_inventory.quantity": {"$caption_source": "((('%.96s' * #stored_field_text) - ('%.92s' * #stored_field_text)) - '~')"},
+  "count_30@insight_inventory.quantity": {"$caption_source": "((('%.100s' * #stored_field_text) - ('%.96s' * #stored_field_text)) - '~')"},
+  "count_31@insight_inventory.quantity": {"$caption_source": "((('%.104s' * #stored_field_text) - ('%.100s' * #stored_field_text)) - '~')"},
+  "count_32@insight_inventory.quantity": {"$caption_source": "((('%.108s' * #stored_field_text) - ('%.104s' * #stored_field_text)) - '~')"},
+  "count_33@insight_inventory.quantity": {"$caption_source": "((('%.112s' * #stored_field_text) - ('%.108s' * #stored_field_text)) - '~')"},
+  "count_34@insight_inventory.quantity": {"$caption_source": "((('%.116s' * #stored_field_text) - ('%.112s' * #stored_field_text)) - '~')"},
+  "count_35@insight_inventory.quantity": {"$caption_source": "((('%.120s' * #stored_field_text) - ('%.116s' * #stored_field_text)) - '~')"},
+  "slot": {
+    "type": "panel",
+    "size": [14, 14],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/ui/Black",
+          "size": [13, 13],
+          "alpha": 0.42
+        }
+      },
+      {
+        "icon@hud.hotbar_hud_item_icon": {
+          "size": [12, 12],
+          "layer": 2
+        }
+      }
+    ]
+  }
+}

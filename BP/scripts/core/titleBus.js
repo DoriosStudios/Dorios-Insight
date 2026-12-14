@@ -15,6 +15,7 @@ const PLAYER_TITLE_TIMES = {
     fadeOutDuration: 20
 };
 
+const previews = new Map();
 const pendingByPlayer = new Map();
 const lastByPlayer = new Map();
 const visibleUntilByPlayer = new Map();
@@ -90,6 +91,8 @@ export function sendLatchedPair(player, namespace, title, subtitle, options = {}
     }
 
     lastForPlayer.set(namespace, {
+        title: options.prepareTitle ? undefined : title,
+        subtitle,
         titleKey: nextTitleKey,
         subtitleKey: nextSubtitleKey,
         tick: now
@@ -173,7 +176,56 @@ function receivePlayerTitle(event) {
     }
 }
 
+// A preview owns only this player's display. Producers keep coalescing real
+// updates in the normal queue. Never run inventory capture for sample frames.
+export function startHudPreview(player, frames, ticks) {
+    stopHudPreview(player);
+    const start = system.currentTick;
+    const animated = frames.find(frame => frame.refresh);
+    previews.set(player.id, { player, frames, animated, start, index: 0, until: start + ticks });
+}
+
+export function stopHudPreview(player) {
+    const preview = previews.get(player.id);
+    if (!preview) return;
+    previews.delete(player.id);
+    const queue = pendingByPlayer.get(player.id);
+    const last = lastByPlayer.get(player.id);
+    for (const frame of preview.frames.slice(0, preview.index)) {
+        const { namespace, reset = "", resetSubtitle = "" } = frame;
+        if (queue?.some(entry => entry.namespace === namespace)) continue;
+        const real = last?.get(namespace);
+        enqueue(player, namespace, real?.title ?? reset, real?.subtitle ?? resetSubtitle, {});
+        if (!real?.title) last?.delete(namespace);
+    }
+}
+
+function tickPreviews(tick) {
+    for (const [id, preview] of previews) {
+        if (tick >= preview.until) {
+            stopHudPreview(preview.player);
+            continue;
+        }
+        if (visibleUntilByPlayer.has(id)) continue;
+        const initial = preview.frames[preview.index];
+        const frame = initial ?? preview.animated;
+        const elapsed = tick - preview.start;
+        if (!frame || (!initial && elapsed % 5 !== 0)) continue;
+        try {
+            // Reuse the original channel so teardown restores it exactly once.
+            const title = frame.refresh ? frame.refresh(elapsed) : frame.title;
+            preview.player.onScreenDisplay.setTitle(normalizeTitle(frame.namespace, title), {
+                ...TITLE_OPTIONS, subtitle: frame.subtitle ?? ""
+            });
+            if (initial) preview.index++;
+        } catch {
+            stopHudPreview(preview.player);
+        }
+    }
+}
+
 export function clearTitleBusPlayer(playerId) {
+    previews.delete(playerId);
     pendingByPlayer.delete(playerId);
     lastByPlayer.delete(playerId);
     visibleUntilByPlayer.delete(playerId);
@@ -192,8 +244,9 @@ export function initializeTitleBus() {
         for (const [playerId, until] of visibleUntilByPlayer) {
             if (tick >= until) visibleUntilByPlayer.delete(playerId);
         }
+        if (previews.size) tickPreviews(tick);
         for (const [playerId, queue] of pendingByPlayer) {
-            if (visibleUntilByPlayer.has(playerId)) continue;
+            if (previews.has(playerId) || visibleUntilByPlayer.has(playerId)) continue;
             if (queue[0].prepareTitle && tick < (nextSlotCaptureByPlayer.get(playerId) ?? 0)) continue;
             const entry = queue.shift();
             if (!queue.length) {
