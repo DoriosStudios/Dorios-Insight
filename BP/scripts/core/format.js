@@ -1,4 +1,4 @@
-import { getNamespaceName } from "./namespaceRegistry.js";
+import { isMarketplace, worldAliases, getIdentifierOwner, getNamespaceName } from "./namespaceRegistry.js";
 
 import { sharedNamespaceOwners } from "./addonSources.js";
 
@@ -39,7 +39,12 @@ export function formatTypeIdToText(typeId) {
 
 export function resolveNamespaceLabel(typeId) {
     const { namespace } = splitTypeId(typeId);
-    return sharedNamespaceOwners.get(typeId) || getNamespaceName(namespace) || toTitleWords(namespace);
+    return worldAliases.get(namespace)?.name || getIdentifierOwner(typeId) || sharedNamespaceOwners.get(typeId) || getNamespaceName(namespace) || toTitleWords(namespace);
+}
+
+export function formatWailaSource(typeId) {
+    const { namespace } = splitTypeId(typeId);
+    return (isMarketplace(namespace) ? "§g@" : "§9@") + resolveNamespaceLabel(typeId);
 }
 
 export function normalizeHeaderText(value, fallback = "Unknown") {

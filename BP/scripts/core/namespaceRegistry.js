@@ -1,11 +1,25 @@
 import { NAMESPACE_LABELS } from "./const.js";
 
+// Public examples: sf_nba:deer (r/MinecraftCommands/1gu7ai6),
+// xp_furniture:cabinet (r/BedrockAddons/1nqfw42).
+const marketplace = new Map([
+  ["sf_nba", "Naturalist Add-On"],
+  ["xp_furniture", "FURNITURE Add-On"],
+]);
+export const worldAliases = new Map();
+
+export function isMarketplace(namespace) {
+  return worldAliases.get(namespace)?.marketplace ?? marketplace.has(namespace);
+}
+
 const namespaceNames = new Map(
   Object.entries(NAMESPACE_LABELS).map(([namespace, name]) => [
     namespace.toLowerCase(),
     name,
   ]),
 );
+
+for (const [key, name] of marketplace) namespaceNames.set(key, name);
 
 function normalizeNamespace(namespace) {
   const value = String(namespace ?? "").trim().toLowerCase();
@@ -56,11 +70,43 @@ export function setNamespaceName(namespace, name) {
 export function getNamespaceName(namespace) {
   const normalizedNamespace = normalizeNamespace(namespace);
   return normalizedNamespace
-    ? namespaceNames.get(normalizedNamespace)
+    ? worldAliases.get(normalizedNamespace)?.name ?? namespaceNames.get(normalizedNamespace)
     : undefined;
 }
 
 export function getNamespaceNames() {
-  return Object.fromEntries(namespaceNames);
+  const names = new Map(namespaceNames);
+  for (const [key, alias] of worldAliases) names.set(key, alias.name);
+  return Object.fromEntries(names);
 }
 
+
+const identifierOwners = new Map();
+
+/** Register a batch of exact type IDs for this world session. */
+export function registerIdentifiers(request) {
+  const { name, identifiers } = request ?? {};
+  if (typeof name !== "string" || !Array.isArray(identifiers) ||
+      !identifiers.length || identifiers.length > 256) return false;
+
+  const label = normalizeNamespaceName(name);
+  if (!label || label.length > 80 || /[\x00-\x1f§]/.test(label)) return false;
+
+  const ids = new Set();
+  let count = identifierOwners.size;
+  for (const value of identifiers) {
+    if (typeof value !== "string") return false;
+    const id = value.trim();
+    if (id.length > 256 || !/^[a-z0-9_.-]+:[a-zA-Z0-9_./-]+$/.test(id) ||
+        id.startsWith("minecraft:")) return false;
+    if (!ids.has(id) && !identifierOwners.has(id)) count++;
+    if (count > 16384) return false;
+    ids.add(id);
+  }
+  for (const id of ids) identifierOwners.set(id, label);
+  return true;
+}
+
+export function getIdentifierOwner(typeId) {
+  return identifierOwners.get(typeId);
+}

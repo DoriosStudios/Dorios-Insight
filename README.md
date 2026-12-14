@@ -14,7 +14,35 @@ A Minecraft Bedrock addon that shows a lot of configurable info of what are you 
 - `/utilitycraft:insightmode <essential|detailed|debug>` — set global mode
 - `/utilitycraft:insightactivate <on|off|toggle>` — local toggle
 - `/utilitycraft:insightglobal <on|off|toggle|status>` — global toggle/status
-- `/utilitycraft:insightnamespace <add|set> <namespace> <displayName>` — namespace alias
+### World namespace overrides
+
+Operators with cheats enabled can run these commands in chat.
+
+```mcfunction
+/utilitycraft:insightnamespace add example "Crystal Works"
+/utilitycraft:insightnamespace set example "Crystal Works" marketplace
+/utilitycraft:insightnamespace set example "Crystal Works" standard
+/utilitycraft:insightnamespace remove example
+```
+
+Use the part before the colon. A saved override takes priority over all exact IDs in that namespace until removed. Omit the last argument to keep the current color. Marketplace labels use §g and standard labels use §9. The built-in Marketplace catalog includes sf_nba and xp_furniture.
+
+### Registering WAILA addon names by identifier
+
+Send exact type IDs from your behavior pack once per world load. Packs sharing a namespace can register separate blocks and entities.
+
+```js
+import { system, world } from "@minecraft/server";
+
+world.afterEvents.worldLoad.subscribe(() => {
+  system.sendScriptEvent("insight:register_identifiers_v1", JSON.stringify({
+    name: "Crystal Works",
+    identifiers: ["example:crystal_press", "example:crystal_golem"],
+  }));
+});
+```
+
+Only server events are accepted. Send up to 256 IDs per batch (256 characters each) and a plain name of up to 80 characters. Invalid batches, including Minecraft IDs, are rejected in full. The session holds up to 16,384 distinct IDs. The last registration for an ID wins over the bundled catalog. Other IDs retain their usual labels. Scripts in the same runtime can call `DoriosAPI.insight.registerIdentifiers({ name, identifiers })` directly and receive a boolean.
 
 ### Titles and subtitles
 
@@ -112,3 +140,15 @@ The Dungeons HUD remains independent and may be visible alongside Insight's. The
 - [x] Expand customization of Style.
   - Additionally but not confirmed: Add a custom type of display with params for advanced users.
 - [x] Fix entity translation (method of display).
+
+### Recipe viewer integration
+
+After world load, a viewer can register with
+`system.sendScriptEvent("insight:recipe_viewer_v1", "my_viewer")`.
+Use a unique lowercase ID containing letters, digits, dots, underscores or hyphens.
+When opening Insight while looking at a block, the player can request recipes or uses.
+Listen for server-originated `insight:recipe_query_v1` events and parse the JSON message.
+Handle only requests whose `viewer` equals your registered ID. The first registered
+viewer receives the query. Resolve `playerId` to the player and open your viewer
+for `itemId` in `mode` (`recipes` or `uses`). The original `blockId` is included
+for custom mappings and is the fallback when no corresponding item exists.

@@ -6,6 +6,7 @@ import {
 import {
   getNamespaceName,
   getNamespaceNames,
+  registerIdentifiers,
   setNamespaceName,
 } from "./namespaceRegistry.js";
 import {
@@ -49,6 +50,7 @@ export function exposeInsightApi() {
       replace: replaceCustomEffects,
       clear: clearCustomEffects,
     },
+    registerIdentifiers,
     setNamespaceName,
     getNamespaceName,
     getNamespaceNames,
