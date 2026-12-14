@@ -3,7 +3,7 @@ import { renderMountDetails } from "./mount.js";
 import {
   formatTypeIdToText,
   normalizeHeaderText,
-  resolveNamespaceLabel,
+  formatWailaSource,
   safeTranslateOrText,
 } from "../format.js";
 import {
@@ -197,7 +197,7 @@ export function collectEntityGeneral(entity, settings = {}, viewer) {
     name: nameTag
       ? { text: nameTag }
       : safeTranslateOrText(localizationKey, fallbackName),
-    namespaceLabel: resolveNamespaceLabel(typeId),
+    namespaceLabel: formatWailaSource(typeId),
     health: glyphStats?.health,
     glyphStats,
     taming,

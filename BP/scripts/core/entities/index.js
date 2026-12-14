@@ -1,4 +1,7 @@
+import { entityProfile } from "./renderProfile.js";
 import { collectEntityGeneral, renderEntityGeneral } from "./general.js";
+import { compareEquipment } from "./compare.js";
+import { getHeldFoodLines } from "./heldFood.js";
 
 const HIDDEN_RENDER_ENTITY_TYPE_IDS = new Set([
     "minecraft:item",
@@ -6,25 +9,6 @@ const HIDDEN_RENDER_ENTITY_TYPE_IDS = new Set([
 
 function shouldRenderEntity(entity) {
     return !HIDDEN_RENDER_ENTITY_TYPE_IDS.has(String(entity?.typeId || "").trim());
-}
-
-function getEntityRenderHeightClass(entity) {
-    if (String(entity?.typeId || "").trim() === "minecraft:player") {
-        return "p2";
-    }
-
-    try {
-        const aabb = entity?.getAABB?.();
-        const height = Number(aabb?.extent?.y) * 2;
-
-        if (!Number.isFinite(height) || height <= 0) {
-            return "h2";
-        }
-
-        return `h${Math.min(5, Math.max(1, Math.ceil(height)))}`;
-    } catch {
-        return "h2";
-    }
 }
 
 export function composeEntityTarget(entity, settings, viewer) {
@@ -35,10 +19,11 @@ export function composeEntityTarget(entity, settings, viewer) {
         typeId: general.typeId,
         entityId: String(entity?.id || ""),
         canRender,
-        renderHeightClass: canRender ? getEntityRenderHeightClass(entity) : undefined,
+        renderHeightClass: canRender ? entityProfile(entity, viewer) : undefined,
         namespaceLabel: general.namespaceLabel,
         headerText: general.headerText,
-        rawtext: renderEntityGeneral(general, settings, viewer?.isSneaking === true),
+        rawtext: [...renderEntityGeneral(general, settings, viewer?.isSneaking === true), ...getHeldFoodLines(entity, viewer, settings),
+            ...(settings?.compareEquipment && general.itemStack ? compareEquipment(general.itemStack, viewer) : [])],
         currentHealth: general.health?.current ?? 0,
         maxHealth: general.health?.max ?? 0
     };
