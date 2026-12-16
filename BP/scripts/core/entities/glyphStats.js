@@ -1,3 +1,4 @@
+import { GameMode } from "@minecraft/server";
 import { getInsightEntityEffects } from "../effects/entityEffects.js";
 import { readSouls } from "../hud/playerVitals.js";
 import { readEntityComponent as safeGetComponent } from "./components.js";
@@ -6,6 +7,7 @@ const GLYPHS = Object.freeze({
   armorFull: "\uF5B9",
   armorHalf: "\uF5BA",
   armorEmpty: "\uF5BB",
+  heartCreative: "\uF5CF",
   heartFull: "\uF50D",
   heartHalf: "\uF50E",
   heartEmpty: "\uF50F",
@@ -41,10 +43,10 @@ const GLYPHS = Object.freeze({
   walkingSpeed: "\uF518",
   swimmingSpeed: "\uF519",
   fire: "\uF54D",
-  soulEmpty: "\uF660",
-  soulHalf: "\uF661",
-  soulFull: "\uF662",
-  souls: "\uF663",
+  soulEmpty: "\uF58B",
+  soulHalf: "\uF58C",
+  soulFull: "\uF58D",
+  souls: "\uF58E",
 });
 
 const HEART_GLYPH_SETS = Object.freeze({
@@ -443,17 +445,23 @@ function formatEffectLabel(effectId) {
 }
 
 function buildHealthDisplay(stats, settings) {
-  const glyphs = resolveHeartGlyphs(stats, settings);
+
   const current = stats.health.current;
   const max = stats.health.max;
   const threshold = Math.max(1, Number(settings.maxHeartDisplayHealth) || 40);
 
-  if (settings.healthBarStyle === "cards" || settings.healthBarStyle === "rows") {
+  const extended = settings.healthBarStyle === "cards" || settings.healthBarStyle === "rows";
+  if (stats.creative) {
+    const limit = extended ? MAX_CARD_POINTS : Math.min(threshold, MAX_CARD_POINTS);
+    if (max > limit) return GLYPHS.heartCreative + " §f" + formatNumber(max) + "§r";
+    return wrapStatGlyphs(GLYPHS.heartCreative.repeat(Math.ceil(max / 2)));
+  }
+
+  const glyphs = resolveHeartGlyphs(stats, settings);
+  if (extended) {
     const shownMax = Math.min(max, MAX_CARD_POINTS);
     const shownCurrent = Math.min(current, shownMax);
-    const bar = settings.healthBarStyle === "cards" && glyphs === HEART_GLYPH_SETS.normal
-      ? buildHeartCards(shownCurrent, shownMax, 0xF600)
-      : buildHalfStepBar(shownCurrent, shownMax, glyphs);
+    const bar = buildHalfStepBar(shownCurrent, shownMax, glyphs);
     return max > shownMax ? `${bar} §c${formatNumber(current)}/${formatNumber(max)}§r` : bar;
   }
 
@@ -474,33 +482,13 @@ function columnPoints(total, column, depth) {
   return points;
 }
 
-function buildHeartCards(current, capacity, baseGlyph) {
-  const points = roundToHalfUnits(current);
-  const max = roundToHalfUnits(capacity);
-  const columns = Math.min(MAX_STAT_GLYPHS_PER_LINE, Math.ceil(max / 2));
-  let result = "";
-  for (let column = 0; column < columns; column++) {
-    const depth = Math.ceil((max - column * 2) / CARD_POINTS);
-    const filled = columnPoints(points, column, depth);
-    result += String.fromCharCode(baseGlyph + depth * depth - 1 + filled);
-  }
-  return result;
-}
-
-function buildAbsorptionDisplay(value, style) {
-  if (style === "cards") {
-    const shown = Math.min(value, MAX_CARD_POINTS);
-    const bar = buildHeartCards(shown, shown, 0xF620);
-    return value > shown ? `${bar} §e+${formatNumber(value - shown)}§r` : bar;
-  }
-  const halfUnits = roundToHalfUnits(value);
-  const fullCount = Math.floor(halfUnits / 2);
-  const halfCount = halfUnits % 2;
-  return wrapStatGlyphs(
-    `${GLYPHS.heartAbsorptionFull.repeat(fullCount)}${
-      halfCount ? GLYPHS.heartAbsorptionHalf : ""
-    }`,
+function buildAbsorptionDisplay(value) {
+  const halfUnits = Math.min(roundToHalfUnits(value), MAX_CARD_POINTS);
+  const bar = wrapStatGlyphs(
+    GLYPHS.heartAbsorptionFull.repeat(Math.floor(halfUnits / 2)) +
+    (halfUnits % 2 ? GLYPHS.heartAbsorptionHalf : ""),
   );
+  return value > MAX_CARD_POINTS ? `${bar} §e+${formatNumber(value - MAX_CARD_POINTS)}§r` : bar;
 }
 
 function buildHalfUnitSlotMap(totalHalfUnits, slotCount) {
@@ -603,7 +591,7 @@ function buildHungerDisplay(stats, settings) {
 
 function buildArmorDisplay(armor, style) {
   if (armor.current <= CARD_POINTS) return buildHalfStepBar(armor.current, CARD_POINTS, ARMOR_GLYPHS);
-  if (style !== "rows" && style !== "cards" && style !== "tiers") {
+  if (style !== "rows" && style !== "tiers") {
     return `${GLYPHS.armorFull} §b${formatNumber(armor.current)}§r`;
   }
 
@@ -614,8 +602,7 @@ function buildArmorDisplay(armor, style) {
   } else {
     for (let column = 0; column < MAX_STAT_GLYPHS_PER_LINE; column++) {
       const points = columnPoints(shown, column, 4);
-      bar += style === "cards" ? String.fromCharCode(0xF640 + points)
-        : points <= 2 ? GLYPHS.armorFull : String.fromCharCode(0xF650 + points - 3);
+      bar += points <= 2 ? GLYPHS.armorFull : String.fromCharCode(0xF5B0 + points - 3);
     }
   }
   return armor.current > MAX_CARD_POINTS ? `${bar} §b+${formatNumber(armor.current - MAX_CARD_POINTS)}§r` : bar;
@@ -766,12 +753,19 @@ function buildAttributeDisplay(attributes, settings) {
 
 export function collectEntityGlyphStats(entity, tamed = false, settings = {}) {
   const isPlayer = String(entity?.typeId || "") === "minecraft:player";
+  let creative = false;
+  if (isPlayer) {
+    try {
+      creative = entity.getGameMode() === GameMode.Creative;
+    } catch { /* The target may have disconnected. */ }
+  }
   const effects = getEffects(entity);
   const customEffects = getInsightEntityEffects(entity);
   const onFire = isEntityOnFire(entity);
   const equippable = safeGetComponent(entity, "minecraft:equippable");
 
   return {
+    creative,
     health: getAttributeRange(entity, "minecraft:health"),
     absorption: getAttributeCurrentValue(entity, "minecraft:absorption"),
     hunger: isPlayer
@@ -812,16 +806,16 @@ export function renderEntityGlyphStats(stats, settings = {}) {
       text: `\n${formatStyledStat(
         getDisplayStyle(settings, "healthDisplayStyle"),
         buildHealthDisplay(stats, settings),
-        formatValueText("Health", stats.health.current, stats.health.max),
+        formatValueText("Health", stats.creative ? stats.health.max : stats.health.current, stats.health.max),
       )}`,
     });
   }
 
-  if (settings.absorption !== false && stats.absorption > 0) {
+  if (!stats.creative && settings.absorption !== false && stats.absorption > 0) {
     lines.push({
       text: `\n${formatStyledStat(
         getDisplayStyle(settings, "healthDisplayStyle"),
-        buildAbsorptionDisplay(stats.absorption, settings.healthBarStyle),
+        buildAbsorptionDisplay(stats.absorption),
         formatValueText("Absorption", stats.absorption),
       )}`,
     });
